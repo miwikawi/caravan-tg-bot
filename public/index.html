@@ -181,7 +181,7 @@ img{display:block;max-width:100%}
 
 .t-where{grid-column:span 4;grid-row:span 3;background:#fff}
 .t-where .mr{position:absolute;right:8px;top:12px;width:58%;aspect-ratio:900/608}
-.t-where .mr img{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.t-where .mr img{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 .t-where .mr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .t-where .tl{left:16px;right:auto;top:16px;bottom:16px;width:40%;align-content:start;gap:6px}
 .t-where .tl b{font-family:var(--display);font-weight:400;font-size:30px;line-height:.95;color:var(--red)}
@@ -826,6 +826,8 @@ const CITIES=[
 const LB={tashkent:[-14,8,'end'],namangan:[0,-18,'middle'],andijan:[10,8,'start'],fergana:[0,34,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
 CITIES.forEach(c=>{ c.x=(c.lon-55.996)/17.136*100; c.y=(45.59-c.lat)/8.406*100; });
 const byId=id=>CITIES.find(c=>c.id===id);
+/* caravan path between regional cities by date, kept inside Uzbekistan (precomputed on uz-map-v2 in the 900x608 frame) */
+const UZ_PATH="M823 332 L840 346 L858 348 L854 347 L846 353 L831 368 L828 372 L829 377 L804 352 L767 322 L758 319 L729 319 L712 321 L706 324 L685 345 L664 371 L656 376 L635 384 L622 396 L589 430 L588 452 L590 458 L594 462 L593 511 L596 520 L595 583 L593 600 L592 559 L589 551 L529 491 L521 486 L514 487 L565 435 L572 430 L576 430 L548 404 L513 403 L493 397 L465 399 L442 421 L313 292 L306 290 L248 290 L240 293 L229 305 L243 292 L243 263 L239 254 L212 228 L206 226 L190 226";
 const REGS=CITIES.filter(c=>!c.days).sort((a,b)=>a.d-b.d);
 const ORDER=[byId("tashkent"),...REGS];
 const SCENES=[
@@ -923,9 +925,9 @@ function nextInfo(){
 }
 function miniRoute(){
   const P=c=>[c.x*9,c.y*6.08]; const pts=REGS.map(P);
-  const d="M"+pts.map(p=>p.map(v=>v.toFixed(0)).join(" ")).join(" L");
+  const d=UZ_PATH;
   const t=P(byId("tashkent"));
-  return `<span class="mr"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-hidden="true"><path d="${d}" fill="none" stroke="#e41e2b" stroke-width="9" stroke-dasharray="2 22" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#fff" stroke="#e41e2b" stroke-width="8"/>`).join("")}<g transform="translate(${t[0]} ${t[1]-6})"><path d="M0 18C0 18-24-8-24-26a24 24 0 0 1 48 0C24-8 0 18 0 18Z" transform="translate(0 -14) scale(1.3)" fill="#e41e2b"/><circle cy="-48" r="11" fill="#fff"/></g></svg></span>`;
+  return `<span class="mr"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-hidden="true"><path d="${d}" fill="none" stroke="#e41e2b" stroke-width="9" stroke-dasharray="2 22" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#fff" stroke="#e41e2b" stroke-width="6.5"/>`).join("")}<g transform="translate(${t[0]} ${t[1]-6})"><path d="M0 18C0 18-24-8-24-26a24 24 0 0 1 48 0C24-8 0 18 0 18Z" transform="translate(0 -14) scale(1.3)" fill="#e41e2b"/><circle cy="-48" r="11" fill="#fff"/></g></svg></span>`;
 }
 function tiles(){
   return `<div class="scr tilescr">
@@ -1007,11 +1009,11 @@ function uzMap(){
   const dot=c=>{const k=cityState(c).k; const x=c.x*9,y=c.y*6.08; const fill=k==="live"||k==="today"||k==="here"?"#ffd84a":k==="done"?"#e41e2b":"#fff"; const big=c.days?9:6.5;
     return `<g data-acc="${c.id}" style="cursor:pointer">${k==="live"||k==="today"||k==="here"?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" opacity=".35"><animate attributeName="r" values="8;20;8" dur="1.6s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="${big}" fill="${fill}" stroke="#fff" stroke-width="3"/>
     <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="24" font-weight="500" font-family="TCCC Unity,system-ui">${c.ru}</text></g>`;};
-  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag">Регионы 18–29 дек · Ташкент 25–30 дек</span></div>`;
+  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><path d="${UZ_PATH}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag">Регионы 18–29 дек · Ташкент 25–30 дек</span></div>`;
 }
 function activeCities(){ return ORDER.map(c=>({c,s:cityState(c)})).filter(o=>["live","today","here"].includes(o.s.k)); }
 function nextStop(){ const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0])[0]; return n?`Дальше: ${n.c.ru}, ${fmtD(n.s.slot[0])}`:""; }
-function trackInfo(){ const a=activeCities(); if(a.length) return `Сейчас: ${a.map(o=>o.c.ru).join(", ")}`;
+function trackInfo(){ const a=activeCities(); if(a.length) return `Сейчас: ${a.map(o=>o.c.ru).join(" и ")}`;
   const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0])[0];
   return n?`Сейчас: в пути между городами`:"Маршрут завершён"; }
 const TIME={reg:"19:00",tash:"19:00"}; // final: caravan at every venue at 19:00
