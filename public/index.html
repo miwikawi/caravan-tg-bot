@@ -801,20 +801,20 @@ const MONTH=["янв","фев","мар","апр","мая","июн","июл","а�
 const T=(d,h,m=0)=>new Date(2026,11,d,h,m).getTime();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-/* ---------- data: final route (client screenshot) ---------- */
+/* ---------- data: final route (ФИН маршрут караван, 03.12) ---------- */
 const CITIES=[
   {id:"tashkent",ru:"Ташкент",lon:69.24,lat:41.31,days:[{d:25,p:"Тараса Шевченко"},{d:26,p:"Анхор парк",draw:1},{d:27,p:"Централ парк"},{d:28,p:"Юнусабад Гэллери",draw:1},{d:29,p:"Сеул Мун"},{d:30,p:"Ташкент Сити",draw:3}]},
   {id:"namangan",ru:"Наманган",lon:71.67,lat:41.00,d:18,p:"Афсоналар Водийси"},
-  {id:"andijan",ru:"Андижан",lon:72.34,lat:40.78,d:19,p:"Навруз Мол"},
-  {id:"fergana",ru:"Фергана",lon:71.78,lat:40.38,d:20,p:"Аль Фаргони парк"},
-  {id:"termez",ru:"Термез",lon:67.28,lat:37.30,d:22,p:"У хокимията, ул. Янги Узбекистон"},
+  {id:"andijan",ru:"Андижан",lon:72.34,lat:40.78,d:19,p:"Навруз Молл"},
+  {id:"fergana",ru:"Фергана",lon:71.78,lat:40.38,d:20,p:"Парк Аль-Фергани"},
+  {id:"termez",ru:"Термез",lon:67.28,lat:37.30,d:22,p:"Новогодняя ёлка"},
   {id:"karshi",ru:"Карши",lon:65.79,lat:38.86,d:23,p:"Супермаркет Марка"},
-  {id:"samarkand",ru:"Самарканд",lon:66.96,lat:39.65,d:24,p:"Улица Сибирская"},
-  {id:"navoi",ru:"Навои",lon:65.38,lat:40.10,d:25,p:"Хокимиятская ёлка"},
-  {id:"bukhara",ru:"Бухара",lon:64.42,lat:39.77,d:26,p:"Крепость Арк"},
+  {id:"samarkand",ru:"Самарканд",lon:66.96,lat:39.65,d:24,p:"Хокимиятская ёлка"},
+  {id:"navoi",ru:"Навои",lon:65.38,lat:40.10,d:25,p:"Городская площадь"},
+  {id:"bukhara",ru:"Бухара",lon:64.42,lat:39.77,d:26,p:"Арк Бухара"},
   {id:"khiva",ru:"Хива",lon:60.36,lat:41.38,d:27,p:"Арда Хива"},
   {id:"urgench",ru:"Ургенч",lon:60.63,lat:41.55,d:28,p:"Центральная ёлка"},
-  {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная площадь"},
+  {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная ёлка"},
 ];
 const LB={tashkent:[0,-18,'middle'],namangan:[-6,-14,'end'],andijan:[12,6,'start'],fergana:[0,30,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
 CITIES.forEach(c=>{ c.x=(c.lon-55.996)/17.136*100; c.y=(45.59-c.lat)/8.406*100; });
