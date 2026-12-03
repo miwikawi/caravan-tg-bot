@@ -1149,7 +1149,7 @@ function ai(){
       <h2 class="h1" style="text-align:center">Открытка готова</h2>
       <div class="seg" role="group"><button data-rv="story" aria-pressed="${st.view==="story"}">Stories 9:16</button><button data-rv="sq" aria-pressed="${st.view==="sq"}">Экран каравана 1:1</button></div>
       <div class="resv">${st.view==="story"?`<img class="sto" src="img/${sto}.webp" alt="Открытка в формате Stories">`:`<img class="sq" src="img/${sq}.webp" alt="Открытка 1:1">`}${st.ex?`<span class="tagx">пример</span>`:""}</div>
-      <div class="row2b"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-toast="Откроется редактор Stories в Telegram">В Stories</button></div>
+      <div class="row2b"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/${sto}.webp">В Stories</button></div>
       ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими селфи, чтобы получить промокод.</span><button class="btn r" data-aistep="scene">Создать свою</button></div>`:
       `<div class="card">
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/></svg></span><span>Промокод на бесплатную Coca-Cola на остановке каравана<br><code>${st.promo}</code></span></div>
@@ -1242,6 +1242,7 @@ mini.addEventListener("click",e=>{
   if(b.dataset.aiscene!=null){ st.scene=+b.dataset.aiscene; st.ai="scene"; go("ai"); return; }
   if(b.dataset.go){ const g=b.dataset.go; if(g==="ai") st.ai="scene"; go(g); return; }
   if(b.dataset.toast){ toast(b.dataset.toast); return; }
+  if(b.dataset.igstory){ igStory(b.dataset.igstory); return; }
   if(b.dataset.tday!=null){ st.tday=+b.dataset.tday; render(false); return; }
   if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?"Бот напомнит заранее":"Напоминание выключено"); return; }
   if(b.dataset.pbday!=null){ st.pbDay=+b.dataset.pbday; st.pbSlot=-1; render(false); return; }
@@ -1335,23 +1336,21 @@ function ai(){
         <button class="chk dk" role="checkbox" aria-checked="${st.c2}" data-pc2><span class="b"></span><span>Согласен, чтобы эти фото были в открытке и на экранах каравана</span></button>
         <button class="btn r" data-pgo ${st.sel.length===need&&st.c2?"":"disabled"}>Создать · 20 ${coin}</button></div></div>`;
   }
-  if(st.ai==="gen"||st.ai==="anim"){ const anim=st.ai==="anim";
+  if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
-      <div class="pcard"><img src="img/${anim?"pc-"+C.k:"tpl-"+C.k}-${st.lang}.webp" alt=""><span class="win blur"></span></div>
+      <div class="pcard"><img src="img/tpl-${C.k}-${st.lang}.webp" alt=""><span class="win blur"></span></div>
       <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
-      <div class="gst" id="gst">${(anim?["Оживляем героев","Добавляем движение","Собираем видео"]:["Находим лица","Ставим вас в открытку","Добавляем свет и снег"]).map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
+      <div class="gst" id="gst">${["Находим лица","Ставим вас в открытку","Добавляем свет и снег"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
     </div></div>`;
   }
   if(st.ai==="done"){ const m=st.mine[st.mine.length-1];
     return `<div class="scr">
       <div class="toprow"><button class="back" data-pstep="scene">‹ Новая открытка</button>${balHTML()}</div>
-      <h2 class="h1" style="text-align:center">${st.animated?"Открытка ожила":"Открытка готова"}</h2>
+      <h2 class="h1" style="text-align:center">Открытка готова</h2>
       <div class="toprow" style="justify-content:center">${langSw()}</div>
-      <div class="pcard"><img src="img/pc-${C.k}-${st.lang}.webp" alt="Готовая открытка">${st.animated?`<video src="vid/${C.k}.mp4" autoplay loop muted playsinline></video>`:""}${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
-      ${st.animated?`<div class="row3"><button class="btn s" data-toast="Видео сохранено в галерею">Сохранить</button><button class="btn r" data-toast="Откроется отправка в Telegram">Отправить</button></div>`:
-      `<button class="btn anim" data-anim>Оживить открытку</button>
-       <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn s" data-toast="Откроется редактор Stories в Telegram">В Stories</button></div>`}
+      <div class="pcard"><img src="img/pc-${C.k}-${st.lang}.webp" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
+      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}-${st.lang}.webp">В Stories</button></div>
       ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото, чтобы получить промокод.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
       `<div class="card">
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/></svg></span><span>Промокод на бесплатную Coca-Cola на остановке каравана<br><code>${st.promo}</code></span></div>
@@ -1376,6 +1375,15 @@ function openConsent2(){
     ${ex?"":`<div class="kvr"><span>Баланс</span><b>${st.bal} → ${st.bal-20} ${coin}</b></div>`}
     ${ex?"":`<button class="chk" role="checkbox" aria-checked="${st.c2}" data-c2><span class="b"></span><span>Даю согласие на использование этих фото для создания открытки и показа на экранах каравана.</span></button>`}
     <button class="btn r" data-confirmai ${ex||st.c2?"":"disabled"}>${ex?"Показать пример":"Создать открытку"}</button>`);
+}
+/* "В Stories": share the postcard to Instagram Stories. Mobile share sheet with the image (user picks Instagram → Stories); fallback opens Instagram Stories camera. */
+async function igStory(src){
+  hapt("light");
+  try{ const blob=await (await fetch(src)).blob(); const f=new File([blob],"coca-cola-caravan.png",{type:blob.type||"image/webp"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  toast("Открываем Instagram Stories");
+  const url="https://www.instagram.com/create/story/";
+  setTimeout(()=>{ if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink) Telegram.WebApp.openLink(url); else window.open(url,"_blank"); },400);
 }
 function stepGen(mode,done){
   st.ai=mode; render(); let i=0;
@@ -1406,7 +1414,6 @@ mini.addEventListener("click",e=>{
   else if(d.pgo!=null){ if(st.sel.length!==curCard().n||!st.c2) return; st.ex=false; st.bal-=20; runGen(); }
   else if(d.pex!=null){ st.ex=true; st.sel=curCard().ex.slice(); runGen(); }
   else if(d.lang){ st.lang=d.lang; render(false); }
-  else if(d.anim!=null){ stepGen("anim",()=>{ st.animated=true; st.ai="done"; hapt("success"); render(false); }); }
   else hit=false;
   if(hit) e.stopImmediatePropagation();
 },true);
