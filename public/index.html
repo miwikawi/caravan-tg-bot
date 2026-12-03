@@ -399,8 +399,8 @@ img{display:block;max-width:100%}
 
 /* route + city */
 .uzmap{position:relative;aspect-ratio:900/608;background:var(--red);border-radius:16px;overflow:hidden;box-shadow:var(--sh-card)}
-.uzmap>img{position:absolute;inset:6%;width:88%;height:88%;opacity:.2;filter:brightness(10)}
-.uzmap svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible}
+.uzmap>img{position:absolute;inset:6% 10% 6% 4%;width:86%;height:88%;opacity:.2;filter:brightness(10)}
+.uzmap svg{position:absolute;inset:6% 10% 6% 4%;width:86%;height:88%;overflow:visible}
 .uzmap .tag{position:absolute;left:12px;top:10px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 .cityban{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;color:#fff}
 .cityban img{width:100%;height:100%;object-fit:cover}
@@ -816,7 +816,7 @@ const CITIES=[
   {id:"urgench",ru:"Ургенч",lon:60.63,lat:41.55,d:28,p:"Центральная ёлка"},
   {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная площадь"},
 ];
-const LB={tashkent:[0,-18,'middle'],namangan:[-6,-14,'end'],andijan:[12,6,'start'],fergana:[0,30,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
+const LB={tashkent:[-14,8,'end'],namangan:[0,-18,'middle'],andijan:[10,8,'start'],fergana:[0,34,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
 CITIES.forEach(c=>{ c.x=(c.lon-55.996)/17.136*100; c.y=(45.59-c.lat)/8.406*100; });
 const byId=id=>CITIES.find(c=>c.id===id);
 const REGS=CITIES.filter(c=>!c.days).sort((a,b)=>a.d-b.d);
@@ -995,7 +995,7 @@ function uzMap(){
   const pts=REGS.map(c=>`${c.x*9},${c.y*6.08}`).join(" ");
   const dot=c=>{const k=cityState(c).k; const x=c.x*9,y=c.y*6.08; const fill=k==="live"||k==="today"||k==="here"?"#ffd84a":k==="done"?"#e41e2b":"#fff"; const big=c.days?9:6.5;
     return `<g data-acc="${c.id}" style="cursor:pointer">${k==="live"||k==="today"||k==="here"?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" opacity=".35"><animate attributeName="r" values="8;20;8" dur="1.6s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="${big}" fill="${fill}" stroke="#fff" stroke-width="3"/>
-    <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="27" font-weight="500" font-family="TCCC Unity,system-ui">${c.ru}</text></g>`;};
+    <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="24" font-weight="500" font-family="TCCC Unity,system-ui">${c.ru}</text></g>`;};
   return `<div class="uzmap"><img src="img/uz-map.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag">Регионы 18–29 дек · Ташкент 25–30 дек</span></div>`;
 }
 function activeCities(){ return ORDER.map(c=>({c,s:cityState(c)})).filter(o=>["live","today","here"].includes(o.s.k)); }
