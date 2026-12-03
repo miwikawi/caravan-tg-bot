@@ -810,11 +810,11 @@ const CITIES=[
   {id:"termez",ru:"Термез",lon:67.28,lat:37.30,d:22,p:"Новогодняя ёлка"},
   {id:"karshi",ru:"Карши",lon:65.79,lat:38.86,d:23,p:"Супермаркет Марка"},
   {id:"samarkand",ru:"Самарканд",lon:66.96,lat:39.65,d:24,p:"Хокимиятская ёлка"},
-  {id:"navoi",ru:"Навои",lon:65.38,lat:40.10,d:25,p:"Городская площадь"},
+  {id:"navoi",ru:"Навои",lon:65.38,lat:40.10,d:25,p:"Городская площадь (Хокимиятская ёлка)"},
   {id:"bukhara",ru:"Бухара",lon:64.42,lat:39.77,d:26,p:"Арк Бухара"},
   {id:"khiva",ru:"Хива",lon:60.36,lat:41.38,d:27,p:"Арда Хива"},
   {id:"urgench",ru:"Ургенч",lon:60.63,lat:41.55,d:28,p:"Центральная ёлка"},
-  {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная ёлка"},
+  {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная площадь"},
 ];
 const LB={tashkent:[0,-18,'middle'],namangan:[-6,-14,'end'],andijan:[12,6,'start'],fergana:[0,30,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
 CITIES.forEach(c=>{ c.x=(c.lon-55.996)/17.136*100; c.y=(45.59-c.lat)/8.406*100; });
@@ -833,8 +833,8 @@ const GALLERY=[{f:"selfie3"},{f:"truck-hero",nf:1},{f:"selfie0"},{f:"selfie1"},{
 const SELF=i=>GALLERY.findIndex(g=>g.f==="selfie"+i);
 const NOWS=[
   {k:"pre",l:"7 ноября · анонс",t:new Date(2026,10,7,12,0).getTime()},
-  {k:"nam",l:"18 дек · Наманган",t:T(18,16,10)},
-  {k:"tash",l:"28 дек · Ташкент, караван в пути",t:T(28,18,22)},
+  {k:"nam",l:"18 дек · Наманган",t:T(18,18,10)},
+  {k:"tash",l:"28 дек · Ташкент, караван в пути",t:T(28,18,42)},
   {k:"fin",l:"30 дек · финальный день",t:T(30,17,20)},
 ];
 const st={concept:"tiles",open:"tashkent",screen:"bot",consent:[false,false],accepted:false,welcomed:false,nowK:"tash",city:"tashkent",tday:null,bal:0,
@@ -850,7 +850,7 @@ const pinIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const carIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>';
 const fmtD=ms=>{const d=new Date(ms);return d.getDate()+" "+MONTH[d.getMonth()];};
 const isToday=d=>{const n=new Date(now());return n.getMonth()===11&&n.getDate()===d;};
-function slots(c){ return c.days ? c.days.map(x=>[T(x.d,18),T(x.d,18,40),x]) : [[T(c.d,15),T(c.d,17),{d:c.d,p:c.p}]]; }
+function slots(c){ return c.days ? c.days.map(x=>[T(x.d,18,20),T(x.d,19),x]) : [[T(c.d,17),T(c.d,19),{d:c.d,p:c.p}]]; }
 function cityState(c){
   const n=now(), s=slots(c);
   const live=s.find(x=>n>=x[0]&&n<x[1]); if(live) return {k:"live",slot:live};
@@ -1003,7 +1003,7 @@ function nextStop(){ const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k=
 function trackInfo(){ const a=activeCities(); if(a.length) return `Сейчас: ${a.map(o=>o.c.ru).join(", ")}`;
   const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0])[0];
   return n?`Сейчас: в пути между городами`:"Маршрут завершён"; }
-const TIME={reg:"17:00",tash:"18:00"}; // placeholders until the final schedule
+const TIME={reg:"19:00",tash:"19:00"}; // final: caravan at every venue at 19:00
 function trackScreen(){
   const all=ORDER.map(c=>({c,s:cityState(c)}));
   const a=activeCities();
