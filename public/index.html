@@ -763,7 +763,7 @@ body{background:#a61019;overscroll-behavior:none}
 .ggrid img{object-position:50% 18%}
 .pcard{position:relative;width:min(330px,88%);justify-self:center;box-shadow:0 18px 40px rgba(60,0,6,.25);border-radius:4px;overflow:hidden;background:#fff}
 .pcard>img{display:block;width:100%;aspect-ratio:4/5}
-.pcard video,.pcard .win{position:absolute;left:9.26%;top:31.48%;width:81.48%;height:48.89%;object-fit:cover}
+.pcard video,.pcard .win{position:absolute;left:12.2%;top:17.93%;width:75.58%;height:60.47%;object-fit:cover}
 .pcard .win{overflow:hidden}
 .pcard .win::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);animation:shim 1.1s linear infinite}
 .pcard .win.blur{backdrop-filter:blur(6px) saturate(.6);-webkit-backdrop-filter:blur(6px) saturate(.6);background:rgba(228,30,43,.25)}
@@ -934,7 +934,7 @@ function tiles(){
     <div class="toprow"><h2>Праздник едет к вам</h2>${balHTML()}</div>
     <div class="steps3"><span><b>1</b>Сделайте открытку с собой</span><span><b>2</b>Встретьте караван в своём городе</span><span><b>3</b>Увидьте себя на экране каравана</span></div>
     <div class="metro">
-      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-dast_magic-${st.lang}.webp" alt=""><img src="img/pc-bath_fly-${st.lang}.webp" alt=""><img src="img/pc-disco_ny-${st.lang}.webp" alt=""></span>
+      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f11.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
         <span class="tl"><span style="display:grid;gap:6px"><b>Волшебная<br>открытка</b><small>Ваше фото в новогодней сцене и Coca-Cola в подарок</small></span><span class="go">Создать · 20 ${coin}</span></span></button>
       <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>Где караван</b><small>${trackInfo()}</small><small>${nextStop()}</small></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
       <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><span class="tag">Промо</span><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span><span class="cta">Bayram Promo ›</span></span></button>
@@ -950,7 +950,7 @@ function landing(){
     <div class="card aic">
       <div class="toprow"><h2 class="h1">Волшебная открытка</h2><span class="cap">20 ${coin}</span></div>
       <p class="sub">Загрузите селфи, и мы поместим вас в новогоднюю сцену Coca-Cola.</p>
-      <div class="shots">${PS.map((x,i)=>`<button data-ps="${i}"><img src="img/pc-${x.cards[0].k}-${st.lang}.webp" alt="" style="object-position:50% 60%"><span>${x.n}</span></button>`).join("")}</div>
+      <div class="shots">${PS.map((x,i)=>`<button data-ps="${i}"><img src="img/pc-${x.cards[0].k}.webp" alt="" style="object-position:50% 60%"><span>${x.n}</span></button>`).join("")}</div>
       <button class="btn r" data-go="ai">Создать открытку</button>
     </div>
     <div class="secth" id="s-route"><h3>Маршрут</h3><span>12 городов · 18–30 декабря</span></div>
@@ -1084,7 +1084,7 @@ function city(){
   return `<div class="scr">
     <button class="back" data-go="${st._cityFrom==="track"||st._cityFrom==="route"?st._cityFrom:"home"}">‹ Назад</button>
     <div class="cityban"><img src="img/truck-hero.webp" alt=""><div class="ov"><b>${c.ru}</b><small>${c.days?`25–30 декабря · ${TIME.tash}`:`${c.d} декабря · ${c.p}`}</small></div></div>
-    <button class="aimini" data-go="ai"><img src="img/pc-disco_ny-${st.lang}.webp" alt="" style="object-position:50% 0"><span><b>Создать волшебную открытку</b><small>Выберите свой Новый год. Открытка может появиться на экранах каравана</small></span>${chev}</button>
+    <button class="aimini" data-go="ai"><img src="img/pc-f05.webp" alt="" style="object-position:50% 0"><span><b>Создать волшебную открытку</b><small>Выберите свой Новый год. Открытка может появиться на экранах каравана</small></span>${chev}</button>
     <div class="card">${c.days?tashPanel(c):regionPanel(c,true)}</div>
     ${c.days?`<button class="sw" role="switch" aria-checked="${!!st.remind["t"+st.tday]}" data-remind="t${st.tday}">Напомнить за час до выезда<span class="t"></span></button>`:cityState(c).k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день<span class="t"></span></button>`:""}
   </div>`;
@@ -1275,17 +1275,21 @@ $("#sheet").addEventListener("click",e=>{
 /* ---------- AI postcards (GForce Caravan Postcard 2027) ---------- */
 const PS=[
   {id:"disco",n:"Диско",img:"inst-disco",cards:[
-    {k:"disco_ny",h:["Выбираю диско-Новый год","Disko Yangi yilni tanlayman"],n:2,ex:[1,2]},
-    {k:"disco_ball",h:["Выбираю диско-шар, а не снежок","Qor to‘pi emas, disko-sharni tanlayman"],n:2,ex:[2,1]},
-    {k:"disco_beats",h:["Выбираю диско, а не тёплое одеяло","Issiq ko‘rpa emas, diskoni tanlayman"],n:2,ex:[0,1]}]},
+    {k:"f01",h:["Задайте 2027 году свой ритм!","2027-yilga o‘z ritmingizni baxsh eting!"],n:2,ex:[0,1]},
+    {k:"f02",h:["Пусть 2027 станет бесконечной вечеринкой!","2027-yilingiz tuganmas bazmga aylansin!"],n:1,ex:[0]},
+    {k:"f03",h:["Нырните в 2027 в диско-чилл настроении!","2027-yilga disko-chill kayfiyatida sho‘ng‘ing!"],n:1,ex:[0]},
+    {k:"f04",h:["Пусть ваш Новый год будет на 100 баллов из 10!","Yangi yilingiz 10 balldan 100 ballga arzigulik bo‘lsin!"],n:1,ex:[0]},
+    {k:"f05",h:["Сияйте в Новом году ярче диско-шара!","Yangi yilda diskoshardan ham yorqinroq porlang!"],n:1,ex:[0]}]},
   {id:"dast",n:"Дастархан",img:"inst-dast",cards:[
-    {k:"dast_magic",h:["Выбираю немного магии к праздничному столу","Bayram dasturxoniga sehr tanlayman"],n:1,ex:[2]},
-    {k:"dast_feast",h:["Выбираю войти в 2027 вкусно","2027-yilga mazali kirishni tanlayman"],n:1,ex:[1]},
-    {k:"dast_main",h:["Выбираю быть главным героем стола","Dasturxon qahramoni bo‘lishni tanlayman"],n:3,ex:[2,1,0]}]},
+    {k:"f06",h:["Пусть 2027 будет полон вкусных моментов!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
+    {k:"f07",h:["Желаю, чтобы этот год стал самым вкусным!","Yilingiz eng mazali yil bo‘lishini tilayman!"],n:1,ex:[0]},
+    {k:"f08",h:["Начните 2027 в хорошей компании и продолжайте так весь год!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
+    {k:"f09",h:["Пусть весь 2027 будет одним большим дастарханом!","Butun 2027-yil bitta katta dasturxon bo‘lsin!"],n:2,ex:[0,1]}]},
   {id:"bath",n:"Полярный бассейн",img:"inst-bath",cards:[
-    {k:"bath_chill",h:["Выбираю чиииилл Новый год","Chiiiill Yangi yilni tanlayman"],n:1,ex:[2]},
-    {k:"bath_fly",h:["Выбираю влететь в 2027","2027-yilga uchib kirishni tanlayman"],n:1,ex:[0]},
-    {k:"bath_delulu",h:["Выбираю мечтать с размахом","Katta orzu qilishni tanlayman"],n:2,ex:[2,1]}]},
+    {k:"f10",h:["Пусть 2027 пройдёт спокойно и в удовольствие!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
+    {k:"f11",h:["Наслаждайтесь 2027 и плавайте в океане счастья!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:3,ex:[0,1,2]},
+    {k:"f12",h:["Пусть 2027 будет белым и мягким, как пух!","2027-yilingiz oppoq va momiqdek mayin o‘tsin!"],n:2,ex:[0,1]},
+    {k:"f13",h:["Пусть в 2027 мечты сбудутся вдвойне!","2027-yilda orzularingiz ikki karra amalga oshsin!"],n:1,ex:[0]}]},
 ];
 st.lang="ru";
 const LI=()=>st.lang==="uz"?1:0;
@@ -1322,8 +1326,8 @@ function ai(){
   const S=PS[st.ps], C=curCard();
   if(st.ai==="card") return `<div class="scr">
     <div class="toprow"><button class="back" data-pstep="scene">‹ Сцены</button>${balHTML()}</div>
-    <div class="toprow"><h2 class="h1">${S.n}</h2>${langSw()}</div><p class="sub">Выберите открытку. Мы поставим в неё вас и друзей.</p>
-    <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="img/tpl-${c.k}-${st.lang}.webp" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
+    <h2 class="h1">${S.n}</h2><p class="sub">Выберите открытку. Мы поставим в неё вас и друзей.</p>
+    <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="img/pc-${c.k}.webp" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
     <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="Открытка ${i+1}"></button>`).join("")}</div>
     <button class="btn r" data-pstep="pick" id="pickBtn">Выбрать ${ppl(C.n)}</button>
     <button class="linkb" data-pex>Попробовать на примере</button>
@@ -1338,7 +1342,7 @@ function ai(){
   }
   if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
-      <div class="pcard"><img src="img/tpl-${C.k}-${st.lang}.webp" alt=""><span class="win blur"></span></div>
+      <div class="pcard"><img src="img/pc-${C.k}.webp" alt=""><span class="win blur"></span></div>
       <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
       <div class="gst" id="gst">${["Находим лица","Ставим вас в открытку","Добавляем свет и снег"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
@@ -1348,9 +1352,8 @@ function ai(){
     return `<div class="scr">
       <div class="toprow"><button class="back" data-pstep="scene">‹ Новая открытка</button>${balHTML()}</div>
       <h2 class="h1" style="text-align:center">Открытка готова</h2>
-      <div class="toprow" style="justify-content:center">${langSw()}</div>
-      <div class="pcard"><img src="img/pc-${C.k}-${st.lang}.webp" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
-      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}-${st.lang}.webp">В Stories</button></div>
+            <div class="pcard"><img src="img/pc-${C.k}.webp" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
+      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}.webp">В Stories</button></div>
       ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото, чтобы получить промокод.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
       `<div class="card">
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/></svg></span><span>Промокод на бесплатную Coca-Cola на остановке каравана<br><code>${st.promo}</code></span></div>
@@ -1361,8 +1364,8 @@ function ai(){
   }
   return `<div class="scr">
     <div class="toprow"><button class="back" data-go="home">‹ Назад</button>${balHTML()}</div>
-    <div class="toprow"><h2 class="h1">Волшебная открытка</h2>${langSw()}</div><p class="sub">Выберите свой Новый год: сцену, открытку и фото.</p>
-    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="img/pc-${x.cards[j].k}-${st.lang}.webp" alt="">`).join("")}</span><span><b>${x.n}</b><small>3 открытки · ${x.cards.map(c=>c.n).filter((v,j,a)=>a.indexOf(v)===j).sort().join(" или ")} чел.</small></span>${chev}</button>`).join("")}</div>
+    <h2 class="h1">Волшебная открытка</h2><p class="sub">Выберите свой Новый год: сцену, открытку и фото.</p>
+    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="img/pc-${x.cards[j].k}.webp" alt="">`).join("")}</span><span><b>${x.n}</b><small>${x.cards.length} ${x.cards.length<5?"открытки":"открыток"} · ${x.cards.map(c=>c.n).filter((v,j,a)=>a.indexOf(v)===j).sort().join(" или ")} чел.</small></span>${chev}</button>`).join("")}</div>
     <img class="strip" src="img/strip.webp" alt="">
   </div>`;
 }
