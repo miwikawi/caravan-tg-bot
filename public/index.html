@@ -4,6 +4,7 @@
 <title>Караван Coca-Cola</title>
 <meta property="og:title" content="Караван Coca-Cola"><meta property="og:description" content="Два концепта мини-приложения"><meta property="og:image" content="img/truck-hero.jpg">
 <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+
 <style>
 /* One connected canvas: 1 user phone (bot → mini-app) with the control desk · 2 moderator mini-app + LED manager on the truck PC · 3 the approved truck with its 4 LED screens. Bayram/Caravan DS: red and white, Better With + TCCC Unity, pill buttons, 1:1 photos. */
 @font-face{font-family:"Better With";src:url(fonts/BetterWith.woff2) format("woff2");font-display:swap}
@@ -120,6 +121,13 @@ img{display:block;max-width:100%}
 .chip.done{background:var(--g1);color:var(--muted)}
 @keyframes pulse{50%{opacity:.3}}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ctruck{position:relative;flex:1;height:48px;overflow:hidden;align-self:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 44px),transparent)}
+.ctruck .ct{position:absolute;bottom:2px;left:0;display:flex;gap:14px;align-items:flex-end;animation:ctdrive 24s linear infinite}
+.ctruck .tk{position:relative;width:150px;flex:none}
+.ctruck .ct img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.ctruck .ct i{position:absolute;background:center/cover;box-shadow:0 0 6px rgba(255,255,255,.7)}
+@keyframes ctdrive{0%{left:0;transform:translateX(-105%)}100%{left:100%;transform:translateX(5%)}}
+
 
 /* intro */
 .intro{position:absolute;inset:0;z-index:9;overflow:hidden;cursor:pointer;background:#0b0507;transition:opacity .45s ease}
@@ -156,6 +164,7 @@ img{display:block;max-width:100%}
 @keyframes rise{0%{opacity:0;transform:translateY(52vh) scale(.12)}15%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes tin{to{opacity:1;transform:none}}
 .ititle img{width:190px}
+.ititle img.ilogo{width:165px;margin-top:4px}
 .ititle h1{margin:0;font-family:var(--display);font-weight:400;font-size:46px;line-height:.95}
 .ititle p{margin:4px 0 0;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 .intro .skip{position:absolute;right:16px;top:52px;font-size:12.5px;font-weight:500;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;z-index:3}
@@ -169,6 +178,7 @@ img{display:block;max-width:100%}
 .cons .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(228,30,43,0) 18%,rgba(228,30,43,.78) 52%,var(--red) 92%)}
 .cons .hero div{position:absolute;left:18px;right:18px;bottom:6px;z-index:1;display:grid;gap:6px}
 .cons .hero div img{width:118px;height:auto;margin-bottom:10px}
+.cons .hero div img.hlogo{width:132px;margin:0 0 8px}
 .cons .hero b{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;margin-top:6px}
 .cons .hero .hs{font-size:15px;line-height:1.35;max-width:310px;margin-top:2px}
 .cons .body{padding:6px 16px 28px;display:grid;gap:10px}
@@ -276,8 +286,13 @@ img{display:block;max-width:100%}
 @keyframes bob{0%,100%{transform:translateY(-118%) scale(1.15)}50%{transform:translateY(-128%) scale(1.15)}}
 .wel .tx{opacity:0;transform:translateY(12px);display:grid;gap:6px;justify-items:center}
 .wel.on .tx{animation:tin .6s var(--ease) 2.5s forwards}
-.wel .big{font-family:var(--display);font-size:64px;line-height:.9}
+.wel .big{font-family:var(--display);font-size:50px;line-height:.95}
 .wel .tx p{margin:0;font-size:15px;max-width:30ch}
+.wel .wtap{margin-top:18px;font-size:14px;letter-spacing:.04em;opacity:0;transition:opacity .5s}
+.wel.ready .wtap{opacity:.85;animation:wtap 1.6s ease-in-out .5s infinite}
+.wel:not(.ready){cursor:default}
+@keyframes wtap{0%,100%{opacity:.85}50%{opacity:.35}}
+.wel{cursor:pointer}
 .wel .wlater{margin-top:2px;border:0;background:none;color:#fff;font:inherit;font-size:14px;opacity:.85;text-decoration:underline;text-underline-offset:3px;padding:8px}
 .wel .btn{margin-top:14px;width:240px}
 
@@ -289,9 +304,15 @@ img{display:block;max-width:100%}
 .trk-c.past{opacity:.55}
 .trk-c{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;background:#fff;border:0;border-radius:16px;padding:14px 14px 14px 16px;text-align:left;color:var(--ink);box-shadow:var(--sh1,0 2px 6px rgba(26,26,26,.06))}
 .trk-c .nm{display:grid;gap:2px}.trk-c .nm b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1}.trk-c .nm small{font-size:13px;color:var(--muted)}
-.tilescr .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-2px 0 2px}
-.tilescr .steps3 span{display:grid;gap:3px;align-content:start;background:rgba(255,255,255,.14);border-radius:12px;padding:9px 9px 10px;font-size:12.5px;line-height:1.25;color:#fff}
-.tilescr .steps3 b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1}
+.tilescr .steps3{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 4px;background:#fff;border-radius:18px;padding:12px 4px 13px;box-shadow:0 6px 0 rgba(150,10,20,.35)}
+.tilescr .steps3>span{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2;color:#1d1d1f;padding:0 4px}
+.tilescr .steps3>span+span::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:2px solid #efb3b8;border-right:2px solid #efb3b8;transform:rotate(45deg)}
+.tilescr .steps3 .sv{position:relative;display:grid;place-items:end center;height:50px;width:84px}
+.tilescr .steps3 .v1{width:36px;transform:rotate(-8deg);border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.tilescr .steps3 .v2{width:82px;margin-bottom:4px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.tilescr .steps3 .v3{display:block;width:44px;height:44px;padding:3px;background:#1d1d1f;border-radius:6px;box-shadow:0 0 0 2px #e41e2b,0 0 14px rgba(228,30,43,.55)}
+.tilescr .steps3 .v3 img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.tilescr .steps3 .sv b{position:absolute;left:4px;top:-2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e41e2b;color:#fff;font-family:var(--display);font-weight:400;font-size:13px;line-height:1;padding-top:1px;box-sizing:border-box;box-shadow:0 0 0 2px #fff}
 .metro{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:66px;gap:12px;padding-bottom:10px}
 .tile{border:0;padding:0;position:relative;overflow:hidden;text-align:left;border-radius:16px;box-shadow:var(--sh-tile);transition:transform .15s ease-out,box-shadow .15s}
 .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #a61019,0 6px 12px rgba(80,0,8,.3)}
@@ -512,8 +533,8 @@ img{display:block;max-width:100%}
 .genbox .fs img{width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.8);opacity:.85}
 .genbox::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);animation:shim 1.1s linear infinite}
 @keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.gst{display:grid;gap:8px;text-align:left;width:240px}
-.gst div{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted);transition:color .3s}
+.gst{display:grid;gap:8px;text-align:left;width:300px}
+.gst div{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted);transition:color .3s;white-space:nowrap}
 .gst div i{width:22px;height:22px;border-radius:50%;border:2px solid var(--g2);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;transition:all .3s}
 .gst div.on{color:var(--ink)}.gst div.on i{border-color:var(--red);border-top-color:transparent;animation:spin .8s linear infinite}
 .gst div.ok{color:var(--ink)}.gst div.ok i{background:var(--red);border-color:var(--red);animation:none}
@@ -744,7 +765,7 @@ body{background:#a61019;overscroll-behavior:none}
 .pscn .pfan img:nth-child(2){right:10px;transform:rotate(9deg);top:22px}
 .pscn .pfan img:nth-child(3){left:37px;top:10px;width:60px;z-index:2}
 .pscn b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1;color:var(--red)}
-.pscn small{font-size:12.5px;color:var(--muted)}
+.pscn small{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .pscn svg{color:var(--red)}
 .cards3{overflow:hidden;margin:0 -16px;padding:8px 0 14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .c3t{display:flex;gap:12px;transition:transform .38s cubic-bezier(.2,.8,.3,1);will-change:transform}
@@ -770,7 +791,8 @@ body{background:#a61019;overscroll-behavior:none}
 .pcard .play{position:absolute;right:8px;bottom:22%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:500;border-radius:999px;padding:3px 9px}
 .faces{display:flex;gap:6px;justify-content:center}
 .faces img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #fff;box-shadow:var(--sh-card)}
-.row3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:.75fr 1.25fr;gap:8px}
+.row3 .btn{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:15px}
 .btn.anim{background:linear-gradient(90deg,var(--red),#ff4b57,var(--red));background-size:200% 100%;animation:sheen 2.4s linear infinite;color:#fff}
 @keyframes sheen{to{background-position:-200% 0}}
 
@@ -793,6 +815,110 @@ body{background:#a61019;overscroll-behavior:none}
 .trip{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
 .trip .big{font-family:var(--display);font-size:40px;line-height:.9;color:var(--red);grid-row:span 2}
 .trip b{font-size:16px;font-weight:500}.trip span{font-size:13px;color:var(--muted)}
+
+/* --- 10.12 home tiles redesign --- */
+.t-ai{grid-row:span 3!important}
+.t-ai .tl{left:16px;right:50%;top:16px;bottom:16px;align-content:space-between}
+.t-ai .tl b{font-size:31px!important}
+.t-ai .tl small{max-width:128px;font-size:13px}
+.t-ai .fan{right:2px;top:8px;bottom:8px;width:52%}
+.t-ai .fan img{width:64%}
+.t-ai .fan img:nth-child(1){left:0;top:16%;transform:rotate(-10deg)}
+.t-ai .fan img:nth-child(2){right:0;top:18%;transform:rotate(9deg)}
+.t-ai .fan img:nth-child(3){left:18%;top:2%;transform:rotate(-1deg)}
+.t-where{grid-row:span 3!important}
+.t-where .tl{left:16px;right:16px;top:14px;bottom:auto;width:auto;display:flex;align-items:center;justify-content:space-between}
+.t-where .tl b{font-size:30px!important;line-height:1}
+.t-where .tl b br{display:none}
+.t-where .wgo{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 4px 10px rgba(228,30,43,.35)}
+.t-where .mr{left:auto;right:10px;top:52px;width:68%}
+.t-where .tcut{left:12px;right:auto;bottom:12px;width:46%}
+/* --- 10.12 gen screen --- */
+.gen{gap:0}
+.gen .pcard{margin-bottom:18px}
+.gen .faces{position:relative;z-index:2;margin-bottom:-26px;gap:0}
+.gen .faces img{width:50px;height:50px;border:3px solid #fff}
+.gen .faces img+img{margin-left:-12px}
+.gen .gst{width:fit-content;max-width:100%;box-sizing:border-box;background:#fff;border-radius:20px;box-shadow:var(--sh-card);padding:38px 22px 18px;gap:12px;justify-self:center}
+.gen .gst div{font-size:14px;line-height:1.2;white-space:normal}
+.gen .gst div i{width:20px;height:20px}
+.gen .road{margin-top:14px}
+@media (max-width:380px){.gen .gst{padding:36px 16px 16px}.gen .gst div{font-size:13px;white-space:nowrap}.gen .gst div i{width:18px;height:18px}}
+/* --- 10.12 tracking UI polish --- */
+.uzmap .tag2{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap}
+.uzmap .tag2>span{background:rgba(255,255,255,.18);backdrop-filter:blur(4px);color:#fff;border-radius:999px;padding:4px 8px;font-size:11px;white-space:nowrap}
+.uzmap .tag2 b{font-weight:700;margin-right:4px}
+.aimini{padding:12px 14px 12px 12px}
+.aimini b{font-size:16px;font-weight:600;line-height:1.15;margin-bottom:4px}
+.aimini small{font-size:12.5px;opacity:.85}
+.vhead{display:grid;gap:4px}
+.vhead .pl{font-size:16px;font-weight:600}
+.vhead .when{font-size:13px;color:var(--muted);padding-left:22px}
+.mhd{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nownext .r.wv,.nownext .r:has(.lb){align-items:center}
+.nownext .lb{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.nownext .r b{display:block;font-weight:600;line-height:1.25}
+.nownext .tm{font-size:13px;font-weight:600;color:var(--ink)}
+/* --- 10.12 region programme --- */
+.evp h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1;color:var(--red);margin:0 0 6px}
+.evp ol{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.evp ol::before{content:"";position:absolute;left:52px;top:8px;bottom:8px;border-left:2px dotted #efb3b8}
+.evp li{display:grid;grid-template-columns:40px 1fr;gap:24px;align-items:center;padding:7px 0;font-size:13.5px;white-space:nowrap;position:relative}
+.evp li::before{content:"";position:absolute;left:48px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--red);box-sizing:border-box}
+.evp li:first-child::before{background:var(--red)}
+.evp time{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:370px){.evp li{grid-template-columns:36px 1fr;gap:24px;font-size:12.5px}.evp li::before{left:41px}.evp ol::before{left:45px}.evp time{font-size:12px}}
+/* --- 10.12 draw banner --- */
+.drawban{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;margin-top:10px;padding:10px 14px 10px 10px;border-radius:14px;color:#fff;background:linear-gradient(120deg,var(--red) 0%,#c40f1c 100%);box-shadow:0 6px 16px -8px rgba(228,0,43,.6)}
+.drawban .ic{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+.drawban .ic svg{width:22px;height:22px}
+.drawban b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+.drawban small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.when1:has(.drawban){display:grid}
+/* --- 10.12 UI UX Pro Max pass: touch, type, a11y, motion --- */
+html{-webkit-text-size-adjust:100%}
+button,[role=button],a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled){cursor:pointer}
+button:not(:disabled):active,[role=button]:active{opacity:.82;transition:opacity .08s}
+button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+.h1,h2,h3{text-wrap:balance}
+.back{min-height:44px;padding:10px 16px;font-size:14px;display:inline-flex;align-items:center}
+.dots{gap:0}
+.dots button{width:32px;height:44px}
+.dots button::after{width:8px;height:8px}
+.linkb{min-height:44px;padding:10px 16px}
+.gall .gh button{min-height:44px;min-width:44px;padding:0 6px}
+.days button{min-height:52px;padding:8px 0}
+.days button small{font-size:11px}
+.chip{font-size:11.5px;padding:4px 10px}
+
+.nownext .lb{font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* --- 10.12 jetour banner + countdown --- */
+.drawban{grid-template-columns:84px 1fr;gap:10px;padding:8px 14px 8px 6px;overflow:visible}
+.drawban .jt{width:92px;height:auto;margin:-10px -6px -6px -4px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.cnt{gap:8px}
+.cnt>div{background:var(--g1);border-radius:14px;padding:10px 0 8px;display:grid;justify-items:center;gap:4px}
+.cnt span{display:block;background:none;border-radius:0;padding:0;font-size:28px;font-weight:600;line-height:1}
+.cnt small{font-size:11px;letter-spacing:.04em}
+/* --- 10.12 map dates v3 --- */
+.uzmap .tag2{left:14px;right:14px;top:12px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 22px;flex-wrap:nowrap}
+.uzmap .tag2>span{background:none;backdrop-filter:none;padding:0;border-radius:0;display:grid;gap:1px;font-size:inherit}
+.uzmap .tag2>span+span{padding-left:22px;margin-left:-22px;border-left:1px solid rgba(255,255,255,.35);padding-left:14px;margin-left:-8px}
+.uzmap .tag2 small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;color:#fff}
+.uzmap .tag2 b{font-size:15px;font-weight:600;margin:0;color:#fff;white-space:nowrap}
+.drawban b{white-space:nowrap;font-size:15px;letter-spacing:-.01em}
+.drawban{grid-template-columns:78px 1fr}
+.drawban .jt{width:86px}
+@media (max-width:380px){.drawban b{white-space:normal;font-size:14.5px}.drawban small{font-size:11.5px}}
+.drawban>span{min-width:0}
+.drawban{grid-template-columns:66px 1fr;padding:10px 14px 10px 10px}
+.drawban .jt{width:66px;margin:0}
+/* --- 10.12 seamless convoy loop --- */
+.ctruck .ct{left:0;display:flex;gap:0;width:max-content;animation:ctloop 18s linear infinite}
+.ctruck .cg{display:flex;gap:14px;align-items:flex-end;padding-right:60px;flex:none}
+@keyframes ctloop{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 </style></head><body>
 <div class="app mini on" id="mini">
   <div class="scroll" id="scroll"><div id="view"></div></div>
@@ -868,7 +994,7 @@ function cityState(c){
   const next=s.find(x=>n<x[0]); if(next) return {k:"soon",slot:next};
   return {k:"done",slot:s[s.length-1]};
 }
-const chip=k=>k==="live"?'<span class="chip live">в пути</span>':k==="today"?'<span class="chip today">сегодня</span>':k==="here"?'<span class="chip today">на площадке</span>':k==="soon"?'<span class="chip soon">скоро</span>':'<span class="chip done">был</span>';
+const chip=k=>k==="live"?'<span class="chip live">в пути</span>':k==="today"?'<span class="chip today">сегодня</span>':k==="here"?'<span class="chip today">уже здесь</span>':k==="soon"?'<span class="chip soon">скоро</span>':'<span class="chip done">уже был</span>';
 function cdHTML(target){ return `<div class="cnt" data-cd="${target}">${["дней","часов","минут","секунд"].map(l=>`<div><span>00</span><small>${l}</small></div>`).join("")}</div>`; }
 function tickCD(){ $$("[data-cd]").forEach(el=>{ let ms=Math.max(0,+el.dataset.cd-now()); const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60]; el.querySelectorAll("span").forEach((s,i)=>s.textContent=String(v[i]).padStart(2,"0")); }); }
 setInterval(tickCD,1000);
@@ -882,7 +1008,7 @@ function playIntro(next){
   const el=$("#intro");
   const flakes=[...Array(22)].map(()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${6+Math.random()*8}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*8}s;--dx:${(Math.random()*40-20).toFixed(0)}px">❄</span>`).join("");
   el.innerHTML=`<video class="ivid" src="vid/intro.mp4" poster="img/truck-convoy.webp" autoplay muted playsinline preload="auto"></video><div class="shade"></div>
-    <div class="ititle"><img src="img/cc-logo-white.webp" alt="Coca-Cola"><h1>праздник<br>едет к вам</h1><p>Новогодний караван Coca-Cola</p></div>${flakes}<span class="skip">Пропустить</span>`;
+    <div class="ititle"><h1>Станьте звездой<br>праздника с</h1><img class="ilogo" src="img/cc-logo-white.webp" alt="Coca-Cola"></div>${flakes}<span class="skip">Пропустить</span>`;
   const v=el.querySelector("video"); try{ v.play().catch(()=>{}); }catch(e){}
   el.classList.remove("out","play"); void el.offsetWidth; el.classList.add("play");
   const done=()=>{ if(el._done) return; el._done=true; el.classList.add("out"); try{v.pause()}catch(e){} next(); };
@@ -895,10 +1021,10 @@ function showWelcome(){
   const coins=[[-120,-150,-40],[-70,-205,25],[0,-230,-15],[75,-200,35],[125,-140,-30],[-150,-60,20],[150,-70,-25]].map(([x,y,r],i)=>`<img class="c" src="img/p-tanga.webp" alt="" style="--x:${x}px;--y:${y}px;--r:${r*6}deg;--d:${(i%4)*.06}s">`).join("");
   const cf=[...Array(18)].map((_,i)=>{const a=(-170+i*9.5)*Math.PI/180,r=110+(i%4)*38;return `<i style="background:${i%3?"#fff":"#ffd84a"};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r-20).toFixed(0)}px;--r:${(i%2?1:-1)*(200+i*25)}deg;--d:${(i%5)*.04}s"></i>`}).join("");
   w.innerHTML=`<div class="stage"><div class="g2"><span class="rays2"></span><span class="shine"></span><span class="g2s"><img class="bx" src="img/box-body.webp" alt="">${coins}<img class="lc" src="img/box-lid.webp" alt=""></span><span class="bigw"><img src="img/p-tanga.webp" alt=""></span><span class="cf">${cf}</span></div></div>
-    <div class="tx"><span class="big">+40 танга</span><p>Подарок от каравана: хватит на две открытки, где главный герой — вы</p><button class="btn w" id="welOk">Создать открытку</button><button class="wlater" id="welLater">Сначала осмотреться</button></div>`;
+    <div class="tx"><span class="big">Дарим вам<br>40 танга</span><span class="wtap">Нажмите, чтобы продолжить</span></div>`;
   w.classList.remove("on"); void w.offsetWidth; w.classList.add("on");
-  $("#welOk").onclick=()=>{ w.classList.remove("on"); st.welcomed=true; countUp(40); setTimeout(()=>{ st.ai="scene"; go("ai"); },700); };
-  $("#welLater").onclick=()=>{ w.classList.remove("on"); st.welcomed=true; countUp(40); };
+  w.classList.remove("ready"); clearTimeout(w._rt); w._rt=setTimeout(()=>w.classList.add("ready"),3600);
+  w.onclick=()=>{ if(!w.classList.contains("on")||!w.classList.contains("ready")) return; w.classList.remove("on","ready"); st.welcomed=true; countUp(40); };
 }
 function countUp(to){ const from=st.bal; st.bal=to+from; const t1=performance.now(); const step=()=>{ const p=Math.min(1,(performance.now()-t1)/900); $$(".bal span").forEach(s=>s.textContent=Math.round(from+(st.bal-from)*p)); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 const balHTML=()=>`<span class="bal">${coin}<span>${st.bal}</span></span>`;
@@ -907,10 +1033,10 @@ const balHTML=()=>`<span class="bal">${coin}<span>${st.bal}</span></span>`;
 function consent(){
   const [a,b]=st.consent;
   return `<div class="cons">
-    <div class="hero"><img src="img/truck-hero.webp" alt=""><div><img src="img/cc-logo-white.webp" alt="Coca-Cola"><b>станьте звездой каравана</b><span class="hs">Сделайте открытку со своим фото — и увидьте её на экранах новогоднего каравана</span></div></div>
+    <div class="hero"><img src="img/truck-hero.webp" alt=""><div><b>Станьте звездой<br>праздника с</b><img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><span class="hs">Создайте свою новогоднюю открытку и найдите её на экранах Каравана!</span></div></div>
     <div class="body">
       <button class="chk" role="checkbox" aria-checked="${a}" data-chk="0"><span class="b"></span><span>Принимаю <u>условия участия</u></span></button>
-      <button class="chk" role="checkbox" aria-checked="${b}" data-chk="1"><span class="b"></span><span>Разрешаю использовать мои фото в открытках и на экранах каравана</span></button>
+      <button class="chk" role="checkbox" aria-checked="${b}" data-chk="1"><span class="b"></span><span>Даю согласие на показ моего фото на экранах Каравана.</span></button>
       <button class="btn w" id="accept" ${a&&b?"":"disabled"}>Поехали</button>
     </div></div>`;
 }
@@ -931,15 +1057,15 @@ function miniRoute(){
 }
 function tiles(){
   return `<div class="scr tilescr">
-    <div class="toprow"><h2>Праздник едет к вам</h2>${balHTML()}</div>
-    <div class="steps3"><span><b>1</b>Сделайте открытку с собой</span><span><b>2</b>Встретьте караван в своём городе</span><span><b>3</b>Увидьте себя на экране каравана</span></div>
+    <div class="toprow"><span class="ctruck" aria-hidden="true"><span class="ct"><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f11.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f11.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span></span></span>${balHTML()}</div>
+    <div class="steps3"><span><i class="sv"><img class="v1" src="img/pc-f05.webp" alt=""></i>Добавьте себя в открытку!</span><span><i class="sv"><img class="v2" src="img/truck-region-r.webp" alt=""></i>Встречайте новогодний Караван!</span><span><i class="sv"><span class="v3"><img src="img/win-f05.webp" alt=""></span></i>Станьте частью праздника!</span></div>
     <div class="metro">
       <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f11.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
-        <span class="tl"><span style="display:grid;gap:6px"><b>Волшебная<br>открытка</b><small>Ваше фото в новогодней сцене и Coca-Cola в подарок</small></span><span class="go">Создать · 20 ${coin}</span></span></button>
-      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>Где караван</b><small>${trackInfo()}</small><small>${nextStop()}</small></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
-      <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><span class="tag">Промо</span><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span><span class="cta">Bayram Promo ›</span></span></button>
+        <span class="tl"><span style="display:grid;gap:6px"><b>Моя<br>открытка</b><small>Выберите, как встретите Новый&nbsp;год</small></span><span class="go">Создать · 20 ${coin}</span></span></button>
+      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>Где караван</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
+      <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span></span></button>
     </div>
-    <p class="more"><b>И ещё много интересного</b>скоро в караване</p>
+    <p class="more"><b>Станьте частью праздника!</b></p>
   </div>`;
 }
 
@@ -948,7 +1074,7 @@ function landing(){
   return `<div class="scr land">
     <div class="head"><span class="lk"><img src="img/cc-logo-white.webp" alt="Coca-Cola"><span>новогодний караван</span></span>${balHTML()}</div>
     <div class="card aic">
-      <div class="toprow"><h2 class="h1">Волшебная открытка</h2><span class="cap">20 ${coin}</span></div>
+      <div class="toprow"><h2 class="h1">Моя открытка</h2><span class="cap">20 ${coin}</span></div>
       <p class="sub">Загрузите селфи, и мы поместим вас в новогоднюю сцену Coca-Cola.</p>
       <div class="shots">${PS.map((x,i)=>`<button data-ps="${i}"><img src="img/pc-${x.cards[0].k}.webp" alt="" style="object-position:50% 60%"><span>${x.n}</span></button>`).join("")}</div>
       <button class="btn r" data-go="ai">Создать открытку</button>
@@ -969,17 +1095,20 @@ function landing(){
 /* real route map (from the final route table): image + caravan driving along the route */
 function liveBlock(c,sl,k){ const m=routeMap(c,sl,k||"live"); if(!m) return ""; st._map=m;
   const live=m.k==="live";
-  const rows=live?`<div class="r"><span class="dot" style="background:var(--red);box-shadow:0 0 0 4px #fde8e9"></span><span id="nowTxt">…</span><span></span></div><div class="r"><span class="dot" style="background:var(--g2)"></span><span>Площадка: <b id="nextTxt">…</b></span><small id="etaTxt"></small></div>`
-    :`<div class="r"><span class="dot" style="background:#fff;border:2.5px solid var(--red)"></span><span>Старт: стоянка каравана</span><span></span></div><div class="r"><span class="dot" style="background:var(--red)"></span><span>Площадка: <b>${m.stops[1]}</b></span><small>${TIME.reg}</small></div>`;
+  const rows=live?`<div class="r"><span class="dot" style="background:var(--red);box-shadow:0 0 0 4px #fde8e9"></span><span id="nowTxt">…</span><span></span></div><div class="r"><span class="dot" style="background:var(--g2)"></span><span><small class="lb">Ждём вас</small><b id="nextTxt">…</b></span><small id="etaTxt" class="tm"></small></div>`
+    :`<div class="r wv"><span class="dot" style="background:var(--red)"></span><span><small class="lb">Ждём вас</small><b>${m.stops[1]}</b></span><small class="tm">${TIME.reg}</small></div>`;
   return `<div class="livemap" data-bigmap role="button" aria-label="Открыть карту крупнее">${m.svg}${live?'<span class="chip live">в пути</span>':""}<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="mx" data-closemap aria-label="Закрыть карту">×</button></div><div class="nownext">${rows}</div>`; }
+const PROG=[["19:00","Поём «Праздник к нам приходит»"],["19:10","Встречаем Караван и Санту"],["19:15","Танцуем с Полярным мишкой"],["19:20","Баттл «Кока!» — «Кола!»"],["19:25","Угадываем новогодние хиты"],["19:35","Шоу танцевальной команды"],["19:40","Запускаем волну позитива"],["19:45","Пишем письмо себе в будущее"]];
+const PROG_T=[["19:00","Пре-пати с DJ"],["19:10","Встречаем Караван и поющих Сант"],["19:20","Танцуем с Полярным мишкой"],["19:25","Скандируем «Кока!» — «Кола!»"],["19:30","Угадываем новогодние хиты"],["19:40","Танцевальная вечеринка"],["19:45","Световая волна из фонариков"],["19:50","Пишем письмо себе в 2027-й"]];
+function progHTML(L){ L=L||PROG; return `<div class="card evp"><h3>Что будет</h3><ol>${L.map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join("")}</ol></div>`; }
 function regionPanel(c,full){
   const s=cityState(c), sl=s.slot;
   let trk="";
-  if(s.k==="live") trk=full?liveBlock(c,sl,"live"):`<span class="chip live" style="justify-self:start">едет к площадке</span>`;
-  else if(s.k==="here") trk=`<span class="cap">Караван уже на площадке. Ждём вас!</span>`+(full?liveBlock(c,sl,"here"):"");
-  else if(s.k==="done") trk=`<span class="cap">Караван уже побывал здесь</span>`+(full?liveBlock(c,sl,"done"):"");
-  else if(full) trk=`<span class="cap">Маршрут каравана до площадки</span>`+liveBlock(c,sl,"soon");
-  return `<div class="pl">${pinIc}<span>${c.p}</span></div><span class="cap">${c.d} декабря · ${TIME.reg}</span>${trk}`;
+  if(s.k==="live") trk=full?liveBlock(c,sl,"live"):`<span class="chip live" style="justify-self:start">в пути</span>`;
+  else if(s.k==="here") trk=`<span class="cap">Караван уже здесь. Ждём вас!</span>`+(full?liveBlock(c,sl,"here"):"");
+  else if(s.k==="done") trk=`<span class="cap">Караван уже был здесь. Спасибо, что пришли!</span>`+(full?liveBlock(c,sl,"done"):"");
+  else if(full) trk=`<span class="mhd">Как Караван поедет</span>`+liveBlock(c,sl,"soon");
+  return `<div class="vhead"><div class="pl">${pinIc}<span>${c.p}</span></div><span class="when">${c.d} декабря · ${TIME.reg}</span></div>${trk}`;
 }
 /* route accordion (landing + route screen) */
 function tashPanel(c){
@@ -987,11 +1116,11 @@ function tashPanel(c){
   const sl=slots(c)[st.tday]; const day=sl[2]; const k=n>=sl[0]&&n<sl[1]?"live":n<sl[0]?"soon":n<sl[1]+3*36e5?"here":"done";
   let trk="";
   if(k==="live"){ trk=liveBlock(c,sl,"live"); }
-  else if(k==="soon"){ trk=`<span class="cap">До приезда каравана</span>${cdHTML(sl[0])}`+(st.screen==="city"?liveBlock(c,sl,"soon"):""); }
-  else if(k==="here") trk=`<span class="cap">Караван уже на площадке. Ждём вас!</span>`+(st.screen==="city"?liveBlock(c,sl,"here"):"");
+  else if(k==="soon"){ trk=`<span class="cap">До приезда Каравана</span>${cdHTML(sl[0])}`+(st.screen==="city"?liveBlock(c,sl,"soon"):""); }
+  else if(k==="here") trk=`<span class="cap">Караван уже здесь. Ждём вас!</span>`+(st.screen==="city"?liveBlock(c,sl,"here"):"");
   else trk=`<span class="cap">Этот день прошёл. Выберите другой.</span>`;
   return `<div class="days" role="group" aria-label="День">${c.days.map((x,i)=>{const q=slots(c)[i]; const lv=n>=q[0]&&n<q[1]; return `<button data-tday="${i}" aria-pressed="${i===st.tday}">${x.d}<small>дек</small>${lv?'<span class="ld"></span>':""}</button>`}).join("")}</div>
-    <div class="when1"><span class="pl2">${pinIc}<span><b>${TIME.tash}</b> · ${day.p}</span></span>${day.draw?`<span class="drawpill">${carIc}${day.draw===1?"Розыгрыш авто":`Розыгрыш ${day.draw} авто`}</span>`:""}</div>
+    <div class="when1"><span class="pl2">${pinIc}<span><b>${TIME.tash}</b> · ${day.p}</span></span>${day.draw?`<span class="drawban"><img class="jt" src="img/jetour-ico.webp" alt="Jetour T1"><span><b>${day.draw===1?"Розыгрыш автомобиля":`Розыгрыш ${day.draw} автомобилей`}</b><small>В 18:00 · прямой эфир в боте</small></span></span>`:""}</div>
     ${trk}`;
 }
 function accItem(c){
@@ -1000,7 +1129,7 @@ function accItem(c){
   let panel="";
   if(open){
     if(c.days) panel=tashPanel(c)+(cityState(c).k==="live"?`<button class="btn r sm" data-city="tashkent" style="width:100%">Смотреть на карте</button>`:"");
-    else panel=regionPanel(c,false)+(s.k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день<span class="t"></span></button>`:"")+(s.k==="live"?`<button class="btn r sm" data-city="${c.id}" style="width:100%">Смотреть на карте</button>`:"");
+    else panel=regionPanel(c,false)+(s.k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день до приезда<span class="t"></span></button>`:"")+(s.k==="live"?`<button class="btn r sm" data-city="${c.id}" style="width:100%">Смотреть на карте</button>`:"");
   }
   return `<div class="acc${open?" open":""}${c.days?" tash":""}"><button class="acch" data-acc="${c.id}" aria-expanded="${open}"><span class="dt">${date}</span><span class="nm"><b>${c.ru}</b><small>${c.days?"6 дней, 6 площадок":c.p}</small></span>${chip(s.k)}${cvIc}</button>${open?`<div class="accp">${panel}</div>`:""}</div>`;
 }
@@ -1009,7 +1138,7 @@ function uzMap(){
   const dot=c=>{const k=cityState(c).k; const x=c.x*9,y=c.y*6.08; const fill=k==="live"||k==="today"||k==="here"?"#ffd84a":k==="done"?"#e41e2b":"#fff"; const big=c.days?9:6.5;
     return `<g data-acc="${c.id}" style="cursor:pointer">${k==="live"||k==="today"||k==="here"?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" opacity=".35"><animate attributeName="r" values="8;20;8" dur="1.6s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="${big}" fill="${fill}" stroke="#fff" stroke-width="3"/>
     <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="24" font-weight="500" font-family="TCCC Unity,system-ui">${c.ru}</text></g>`;};
-  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><path d="${UZ_PATH}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag">Регионы 18–29 дек · Ташкент 25–30 дек</span></div>`;
+  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><path d="${UZ_PATH}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag2"><span><small>Регионы</small><b>18–29 декабря</b></span><span><small>Ташкент</small><b>25–30 декабря</b></span></span></div>`;
 }
 function activeCities(){ return ORDER.map(c=>({c,s:cityState(c)})).filter(o=>["live","today","here"].includes(o.s.k)); }
 function nextStop(){ const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0])[0]; return n?`Дальше: ${n.c.ru}, ${fmtD(n.s.slot[0])}`:""; }
@@ -1023,18 +1152,18 @@ function trackScreen(){
   const up=all.filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0]);
   const tm=c=>c.days?TIME.tash:TIME.reg;
   const card=o=>{ const k=o.s.k, p=o.s.slot[2].p;
-    const when=k==="live"?`едет к «${p}»`:k==="here"?`на площадке «${p}»`:`${p} · ${tm(o.c)}`;
-    return `<button class="trk-c" data-city="${o.c.id}"><span class="nm"><b>${o.c.ru}</b><small>${when}</small></span><span class="chip ${k==="live"?"live":"today"}">${k==="live"?"в пути":k==="here"?"на месте":"сегодня"}</span>${cvIc}</button>`; };
+    const when=k==="live"?`едет к «${p}»`:k==="here"?`уже в «${p}»`:`${p} · ${tm(o.c)}`;
+    return `<button class="trk-c" data-city="${o.c.id}"><span class="nm"><b>${o.c.ru}</b><small>${when}</small></span><span class="chip ${k==="live"?"live":"today"}">${k==="live"?"в пути":k==="here"?"уже здесь":"сегодня"}</span>${cvIc}</button>`; };
   const row=o=>{ const k=o.s.k, t=o.c.days;
     const sub=t?`25–30 дек · 6 площадок · ${TIME.tash}`:`${o.c.d} дек · ${o.c.p} · ${TIME.reg}`;
-    const ch=k==="done"?'<span class="chip done">был</span>':k==="soon"?"<span></span>":'<span class="chip today">сегодня</span>';
+    const ch=k==="done"?'<span class="chip done">уже был</span>':k==="soon"?"<span></span>":'<span class="chip today">сегодня</span>';
     return `<button class="trk-c${k==="done"?" past":""}" data-city="${o.c.id}"><span class="nm"><b>${o.c.ru}</b><small>${sub}</small></span>${ch}${cvIc}</button>`; };
   const list=st.routeAll?all.slice().sort((x,y)=>slots(x.c)[0][0]-slots(y.c)[0][0]):up.slice(0,3);
-  return `<div class="scr"><button class="back" data-go="home">‹ Назад</button><h2 class="h1">Где караван сейчас</h2>
+  return `<div class="scr"><button class="back" data-go="home">‹ Назад</button><h2 class="h1">Где Караван сейчас</h2>
     ${uzMap()}
     <div class="secth"><h3>Сейчас</h3></div>
-    ${a.length?`<div class="trk-l">${a.map(card).join("")}</div>`:`<div class="card"><span class="cap">Караван в пути к следующему городу</span></div>`}
-    <div class="secth"><h3>${st.routeAll?"Весь маршрут":"Дальше"}</h3>${st.routeAll?"<span>12 городов</span>":""}</div>
+    ${a.length?`<div class="trk-l">${a.map(card).join("")}</div>`:`<div class="card"><span class="cap">Караван едет в следующий город</span></div>`}
+    <div class="secth"><h3>${st.routeAll?"Весь маршрут":"Скоро приедет"}</h3>${st.routeAll?"<span>12 городов</span>":""}</div>
     <div class="trk-l" id="allroute">${list.map(row).join("")}</div>
     <button class="btn w" data-allroute style="border:1px solid var(--g2)">${st.routeAll?"Свернуть":"Весь маршрут"}</button>
   </div>`;
@@ -1073,7 +1202,7 @@ function animateTruck(m){
   const step=()=>{ if(!document.body.contains(done)) return;
     const p=Math.min(1,p0+((performance.now()-s0)/1000)*.012); place(p);
     const el=$("#nowTxt");
-    if(el){ el.innerHTML=p>=1?`Караван на площадке`:`Караван едет к площадке`; $("#nextTxt").textContent=m.stops[1];
+    if(el){ el.innerHTML=p>=1?`Караван уже здесь`:`Караван в пути`; $("#nextTxt").textContent=m.stops[1];
       const mins=p>=1?0:Math.max(1,Math.round((1-p)*(m.slot[1]-m.slot[0])/6e4)); $("#etaTxt").textContent=p>=1?"":`через ${mins} мин`; }
     if(p<1) raf=requestAnimationFrame(step); };
   step();
@@ -1084,9 +1213,9 @@ function city(){
   return `<div class="scr">
     <button class="back" data-go="${st._cityFrom==="track"||st._cityFrom==="route"?st._cityFrom:"home"}">‹ Назад</button>
     <div class="cityban"><img src="img/truck-hero.webp" alt=""><div class="ov"><b>${c.ru}</b><small>${c.days?`25–30 декабря · ${TIME.tash}`:`${c.d} декабря · ${c.p}`}</small></div></div>
-    <button class="aimini" data-go="ai"><img src="img/pc-f05.webp" alt="" style="object-position:50% 0"><span><b>Создать волшебную открытку</b><small>Выберите свой Новый год. Открытка может появиться на экранах каравана</small></span>${chev}</button>
-    <div class="card">${c.days?tashPanel(c):regionPanel(c,true)}</div>
-    ${c.days?`<button class="sw" role="switch" aria-checked="${!!st.remind["t"+st.tday]}" data-remind="t${st.tday}">Напомнить за час до выезда<span class="t"></span></button>`:cityState(c).k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день<span class="t"></span></button>`:""}
+    <button class="aimini" data-go="ai"><img src="img/pc-f05.webp" alt="" style="object-position:50% 0"><span><b>Сделайте открытку<br>с&nbsp;собой</b><small>${c.days?"И найдите её на экранах Каравана":"Выберите, как встретите Новый год"}</small></span>${chev}</button>
+    <div class="card">${c.days?tashPanel(c):regionPanel(c,true)}</div>${c.days?(()=>{ const d=c.days[st.tday]||{}; return progHTML(d.draw?[["18:00",d.draw===1?"Розыгрыш автомобиля":`Розыгрыш ${d.draw} автомобилей`]].concat(PROG_T):PROG_T); })():cityState(c).k!=="done"?progHTML():""}
+    ${c.days?`<button class="sw" role="switch" aria-checked="${!!st.remind["t"+st.tday]}" data-remind="t${st.tday}">Напомнить за час до приезда<span class="t"></span></button>`:cityState(c).k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день до приезда<span class="t"></span></button>`:""}
   </div>`;
 }
 
@@ -1141,18 +1270,17 @@ function ai(){
   }
   if(st.ai==="gen"){ const n=st.sel.length;
     return `<div class="scr"><div class="gen"><div class="genbox"><div class="fs" style="--n:${n}">${st.sel.map(i=>`<img src="img/${GALLERY[i].f}.webp" alt="">`).join("")}</div></div>
-      <div class="gst" id="gst"><div class="on"><i></i>Находим лица</div><div><i></i>Собираем сцену «${s.n}»</div><div><i></i>Добавляем свет и снег</div></div></div></div>`;
+      <div class="gst" id="gst"><div class="on"><i></i>Находим лицо</div><div><i></i>Добавляем вас в открытку</div><div><i></i>Добавляем праздничного блеска</div></div></div></div>`;
   }
   if(st.ai==="done"){ const [sq,sto]=resOf(); const m=st.mine[st.mine.length-1];
     return `<div class="scr">
       <div class="toprow"><button class="back" data-aistep="scene">‹ Новая открытка</button>${balHTML()}</div>
-      <h2 class="h1" style="text-align:center">Открытка готова</h2>
+      <h2 class="h1" style="text-align:center">Ваша открытка готова!</h2>
       <div class="seg" role="group"><button data-rv="story" aria-pressed="${st.view==="story"}">Stories 9:16</button><button data-rv="sq" aria-pressed="${st.view==="sq"}">Экран каравана 1:1</button></div>
       <div class="resv">${st.view==="story"?`<img class="sto" src="img/${sto}.webp" alt="Открытка в формате Stories">`:`<img class="sq" src="img/${sq}.webp" alt="Открытка 1:1">`}${st.ex?`<span class="tagx">пример</span>`:""}</div>
-      <div class="row2b"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/${sto}.webp">В Stories</button></div>
-      ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими селфи, чтобы получить промокод.</span><button class="btn r" data-aistep="scene">Создать свою</button></div>`:
+      <div class="row2b"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/${sto}.webp">Поделиться в Stories</button></div>
+      ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими селфи.</span><button class="btn r" data-aistep="scene">Создать свою</button></div>`:
       `<div class="card">
-        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/></svg></span><span>Промокод на бесплатную Coca-Cola на остановке каравана<br><code>${st.promo}</code></span></div>
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>Открытка может появиться на экранах каравана<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
       </div>`}
       <button class="linkb" data-go="home">На главную</button>
@@ -1160,7 +1288,7 @@ function ai(){
   }
   return `<div class="scr">
     <div class="toprow"><button class="back" data-go="home">‹ Назад</button>${balHTML()}</div>
-    <h2 class="h1">Волшебная открытка</h2><p class="sub">Выберите сцену и загрузите селфи. Готовая открытка в формате Stories.</p>
+    <h2 class="h1">Моя открытка</h2><p class="sub">Выберите сцену и загрузите селфи. Готовая открытка в формате Stories.</p>
     <div class="scn" role="group" aria-label="Сцена">${SCENES.map((x,i)=>`<button data-scene="${i}" aria-pressed="${i===st.scene}"><img src="img/${x.img}.webp" alt=""><span><b>${x.n}</b><small>${x.ppl}</small></span></button>`).join("")}</div>
     ${s.id==="disco"?`<div class="card" style="gap:8px"><b style="font-weight:500">Сколько человек в кадре?</b><div class="cntp" role="group">${[1,2,3,4].map(n=>`<button data-dn="${n}" aria-pressed="${n===st.dn}">${n}</button>`).join("")}<span class="cap">по одному селфи на человека</span></div></div>`:""}
     <div class="paybar"><span>Стоимость</span><b>20 ${coin}</b></div>
@@ -1244,7 +1372,7 @@ mini.addEventListener("click",e=>{
   if(b.dataset.toast){ toast(b.dataset.toast); return; }
   if(b.dataset.igstory){ igStory(b.dataset.igstory); return; }
   if(b.dataset.tday!=null){ st.tday=+b.dataset.tday; render(false); return; }
-  if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?"Бот напомнит заранее":"Напоминание выключено"); return; }
+  if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?"Напомним в боте":"Напоминание выключено"); return; }
   if(b.dataset.pbday!=null){ st.pbDay=+b.dataset.pbday; st.pbSlot=-1; render(false); return; }
   if(b.dataset.pbslot!=null){ st.pbSlot=+b.dataset.pbslot; render(false); return; }
   if(b.hasAttribute("data-buy")){ const d=byId("tashkent").days[st.pbDay].d, t=["18:00","19:00","20:00"][st.pbSlot];
@@ -1274,18 +1402,18 @@ $("#sheet").addEventListener("click",e=>{
 
 /* ---------- AI postcards (GForce Caravan Postcard 2027) ---------- */
 const PS=[
-  {id:"disco",n:"Диско",img:"inst-disco",cards:[
+  {id:"disco",n:"На танцполе!",img:"inst-disco",cards:[
     {k:"f01",h:["Задайте 2027 году свой ритм!","2027-yilga o‘z ritmingizni baxsh eting!"],n:2,ex:[0,1]},
     {k:"f02",h:["Пусть 2027 станет бесконечной вечеринкой!","2027-yilingiz tuganmas bazmga aylansin!"],n:1,ex:[0]},
     {k:"f03",h:["Нырните в 2027 в диско-чилл настроении!","2027-yilga disko-chill kayfiyatida sho‘ng‘ing!"],n:1,ex:[0]},
     {k:"f04",h:["Пусть ваш Новый год будет на 100 баллов из 10!","Yangi yilingiz 10 balldan 100 ballga arzigulik bo‘lsin!"],n:1,ex:[0]},
     {k:"f05",h:["Сияйте в Новом году ярче диско-шара!","Yangi yilda diskoshardan ham yorqinroq porlang!"],n:1,ex:[0]}]},
-  {id:"dast",n:"Дастархан",img:"inst-dast",cards:[
+  {id:"dast",n:"В кругу семьи!",img:"inst-dast",cards:[
     {k:"f06",h:["Пусть 2027 будет полон вкусных моментов!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
     {k:"f07",h:["Желаю, чтобы этот год стал самым вкусным!","Yilingiz eng mazali yil bo‘lishini tilayman!"],n:1,ex:[0]},
     {k:"f08",h:["Начните 2027 в хорошей компании и продолжайте так весь год!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
     {k:"f09",h:["Пусть весь 2027 будет одним большим дастарханом!","Butun 2027-yil bitta katta dasturxon bo‘lsin!"],n:2,ex:[0,1]}]},
-  {id:"bath",n:"Полярный бассейн",img:"inst-bath",cards:[
+  {id:"bath",n:"С белым мишкой!",img:"inst-bath",cards:[
     {k:"f10",h:["Пусть 2027 пройдёт спокойно и в удовольствие!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
     {k:"f11",h:["Наслаждайтесь 2027 и плавайте в океане счастья!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:3,ex:[0,1,2]},
     {k:"f12",h:["Пусть 2027 будет белым и мягким, как пух!","2027-yilingiz oppoq va momiqdek mayin o‘tsin!"],n:2,ex:[0,1]},
@@ -1326,7 +1454,7 @@ function ai(){
   const S=PS[st.ps], C=curCard();
   if(st.ai==="card") return `<div class="scr">
     <div class="toprow"><button class="back" data-pstep="scene">‹ Сцены</button>${balHTML()}</div>
-    <h2 class="h1">${S.n}</h2><p class="sub">Выберите открытку. Мы поставим в неё вас и друзей.</p>
+    <h2 class="h1">${S.n}</h2><p class="sub">Выберите открытку, добавьте фото и скачайте</p>
     <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="img/pc-${c.k}.webp" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
     <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="Открытка ${i+1}"></button>`).join("")}</div>
     <button class="btn r" data-pstep="pick" id="pickBtn">Выбрать ${ppl(C.n)}</button>
@@ -1337,26 +1465,25 @@ function ai(){
       <div class="tabs"><span>Недавние</span><span>Избранное</span><span>Селфи</span></div>
       <div class="ggrid">${PGAL.map((g,i)=>{const k=st.sel.indexOf(i); return `<button data-pg="${i}" aria-pressed="${k>-1}"><img src="img/${g.f}.webp" alt=""><span class="n">${k>-1?k+1:""}</span></button>`}).join("")}</div>
       <div class="gf"><span>${need===1?"Одно фото, где хорошо видно лицо":`Одно лицо на каждом фото · ${st.sel.length} из ${need}`}</span>
-        <button class="chk dk" role="checkbox" aria-checked="${st.c2}" data-pc2><span class="b"></span><span>Согласен, чтобы эти фото были в открытке и на экранах каравана</span></button>
+        <button class="chk dk" role="checkbox" aria-checked="${st.c2}" data-pc2><span class="b"></span><span>Даю согласие на показ моего фото на экранах Каравана.</span></button>
         <button class="btn r" data-pgo ${st.sel.length===need&&st.c2?"":"disabled"}>Создать · 20 ${coin}</button></div></div>`;
   }
   if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
       <div class="pcard"><img src="img/pc-${C.k}.webp" alt=""><span class="win blur"></span></div>
       <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
-      <div class="gst" id="gst">${["Находим лица","Ставим вас в открытку","Добавляем свет и снег"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
+      <div class="gst" id="gst">${["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
     </div></div>`;
   }
   if(st.ai==="done"){ const m=st.mine[st.mine.length-1];
     return `<div class="scr">
       <div class="toprow"><button class="back" data-pstep="scene">‹ Новая открытка</button>${balHTML()}</div>
-      <h2 class="h1" style="text-align:center">Открытка готова</h2>
+      <h2 class="h1" style="text-align:center">Ваша открытка готова!</h2>
             <div class="pcard"><img src="img/pc-${C.k}.webp" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
-      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}.webp">В Stories</button></div>
-      ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото, чтобы получить промокод.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
+      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}.webp">Поделиться в Stories</button></div>
+      ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
       `<div class="card">
-        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/></svg></span><span>Промокод на бесплатную Coca-Cola на остановке каравана<br><code>${st.promo}</code></span></div>
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>Открытка может появиться на экранах каравана<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
       </div>`}
       <img class="strip" src="img/strip.webp" alt="">
@@ -1364,8 +1491,8 @@ function ai(){
   }
   return `<div class="scr">
     <div class="toprow"><button class="back" data-go="home">‹ Назад</button>${balHTML()}</div>
-    <h2 class="h1">Волшебная открытка</h2><p class="sub">Выберите свой Новый год: сцену, открытку и фото.</p>
-    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="img/pc-${x.cards[j].k}.webp" alt="">`).join("")}</span><span><b>${x.n}</b><small>${x.cards.length} ${x.cards.length<5?"открытки":"открыток"} · ${x.cards.map(c=>c.n).filter((v,j,a)=>a.indexOf(v)===j).sort().join(" или ")} чел.</small></span>${chev}</button>`).join("")}</div>
+    <h2 class="h1">Моя открытка</h2><p class="sub">Как встретите Новый год?<br>Выберите вариант</p>
+    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="img/pc-${x.cards[j].k}.webp" alt="">`).join("")}</span><span><b>${x.n}</b><small>${x.cards.length} ${x.cards.length<5?"открытки":"открыток"}<br>${x.cards.map(c=>c.n).filter((v,j,a)=>a.indexOf(v)===j).sort().join(" или ")} чел.</small></span>${chev}</button>`).join("")}</div>
     <img class="strip" src="img/strip.webp" alt="">
   </div>`;
 }
