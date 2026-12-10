@@ -882,7 +882,7 @@ function playIntro(next){
   const el=$("#intro");
   const flakes=[...Array(22)].map(()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${6+Math.random()*8}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*8}s;--dx:${(Math.random()*40-20).toFixed(0)}px">❄</span>`).join("");
   el.innerHTML=`<video class="ivid" src="vid/intro.mp4" poster="img/truck-convoy.webp" autoplay muted playsinline preload="auto"></video><div class="shade"></div>
-    <div class="ititle"><img src="img/cc-logo-white.webp" alt="Coca-Cola"><h1>праздник<br>едет к вам</h1><p>Новогодний караван Coca-Cola</p></div>${flakes}<span class="skip">Пропустить</span>`;
+    <div class="ititle"><img src="img/cc-logo-white.webp" alt="Coca-Cola"><h1>станьте частью<br>праздника</h1><p>Новогодний караван Coca-Cola</p></div>${flakes}<span class="skip">Пропустить</span>`;
   const v=el.querySelector("video"); try{ v.play().catch(()=>{}); }catch(e){}
   el.classList.remove("out","play"); void el.offsetWidth; el.classList.add("play");
   const done=()=>{ if(el._done) return; el._done=true; el.classList.add("out"); try{v.pause()}catch(e){} next(); };
@@ -931,7 +931,7 @@ function miniRoute(){
 }
 function tiles(){
   return `<div class="scr tilescr">
-    <div class="toprow"><h2>Праздник едет к вам</h2>${balHTML()}</div>
+    <div class="toprow"><h2>Станьте частью<br>праздника</h2>${balHTML()}</div>
     <div class="steps3"><span><b>1</b>Сделайте открытку с собой</span><span><b>2</b>Встретьте караван в своём городе</span><span><b>3</b>Увидьте себя на экране каравана</span></div>
     <div class="metro">
       <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f11.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
