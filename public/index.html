@@ -1057,10 +1057,10 @@ function miniRoute(){
 }
 function tiles(){
   return `<div class="scr tilescr">
-    <div class="toprow"><span class="ctruck" aria-hidden="true"><span class="ct"><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f11.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f11.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span></span></span>${balHTML()}</div>
+    <div class="toprow"><span class="ctruck" aria-hidden="true"><span class="ct"><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span></span></span>${balHTML()}</div>
     <div class="steps3"><span><i class="sv"><img class="v1" src="img/pc-f05.webp" alt=""></i>Добавьте себя в открытку!</span><span><i class="sv"><img class="v2" src="img/truck-region-r.webp" alt=""></i>Встречайте новогодний Караван!</span><span><i class="sv"><span class="v3"><img src="img/win-f05.webp" alt=""></span></i>Станьте частью праздника!</span></div>
     <div class="metro">
-      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f11.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
+      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f09.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
         <span class="tl"><span style="display:grid;gap:6px"><b>Моя<br>открытка</b><small>Выберите, как встретите Новый&nbsp;год</small></span><span class="go">Создать · 20 ${coin}</span></span></button>
       <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>Где караван</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
       <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span></span></button>
@@ -1403,24 +1403,21 @@ $("#sheet").addEventListener("click",e=>{
 /* ---------- AI postcards (GForce Caravan Postcard 2027) ---------- */
 const PS=[
   {id:"disco",n:"На танцполе!",img:"inst-disco",cards:[
-    {k:"f01",h:["Задайте 2027 году свой ритм!","2027-yilga o‘z ritmingizni baxsh eting!"],n:2,ex:[0,1]},
-    {k:"f02",h:["Пусть 2027 станет бесконечной вечеринкой!","2027-yilingiz tuganmas bazmga aylansin!"],n:1,ex:[0]},
-    {k:"f03",h:["Нырните в 2027 в диско-чилл настроении!","2027-yilga disko-chill kayfiyatida sho‘ng‘ing!"],n:1,ex:[0]},
-    {k:"f04",h:["Пусть ваш Новый год будет на 100 баллов из 10!","Yangi yilingiz 10 balldan 100 ballga arzigulik bo‘lsin!"],n:1,ex:[0]},
-    {k:"f05",h:["Сияйте в Новом году ярче диско-шара!","Yangi yilda diskoshardan ham yorqinroq porlang!"],n:1,ex:[0]}]},
+    {k:"f01",h:["Пусть 2027 год звучит в вашем ритме!","2027-yil sizning ritmingizda yangrasin!"],n:2,ex:[0,1]},
+    {k:"f02",h:["Зажигайте на танцполе весь 2027 год!","2027-yil davomida raqs maydonida porlang!"],n:1,ex:[0]},
+    {k:"f03",h:["Пусть весь 2027 год пройдёт в блеске диско!","2027-yilingiz disko jilosi ostida o‘tsin!"],n:1,ex:[0]}]},
   {id:"dast",n:"В кругу семьи!",img:"inst-dast",cards:[
-    {k:"f06",h:["Пусть 2027 будет полон вкусных моментов!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
-    {k:"f07",h:["Желаю, чтобы этот год стал самым вкусным!","Yilingiz eng mazali yil bo‘lishini tilayman!"],n:1,ex:[0]},
-    {k:"f08",h:["Начните 2027 в хорошей компании и продолжайте так весь год!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
-    {k:"f09",h:["Пусть весь 2027 будет одним большим дастарханом!","Butun 2027-yil bitta katta dasturxon bo‘lsin!"],n:2,ex:[0,1]}]},
+    {k:"f04",h:["Зажгите огонёк счастья в 2027 году!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
+    {k:"f05",h:["Весёлых застолий в 2027 году!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
+    {k:"f09",h:["Пусть самые счастливые моменты объединяют вас!","Eng baxtli lahzala sizni birlashtirsin!"],n:4,ex:[0,1,2,3]}]},
   {id:"bath",n:"С белым мишкой!",img:"inst-bath",cards:[
-    {k:"f10",h:["Пусть 2027 пройдёт спокойно и в удовольствие!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
-    {k:"f11",h:["Наслаждайтесь 2027 и плавайте в океане счастья!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:3,ex:[0,1,2]},
-    {k:"f12",h:["Пусть 2027 будет белым и мягким, как пух!","2027-yilingiz oppoq va momiqdek mayin o‘tsin!"],n:2,ex:[0,1]},
-    {k:"f13",h:["Пусть в 2027 мечты сбудутся вдвойне!","2027-yilda orzularingiz ikki karra amalga oshsin!"],n:1,ex:[0]}]},
+    {k:"f06",h:["Купайтесь в счастье весь 2027 год!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
+    {k:"f07",h:["Пусть 2027 год будет до краёв наполнен счастьем!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:1,ex:[0]},
+    {k:"f08",h:["Ныряйте в 2027 год навстречу приключениям!","2027-yilda orzularingiz ikki karra amalga oshsin!"],n:2,ex:[0,1]}]},
 ];
 st.lang="ru";
 const LI=()=>st.lang==="uz"?1:0;
+const PCI=k=>`img/pc-${k}${st.lang==="uz"?"-uz":""}.webp`;
 const langSw=()=>`<span class="lang" role="group" aria-label="Язык открытки"><button data-lang="ru" aria-pressed="${st.lang==="ru"}">RU</button><button data-lang="uz" aria-pressed="${st.lang==="uz"}">UZ</button></span>`;
 const PGAL=[{f:"model0"},{f:"model1"},{f:"model2"},{f:"selfie3"},{f:"truck-hero",nf:1},{f:"selfie0"},{f:"selfie1"},{f:"bus-ext",nf:1},{f:"selfie2"},{f:"selfie5"},{f:"selfie4"},{f:"selfie6"}];
 st.ps=0; st.pv=0; st.animated=false;
@@ -1455,7 +1452,7 @@ function ai(){
   if(st.ai==="card") return `<div class="scr">
     <div class="toprow"><button class="back" data-pstep="scene">‹ Сцены</button>${balHTML()}</div>
     <h2 class="h1">${S.n}</h2><p class="sub">Выберите открытку, добавьте фото и скачайте</p>
-    <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="img/pc-${c.k}.webp" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
+    <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="${PCI(c.k)}" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
     <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="Открытка ${i+1}"></button>`).join("")}</div>
     <button class="btn r" data-pstep="pick" id="pickBtn">Выбрать ${ppl(C.n)}</button>
     <button class="linkb" data-pex>Попробовать на примере</button>
@@ -1470,7 +1467,7 @@ function ai(){
   }
   if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
-      <div class="pcard"><img src="img/pc-${C.k}.webp" alt=""><span class="win blur"></span></div>
+      <div class="pcard"><img src="${PCI(C.k)}" alt=""><span class="win blur"></span></div>
       <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
       <div class="gst" id="gst">${["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
@@ -1480,8 +1477,8 @@ function ai(){
     return `<div class="scr">
       <div class="toprow"><button class="back" data-pstep="scene">‹ Новая открытка</button>${balHTML()}</div>
       <h2 class="h1" style="text-align:center">Ваша открытка готова!</h2>
-            <div class="pcard"><img src="img/pc-${C.k}.webp" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
-      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="img/pc-${C.k}.webp">Поделиться в Stories</button></div>
+            <div class="pcard"><img src="${PCI(C.k)}" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
+      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="${PCI(C.k)}">Поделиться в Stories</button></div>
       ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
       `<div class="card">
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>Открытка может появиться на экранах каравана<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
