@@ -919,6 +919,53 @@ button:disabled{cursor:not-allowed}
 .ctruck .ct{left:0;display:flex;gap:0;width:max-content;animation:ctloop 18s linear infinite}
 .ctruck .cg{display:flex;gap:14px;align-items:flex-end;padding-right:60px;flex:none}
 @keyframes ctloop{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* 14.12 client edits: LED-truck hero, CTA lines, arrival schedule, evening teaser, RU/UZ */
+.tilescr .toprow{margin-bottom:2px}
+.tilescr .lang{box-shadow:0 2px 0 rgba(150,10,20,.35)}
+.cons .hero .lsw{position:absolute;top:12px;right:12px;z-index:3}
+.ledhero{position:relative;display:grid;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#24345f 0%,#121c38 55%,#0b1226 100%);box-shadow:0 6px 0 rgba(150,10,20,.35),0 14px 28px rgba(60,0,8,.35);padding:26px 0 18px;margin-bottom:4px}
+.ledhero .lh-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ledhero .lh-snow i{position:absolute;top:-12px;color:#fff;opacity:.75;font-style:normal;animation:lhsnow linear infinite}
+@keyframes lhsnow{to{transform:translate(14px,330px)}}
+.ledhero .lh-glow{position:absolute;left:8%;right:20%;top:20px;height:110px;background:radial-gradient(closest-side,rgba(255,214,120,.38),transparent);filter:blur(6px);animation:lhglow 3.2s ease-in-out infinite}
+@keyframes lhglow{50%{opacity:.55}}
+.ledhero .lh-truck{position:relative;display:block;width:calc(100% - 12px);margin:0 6px;animation:lhin 1.4s cubic-bezier(.2,.8,.2,1) both,lhbob 2.6s ease-in-out 1.4s infinite}
+@keyframes lhin{from{transform:translateX(60%)}to{transform:none}}
+@keyframes lhbob{50%{transform:translateY(-1.5px)}}
+.ledhero .lh-truck>img{width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.ledhero .lw{position:absolute;overflow:hidden;background:#000;box-shadow:0 0 10px rgba(255,255,255,.55),0 0 22px rgba(255,220,160,.35)}
+.ledhero .lw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.ledhero .lw img+img{opacity:0}
+.ledhero .lw.b img+img{opacity:1}
+.ledhero .lw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);pointer-events:none}
+.ledhero .lh-road{display:block;height:3px;margin:-2px 14px 0;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.ledhero .lh-tx{position:relative;margin:14px 16px 0;text-align:center;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.04;color:#fff;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.t-ai .tl small{font-size:13px;line-height:1.3;color:var(--ink);opacity:.85}
+.t-where .tl small{font-size:13px;line-height:1.3;color:var(--ink);opacity:.8;margin-top:2px}
+.t-where .tl{display:grid;grid-template-columns:1fr auto;align-items:start;gap:4px 8px}
+.t-where .tl b{grid-column:1;grid-row:1}
+.t-where .tl small{grid-column:1;grid-row:2;max-width:42%}
+.t-where .wgo{grid-column:2;grid-row:1}
+.uzmap .tag3{position:absolute;left:12px;top:10px;display:grid;gap:2px;color:#fff;z-index:2}
+.uzmap .tag3 small{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.uzmap .tag3 b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}
+.uzmap .mtb{animation:mtb 1.4s ease-in-out infinite}
+@keyframes mtb{50%{transform:translateY(-4px)}}
+.chip.gr{background:#e3f4e8;color:#1f7a44}
+.trk-c.past{opacity:1;background:#f4f4f4;box-shadow:none}
+.trk-c.past .nm b,.trk-c.past .nm small{color:#9a9a9a}
+.trk-c.past .cv{color:#b9b9b9}
+.trk-c.now{box-shadow:0 0 0 2px var(--red),var(--sh-card)}
+.pscn .pn{display:grid;place-items:center;text-align:center;padding:0 4px}
+.pscn .pn b{font-size:26px}
+.cards3.nocap button{gap:0}
+.pickhint{margin:-2px 8px 0;text-align:center;font-size:13px;line-height:1.35;color:var(--muted)}
+.evh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.evh span{font-size:13px;font-weight:600;color:var(--muted)}
+.evp .evt{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.evp .evd{display:flex;gap:8px;align-items:center;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fde8e9;color:var(--red8);font-size:14px}
+.evp .evd svg{width:22px;height:22px;flex:none;color:var(--red)}
 </style></head><body>
 <div class="app mini on" id="mini">
   <div class="scroll" id="scroll"><div id="view"></div></div>
@@ -933,21 +980,30 @@ const view=$("#view"), scrollEl=$("#scroll"), mini=$("#mini");
 const MONTH=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 const T=(d,h,m=0)=>new Date(2026,11,d,h,m).getTime();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* RU/UZ: language from ?lang=, then saved choice, default RU */
+const _lq=new URLSearchParams(location.search).get("lang");
+let _ls=null; try{ _ls=localStorage.getItem("cv_lang"); }catch(e){}
+const LANG0=(_lq==="uz"||_lq==="ru")?_lq:(_ls==="uz"?"uz":"ru");
+const tr=(ru,uz)=>st.lang==="uz"?uz:ru;
+const cn=c=>tr(c.ru,c.uz);
+const vn=x=>tr(x.p,x.pu||x.p);
+const dm=d=>tr(d+" декабря",d+"-dekabr");
+const MON=()=>tr("дек","dek");
 
 /* ---------- data: final route (ФИН маршрут караван, 03.12) ---------- */
 const CITIES=[
-  {id:"tashkent",ru:"Ташкент",lon:69.24,lat:41.31,days:[{d:25,p:"Тараса Шевченко"},{d:26,p:"Анхор парк",draw:1},{d:27,p:"Централ парк"},{d:28,p:"Юнусабад Гэллери",draw:1},{d:29,p:"Сеул Мун"},{d:30,p:"Ташкент Сити",draw:3}]},
-  {id:"namangan",ru:"Наманган",lon:71.67,lat:41.00,d:18,p:"Афсоналар Водийси"},
-  {id:"andijan",ru:"Андижан",lon:72.34,lat:40.78,d:19,p:"Навруз Молл"},
-  {id:"fergana",ru:"Фергана",lon:71.78,lat:40.38,d:20,p:"Парк Аль-Фергани"},
-  {id:"termez",ru:"Термез",lon:67.28,lat:37.30,d:22,p:"Новогодняя ёлка"},
-  {id:"karshi",ru:"Карши",lon:65.79,lat:38.86,d:23,p:"Супермаркет Марка"},
-  {id:"samarkand",ru:"Самарканд",lon:66.96,lat:39.65,d:24,p:"Хокимиятская ёлка"},
-  {id:"navoi",ru:"Навои",lon:65.38,lat:40.10,d:25,p:"Городская площадь (Хокимиятская ёлка)"},
-  {id:"bukhara",ru:"Бухара",lon:64.42,lat:39.77,d:26,p:"Арк Бухара"},
-  {id:"khiva",ru:"Хива",lon:60.36,lat:41.38,d:27,p:"Арда Хива"},
-  {id:"urgench",ru:"Ургенч",lon:60.63,lat:41.55,d:28,p:"Центральная ёлка"},
-  {id:"nukus",ru:"Нукус",lon:59.61,lat:42.46,d:29,p:"Центральная площадь"},
+  {id:"tashkent",ru:"Ташкент",uz:"Toshkent",lon:69.24,lat:41.31,days:[{d:25,p:"Тараса Шевченко",pu:"Taras Shevchenko"},{d:26,p:"Анхор парк",pu:"Anhor park",draw:1},{d:27,p:"Централ парк",pu:"Central Park"},{d:28,p:"Юнусабад Гэллери",pu:"Yunusobod Gallery",draw:1},{d:29,p:"Сеул Мун",pu:"Seoul Mun"},{d:30,p:"Ташкент Сити",pu:"Tashkent City",draw:3}]},
+  {id:"namangan",ru:"Наманган",uz:"Namangan",lon:71.67,lat:41.00,d:18,p:"Афсоналар Водийси",pu:"Afsonalar vodiysi"},
+  {id:"andijan",ru:"Андижан",uz:"Andijon",lon:72.34,lat:40.78,d:19,p:"Навруз Молл",pu:"Navro‘z Mall"},
+  {id:"fergana",ru:"Фергана",uz:"Farg‘ona",lon:71.78,lat:40.38,d:20,p:"Парк Аль-Фергани",pu:"Al-Farg‘oniy bog‘i"},
+  {id:"termez",ru:"Термез",uz:"Termiz",lon:67.28,lat:37.30,d:22,p:"Новогодняя ёлка",pu:"Yangi yil archasi"},
+  {id:"karshi",ru:"Карши",uz:"Qarshi",lon:65.79,lat:38.86,d:23,p:"Супермаркет Марка",pu:"Marka supermarketi"},
+  {id:"samarkand",ru:"Самарканд",uz:"Samarqand",lon:66.96,lat:39.65,d:24,p:"Хокимиятская ёлка",pu:"Hokimiyat archasi"},
+  {id:"navoi",ru:"Навои",uz:"Navoiy",lon:65.38,lat:40.10,d:25,p:"Городская площадь (Хокимиятская ёлка)",pu:"Shahar maydoni (Hokimiyat archasi)"},
+  {id:"bukhara",ru:"Бухара",uz:"Buxoro",lon:64.42,lat:39.77,d:26,p:"Арк Бухара",pu:"Buxoro Arki"},
+  {id:"khiva",ru:"Хива",uz:"Xiva",lon:60.36,lat:41.38,d:27,p:"Арда Хива",pu:"Arda Xiva"},
+  {id:"urgench",ru:"Ургенч",uz:"Urganch",lon:60.63,lat:41.55,d:28,p:"Центральная ёлка",pu:"Markaziy archa"},
+  {id:"nukus",ru:"Нукус",uz:"Nukus",lon:59.61,lat:42.46,d:29,p:"Центральная площадь",pu:"Markaziy maydon"},
 ];
 const LB={tashkent:[-14,8,'end'],namangan:[0,-18,'middle'],andijan:[10,8,'start'],fergana:[0,34,'middle'],termez:[0,30,'middle'],karshi:[-12,8,'end'],samarkand:[12,8,'start'],navoi:[0,-16,'middle'],bukhara:[-12,8,'end'],khiva:[0,32,'middle'],urgench:[10,-12,'start'],nukus:[0,-16,'middle']};
 CITIES.forEach(c=>{ c.x=(c.lon-55.996)/17.136*100; c.y=(45.59-c.lat)/8.406*100; });
@@ -972,7 +1028,7 @@ const NOWS=[
   {k:"tash",l:"28 дек · Ташкент, караван в пути",t:T(28,18,42)},
   {k:"fin",l:"30 дек · финальный день",t:T(30,17,20)},
 ];
-const st={concept:"tiles",open:"tashkent",screen:"bot",consent:[false,false],accepted:false,welcomed:false,nowK:"tash",city:"tashkent",tday:null,bal:0,
+const st={concept:"tiles",open:"tashkent",screen:"bot",consent:[false,false],accepted:false,welcomed:false,nowK:"tash",city:"tashkent",tday:null,bal:0,lang:LANG0,
   scene:0,dn:4,sel:[],ex:false,ai:"scene",c2:false,view:"story",pbDay:3,pbSlot:-1,ticket:null,vote:null,remind:{},mine:[],promo:null};
 let t0=Date.now();
 const now=()=>NOWS.find(n=>n.k===st.nowK).t+(Date.now()-t0);
@@ -985,7 +1041,7 @@ const pinIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const carIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>';
 const fmtD=ms=>{const d=new Date(ms);return d.getDate()+" "+MONTH[d.getMonth()];};
 const isToday=d=>{const n=new Date(now());return n.getMonth()===11&&n.getDate()===d;};
-function slots(c){ return c.days ? c.days.map(x=>[T(x.d,18,20),T(x.d,19),x]) : [[T(c.d,17),T(c.d,19),{d:c.d,p:c.p}]]; }
+function slots(c){ return c.days ? c.days.map(x=>[T(x.d,18,20),T(x.d,19),x]) : [[T(c.d,17),T(c.d,19),{d:c.d,p:c.p,pu:c.pu}]]; }
 function cityState(c){
   const n=now(), s=slots(c);
   const live=s.find(x=>n>=x[0]&&n<x[1]); if(live) return {k:"live",slot:live};
@@ -994,8 +1050,8 @@ function cityState(c){
   const next=s.find(x=>n<x[0]); if(next) return {k:"soon",slot:next};
   return {k:"done",slot:s[s.length-1]};
 }
-const chip=k=>k==="live"?'<span class="chip live">в пути</span>':k==="today"?'<span class="chip today">сегодня</span>':k==="here"?'<span class="chip today">уже здесь</span>':k==="soon"?'<span class="chip soon">скоро</span>':'<span class="chip done">уже был</span>';
-function cdHTML(target){ return `<div class="cnt" data-cd="${target}">${["дней","часов","минут","секунд"].map(l=>`<div><span>00</span><small>${l}</small></div>`).join("")}</div>`; }
+const chip=k=>k==="live"?`<span class="chip live">${tr("в пути","yo‘lda")}</span>`:k==="today"?`<span class="chip today">${tr("сегодня","bugun")}</span>`:k==="here"?`<span class="chip today">${tr("уже здесь","shu yerda")}</span>`:k==="soon"?`<span class="chip gr">${tr("скоро","tez orada")}</span>`:`<span class="chip done">${tr("уже был","bo‘lib o‘tdi")}</span>`;
+function cdHTML(target){ return `<div class="cnt" data-cd="${target}">${(st.lang==="uz"?["kun","soat","daqiqa","soniya"]:["дней","часов","минут","секунд"]).map(l=>`<div><span>00</span><small>${l}</small></div>`).join("")}</div>`; }
 function tickCD(){ $$("[data-cd]").forEach(el=>{ let ms=Math.max(0,+el.dataset.cd-now()); const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60]; el.querySelectorAll("span").forEach((s,i)=>s.textContent=String(v[i]).padStart(2,"0")); }); }
 setInterval(tickCD,1000);
 function toast(msg,el="#toast"){ const t=$(el); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2300); }
@@ -1008,7 +1064,7 @@ function playIntro(next){
   const el=$("#intro");
   const flakes=[...Array(22)].map(()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${6+Math.random()*8}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*8}s;--dx:${(Math.random()*40-20).toFixed(0)}px">❄</span>`).join("");
   el.innerHTML=`<video class="ivid" src="vid/intro.mp4" poster="img/truck-convoy.webp" autoplay muted playsinline preload="auto"></video><div class="shade"></div>
-    <div class="ititle"><h1>Станьте звездой<br>праздника с</h1><img class="ilogo" src="img/cc-logo-white.webp" alt="Coca-Cola"></div>${flakes}<span class="skip">Пропустить</span>`;
+    <div class="ititle">${tr('<h1>Станьте звездой<br>праздника с</h1><img class="ilogo" src="img/cc-logo-white.webp" alt="Coca-Cola">','<img class="ilogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><h1>bilan bayram<br>yulduzi bo‘ling</h1>')}</div>${flakes}<span class="skip">${tr("Пропустить","O‘tkazib yuborish")}</span>`;
   const v=el.querySelector("video"); try{ v.play().catch(()=>{}); }catch(e){}
   el.classList.remove("out","play"); void el.offsetWidth; el.classList.add("play");
   const done=()=>{ if(el._done) return; el._done=true; el.classList.add("out"); try{v.pause()}catch(e){} next(); };
@@ -1021,7 +1077,7 @@ function showWelcome(){
   const coins=[[-120,-150,-40],[-70,-205,25],[0,-230,-15],[75,-200,35],[125,-140,-30],[-150,-60,20],[150,-70,-25]].map(([x,y,r],i)=>`<img class="c" src="img/p-tanga.webp" alt="" style="--x:${x}px;--y:${y}px;--r:${r*6}deg;--d:${(i%4)*.06}s">`).join("");
   const cf=[...Array(18)].map((_,i)=>{const a=(-170+i*9.5)*Math.PI/180,r=110+(i%4)*38;return `<i style="background:${i%3?"#fff":"#ffd84a"};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r-20).toFixed(0)}px;--r:${(i%2?1:-1)*(200+i*25)}deg;--d:${(i%5)*.04}s"></i>`}).join("");
   w.innerHTML=`<div class="stage"><div class="g2"><span class="rays2"></span><span class="shine"></span><span class="g2s"><img class="bx" src="img/box-body.webp" alt="">${coins}<img class="lc" src="img/box-lid.webp" alt=""></span><span class="bigw"><img src="img/p-tanga.webp" alt=""></span><span class="cf">${cf}</span></div></div>
-    <div class="tx"><span class="big">Дарим вам<br>40 танга</span><span class="wtap">Нажмите, чтобы продолжить</span></div>`;
+    <div class="tx"><span class="big">${tr("Дарим вам<br>40 танга","Sizga<br>40 tanga sovg‘a")}</span><span class="wtap">${tr("Нажмите, чтобы продолжить","Davom etish uchun bosing")}</span></div>`;
   w.classList.remove("on"); void w.offsetWidth; w.classList.add("on");
   w.classList.remove("ready"); clearTimeout(w._rt); w._rt=setTimeout(()=>w.classList.add("ready"),3600);
   w.onclick=()=>{ if(!w.classList.contains("on")||!w.classList.contains("ready")) return; w.classList.remove("on","ready"); st.welcomed=true; countUp(40); };
@@ -1030,14 +1086,15 @@ function countUp(to){ const from=st.bal; st.bal=to+from; const t1=performance.no
 const balHTML=()=>`<span class="bal">${coin}<span>${st.bal}</span></span>`;
 
 /* ---------- screens ---------- */
+const CONS_TXT=()=>tr("Даю согласие на показ моего фото на экранах Каравана.","Suratimni Karvon ekranlarida ko‘rsatishga roziman.");
 function consent(){
   const [a,b]=st.consent;
   return `<div class="cons">
-    <div class="hero"><img src="img/truck-hero.webp" alt=""><div><b>Станьте звездой<br>праздника с</b><img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><span class="hs">Создайте свою новогоднюю открытку и найдите её на экранах Каравана!</span></div></div>
+    <div class="hero"><img src="img/truck-hero.webp" alt=""><span class="lsw">${langSw()}</span><div>${tr('<b>Станьте звездой<br>праздника с</b><img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola">','<img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><b>bilan bayram<br>yulduzi bo‘ling</b>')}<span class="hs">${tr("Создайте свою новогоднюю открытку и найдите её на экранах Каравана!","Yangi yil otkritkangizni yarating va uni Karvon ekranlarida toping!")}</span></div></div>
     <div class="body">
-      <button class="chk" role="checkbox" aria-checked="${a}" data-chk="0"><span class="b"></span><span>Принимаю <u>условия участия</u></span></button>
-      <button class="chk" role="checkbox" aria-checked="${b}" data-chk="1"><span class="b"></span><span>Даю согласие на показ моего фото на экранах Каравана.</span></button>
-      <button class="btn w" id="accept" ${a&&b?"":"disabled"}>Поехали</button>
+      <button class="chk" role="checkbox" aria-checked="${a}" data-chk="0"><span class="b"></span><span>${tr("Принимаю <u>условия участия</u>","<u>Ishtirok shartlari</u>ni qabul qilaman")}</span></button>
+      <button class="chk" role="checkbox" aria-checked="${b}" data-chk="1"><span class="b"></span><span>${CONS_TXT()}</span></button>
+      <button class="btn w" id="accept" ${a&&b?"":"disabled"}>${tr("Поехали","Boshladik")}</button>
     </div></div>`;
 }
 
@@ -1055,17 +1112,32 @@ function miniRoute(){
   const t=P(byId("tashkent"));
   return `<span class="mr"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-hidden="true"><path d="${d}" fill="none" stroke="#e41e2b" stroke-width="9" stroke-dasharray="2 22" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#fff" stroke="#e41e2b" stroke-width="6.5"/>`).join("")}<g transform="translate(${t[0]} ${t[1]-6})"><path d="M0 18C0 18-24-8-24-26a24 24 0 0 1 48 0C24-8 0 18 0 18Z" transform="translate(0 -14) scale(1.3)" fill="#e41e2b"/><circle cy="-48" r="11" fill="#fff"/></g></svg></span>`;
 }
+/* home hero: the approved LED truck, its 4 screens run a slideshow of postcard photos */
+const LEDPOOL=["win-f01","selfie3","win-f05","selfie0","win-f07","win-f02","selfie5","win-f09","win-f04","selfie1","win-f06","win-f03","selfie4","win-f08","selfie6","selfie2"];
+const LEDWIN=[[7.69,25.21,7.35,31.16],[22.60,31.44,7.35,31.16],[37.58,25.21,7.49,31.16],[52.56,31.73,7.42,30.88]];
+let ledT=null;
+function ledStart(){ clearInterval(ledT); const ws=$$(".ledhero .lw"); if(!ws.length) return; let n=0, k=LEDPOOL.length>4?4:0;
+  ledT=setInterval(()=>{ if(!document.body.contains(ws[0])){ clearInterval(ledT); return; }
+    const w=ws[n%ws.length]; const im=w.querySelectorAll("img"); const on=w.classList.contains("b")?1:0, nx=1-on;
+    im[nx].src="img/"+LEDPOOL[k%LEDPOOL.length]+".webp"; k++; w.classList.toggle("b"); n++; },1100); }
+function ledHero(){
+  const flakes=[...Array(16)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${5+(i%5)}s;animation-delay:${-(i*0.7)%6}s;font-size:${6+(i%4)*2}px">❄</i>`).join("");
+  return `<div class="ledhero"><span class="lh-snow">${flakes}</span><span class="lh-glow"></span>
+    <span class="lh-truck"><img src="img/truck-led-side.webp" alt="${tr("Новогодний Караван Coca-Cola","Coca-Cola Yangi yil Karvoni")}">${LEDWIN.map(([l,t,w,h],i)=>`<span class="lw" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><img src="img/${LEDPOOL[i]}.webp" alt=""><img src="img/${LEDPOOL[i]}.webp" alt=""></span>`).join("")}</span>
+    <span class="lh-road"></span>
+    <p class="lh-tx">${tr("Создайте свою открытку<br>и найдите себя на экранах Каравана!","Otkritkangizni yarating<br>va o‘zingizni Karvon ekranlarida toping!")}</p></div>`;
+}
 function tiles(){
   return `<div class="scr tilescr">
-    <div class="toprow"><span class="ctruck" aria-hidden="true"><span class="ct"><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span></span></span>${balHTML()}</div>
-    <div class="steps3"><span><i class="sv"><img class="v1" src="img/pc-f05.webp" alt=""></i>Добавьте себя в открытку!</span><span><i class="sv"><img class="v2" src="img/truck-region-r.webp" alt=""></i>Встречайте новогодний Караван!</span><span><i class="sv"><span class="v3"><img src="img/win-f05.webp" alt=""></span></i>Станьте частью праздника!</span></div>
+    <div class="toprow">${langSw()}${balHTML()}</div>
+    ${ledHero()}
     <div class="metro">
-      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="img/pc-f06.webp" alt=""><img src="img/pc-f09.webp" alt=""><img src="img/pc-f02.webp" alt=""></span>
-        <span class="tl"><span style="display:grid;gap:6px"><b>Моя<br>открытка</b><small>Выберите, как встретите Новый&nbsp;год</small></span><span class="go">Создать · 20 ${coin}</span></span></button>
-      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>Где караван</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
+      <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="${PCI("f06")}" alt=""><img src="${PCI("f09")}" alt=""><img src="${PCI("f02")}" alt=""></span>
+        <span class="tl"><span style="display:grid;gap:6px"><b>${tr("Моя<br>открытка","Mening<br>otkritkam")}</b><small>${tr("Создайте свою новогоднюю открытку","Yangi yil otkritkangizni yarating")}</small></span><span class="go">${tr("Создать","Yaratish")} · 20 ${coin}</span></span></button>
+      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>${tr("Где караван","Karvon qayerda")}</b><small>${tr("Найдите Караван в своём городе","Karvonni o‘z shahringizda toping")}</small><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
       <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span></span></button>
     </div>
-    <p class="more"><b>Станьте частью праздника!</b></p>
+    <p class="more"><b>${tr("Станьте частью праздника!","Bayramning bir qismiga aylaning!")}</b></p>
   </div>`;
 }
 
@@ -1095,32 +1167,35 @@ function landing(){
 /* real route map (from the final route table): image + caravan driving along the route */
 function liveBlock(c,sl,k){ const m=routeMap(c,sl,k||"live"); if(!m) return ""; st._map=m;
   const live=m.k==="live";
-  const rows=live?`<div class="r"><span class="dot" style="background:var(--red);box-shadow:0 0 0 4px #fde8e9"></span><span id="nowTxt">…</span><span></span></div><div class="r"><span class="dot" style="background:var(--g2)"></span><span><small class="lb">Ждём вас</small><b id="nextTxt">…</b></span><small id="etaTxt" class="tm"></small></div>`
-    :`<div class="r wv"><span class="dot" style="background:var(--red)"></span><span><small class="lb">Ждём вас</small><b>${m.stops[1]}</b></span><small class="tm">${TIME.reg}</small></div>`;
-  return `<div class="livemap" data-bigmap role="button" aria-label="Открыть карту крупнее">${m.svg}${live?'<span class="chip live">в пути</span>':""}<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="mx" data-closemap aria-label="Закрыть карту">×</button></div><div class="nownext">${rows}</div>`; }
-const PROG=[["19:00","Поём «Праздник к нам приходит»"],["19:10","Встречаем Караван и Санту"],["19:15","Танцуем с Полярным мишкой"],["19:20","Баттл «Кока!» — «Кола!»"],["19:25","Угадываем новогодние хиты"],["19:35","Шоу танцевальной команды"],["19:40","Запускаем волну позитива"],["19:45","Пишем письмо себе в будущее"]];
-const PROG_T=[["19:00","Пре-пати с DJ"],["19:10","Встречаем Караван и поющих Сант"],["19:20","Танцуем с Полярным мишкой"],["19:25","Скандируем «Кока!» — «Кола!»"],["19:30","Угадываем новогодние хиты"],["19:40","Танцевальная вечеринка"],["19:45","Световая волна из фонариков"],["19:50","Пишем письмо себе в 2027-й"]];
-function progHTML(L){ L=L||PROG; return `<div class="card evp"><h3>Что будет</h3><ol>${L.map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join("")}</ol></div>`; }
+  const rows=live?`<div class="nownext"><div class="r"><span class="dot" style="background:var(--red);box-shadow:0 0 0 4px #fde8e9"></span><span id="nowTxt">…</span><small id="etaTxt" class="tm"></small></div></div>`:"";
+  return `<div class="livemap" data-bigmap role="button" aria-label="${tr("Открыть карту крупнее","Xaritani kattalashtirish")}">${m.svg}${live?`<span class="chip live">${tr("в пути","yo‘lda")}</span>`:""}<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="mx" data-closemap aria-label="×">×</button></div>${rows}`; }
+/* evening teaser, condensed from the venue programmes (regions: PROG, Tashkent: PROG_T, 19:00–20:00) */
+const PROG=[["Поём новогодние песни, встречаем Санту, танцуем с Полярным мишкой, играем в весёлые конкурсы и угадываем хиты. Будет много музыки, смеха и праздничного настроения!","Yangi yil qo‘shiqlarini kuylaymiz, Santani kutib olamiz, Oq ayiq bilan raqsga tushamiz, quvnoq tanlovlarda qatnashamiz va xitlarni topamiz. Musiqa, kulgi va bayram kayfiyati ko‘p bo‘ladi!"]];
+const PROG_T=[["Зажигаем с DJ, встречаем поющих Сант, танцуем с Полярным мишкой, угадываем хиты и устраиваем световую волну из фонариков. Будет ярко, громко и по-новогоднему!","DJ bilan bayramni boshlaymiz, qo‘shiq aytuvchi Santalarni kutib olamiz, Oq ayiq bilan raqsga tushamiz, xitlarni topamiz va chiroqlar to‘lqinini uyushtiramiz. Yorqin, shovqinli va haqiqiy bayramona bo‘ladi!"]];
+function progHTML(L,draw){ L=L||PROG; const dr=draw?`<p class="evd">${carIc}<span>${tr("А в 18:00 — ","18:00 da esa ")}<b>${draw===1?tr("розыгрыш автомобиля!","avtomobil o‘yini!"):tr(`розыгрыш ${draw} автомобилей!`,`${draw} ta avtomobil o‘yini!`)}</b></span></p>`:"";
+  return `<div class="card evp"><div class="evh"><h3>${tr("В этот вечер","Shu oqshom")}</h3><span>19:00–20:00</span></div><p class="evt">${tr(L[0][0],L[0][1])}</p>${dr}</div>`; }
 function regionPanel(c,full){
   const s=cityState(c), sl=s.slot;
   let trk="";
-  if(s.k==="live") trk=full?liveBlock(c,sl,"live"):`<span class="chip live" style="justify-self:start">в пути</span>`;
-  else if(s.k==="here") trk=`<span class="cap">Караван уже здесь. Ждём вас!</span>`+(full?liveBlock(c,sl,"here"):"");
-  else if(s.k==="done") trk=`<span class="cap">Караван уже был здесь. Спасибо, что пришли!</span>`+(full?liveBlock(c,sl,"done"):"");
-  else if(full) trk=`<span class="mhd">Как Караван поедет</span>`+liveBlock(c,sl,"soon");
-  return `<div class="vhead"><div class="pl">${pinIc}<span>${c.p}</span></div><span class="when">${c.d} декабря · ${TIME.reg}</span></div>${trk}`;
+  const MH=`<span class="mhd">${tr("Маршрут Каравана","Karvon yo‘nalishi")}</span>`;
+  if(s.k==="live") trk=full?MH+liveBlock(c,sl,"live"):`<span class="chip live" style="justify-self:start">${tr("в пути","yo‘lda")}</span>`;
+  else if(s.k==="here") trk=`<span class="cap">${tr("Караван уже здесь. Ждём вас!","Karvon shu yerda. Sizni kutamiz!")}</span>`+(full?liveBlock(c,sl,"here"):"");
+  else if(s.k==="done") trk=`<span class="cap">${tr("Караван уже был здесь. Спасибо, что пришли!","Karvon bu yerda bo‘lib o‘tdi. Kelganingiz uchun rahmat!")}</span>`+(full?liveBlock(c,sl,"done"):"");
+  else if(full) trk=MH+liveBlock(c,sl,"soon");
+  return `<div class="vhead"><div class="pl">${pinIc}<span>${vn(c)}</span></div><span class="when">${dm(c.d)} · ${TIME.reg}</span></div>${trk}`;
 }
 /* route accordion (landing + route screen) */
 function tashPanel(c){
   const n=now(); if(st.tday==null){ const s=cityState(c); st.tday=c.days.indexOf(s.slot[2]); }
   const sl=slots(c)[st.tday]; const day=sl[2]; const k=n>=sl[0]&&n<sl[1]?"live":n<sl[0]?"soon":n<sl[1]+3*36e5?"here":"done";
   let trk="";
-  if(k==="live"){ trk=liveBlock(c,sl,"live"); }
-  else if(k==="soon"){ trk=`<span class="cap">До приезда Каравана</span>${cdHTML(sl[0])}`+(st.screen==="city"?liveBlock(c,sl,"soon"):""); }
-  else if(k==="here") trk=`<span class="cap">Караван уже здесь. Ждём вас!</span>`+(st.screen==="city"?liveBlock(c,sl,"here"):"");
-  else trk=`<span class="cap">Этот день прошёл. Выберите другой.</span>`;
-  return `<div class="days" role="group" aria-label="День">${c.days.map((x,i)=>{const q=slots(c)[i]; const lv=n>=q[0]&&n<q[1]; return `<button data-tday="${i}" aria-pressed="${i===st.tday}">${x.d}<small>дек</small>${lv?'<span class="ld"></span>':""}</button>`}).join("")}</div>
-    <div class="when1"><span class="pl2">${pinIc}<span><b>${TIME.tash}</b> · ${day.p}</span></span>${day.draw?`<span class="drawban"><img class="jt" src="img/jetour-ico.webp" alt="Jetour T1"><span><b>${day.draw===1?"Розыгрыш автомобиля":`Розыгрыш ${day.draw} автомобилей`}</b><small>В 18:00 · прямой эфир в боте</small></span></span>`:""}</div>
+  const MH=`<span class="mhd">${tr("Маршрут Каравана","Karvon yo‘nalishi")}</span>`;
+  if(k==="live"){ trk=MH+liveBlock(c,sl,"live"); }
+  else if(k==="soon"){ trk=`<span class="cap">${tr("До приезда Каравана","Karvon kelishiga qoldi")}</span>${cdHTML(sl[0])}`+(st.screen==="city"?MH+liveBlock(c,sl,"soon"):""); }
+  else if(k==="here") trk=`<span class="cap">${tr("Караван уже здесь. Ждём вас!","Karvon shu yerda. Sizni kutamiz!")}</span>`+(st.screen==="city"?liveBlock(c,sl,"here"):"");
+  else trk=`<span class="cap">${tr("Этот день прошёл. Выберите другой.","Bu kun o‘tdi. Boshqa kunni tanlang.")}</span>`;
+  return `<div class="days" role="group" aria-label="${tr("День","Kun")}">${c.days.map((x,i)=>{const q=slots(c)[i]; const lv=n>=q[0]&&n<q[1]; return `<button data-tday="${i}" aria-pressed="${i===st.tday}">${x.d}<small>${MON()}</small>${lv?'<span class="ld"></span>':""}</button>`}).join("")}</div>
+    <div class="when1"><span class="pl2">${pinIc}<span><b>${TIME.tash}</b> · ${vn(day)}</span></span>${day.draw?`<span class="drawban"><img class="jt" src="img/jetour-ico.webp" alt="Jetour T1"><span><b>${day.draw===1?tr("Розыгрыш автомобиля","Avtomobil o‘yini"):tr(`Розыгрыш ${day.draw} автомобилей`,`${day.draw} ta avtomobil o‘yini`)}</b><small>${tr("В 18:00 · прямой эфир в боте","18:00 da · botda jonli efir")}</small></span></span>`:""}</div>
     ${trk}`;
 }
 function accItem(c){
@@ -1134,11 +1209,11 @@ function accItem(c){
   return `<div class="acc${open?" open":""}${c.days?" tash":""}"><button class="acch" data-acc="${c.id}" aria-expanded="${open}"><span class="dt">${date}</span><span class="nm"><b>${c.ru}</b><small>${c.days?"6 дней, 6 площадок":c.p}</small></span>${chip(s.k)}${cvIc}</button>${open?`<div class="accp">${panel}</div>`:""}</div>`;
 }
 function uzMap(){
-  const pts=REGS.map(c=>`${c.x*9},${c.y*6.08}`).join(" ");
-  const dot=c=>{const k=cityState(c).k; const x=c.x*9,y=c.y*6.08; const fill=k==="live"||k==="today"||k==="here"?"#ffd84a":k==="done"?"#e41e2b":"#fff"; const big=c.days?9:6.5;
-    return `<g data-acc="${c.id}" style="cursor:pointer">${k==="live"||k==="today"||k==="here"?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" opacity=".35"><animate attributeName="r" values="8;20;8" dur="1.6s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="${big}" fill="${fill}" stroke="#fff" stroke-width="3"/>
-    <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="24" font-weight="500" font-family="TCCC Unity,system-ui">${c.ru}</text></g>`;};
-  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="Карта маршрута"><path d="${UZ_PATH}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag2"><span><small>Регионы</small><b>18–29 декабря</b></span><span><small>Ташкент</small><b>25–30 декабря</b></span></span></div>`;
+  const tw=104, th=tw*86/316;
+  const dot=c=>{const k=cityState(c).k; const x=c.x*9,y=c.y*6.08; const act=k==="live"||k==="today"||k==="here"; const fill=k==="done"?"#e41e2b":"#fff"; const big=c.days?9:6.5;
+    return `<g data-acc="${c.id}" style="cursor:pointer">${act?`<g class="mtk" transform="translate(${x} ${y})"><circle r="7" fill="#fff"/><g class="mtb"><path d="M0 -6 L-9 -18 L9 -18 Z" fill="#fff"/><rect x="${-tw/2-9}" y="${-th-30}" width="${tw+18}" height="${th+14}" rx="${(th+14)/2}" fill="#fff" filter="url(#mtsh)"/><image href="img/truck-mini.webp" x="${-tw/2}" y="${-th-23}" width="${tw}" height="${th}"/></g></g>`:`<circle cx="${x}" cy="${y}" r="${big}" fill="${fill}" stroke="#fff" stroke-width="3"/>`}
+    <text x="${x+LB[c.id][0]}" y="${y+LB[c.id][1]+(act&&LB[c.id][1]<0?20-LB[c.id][1]+(LB[c.id][2]==="middle"?14:0):0)}" text-anchor="${LB[c.id][2]}" fill="#fff" font-size="24" font-weight="500" font-family="TCCC Unity,system-ui">${cn(c)}</text></g>`;};
+  return `<div class="uzmap"><img src="img/uz-map-v2.webp" alt=""><svg viewBox="0 0 900 608" aria-label="${tr("Карта маршрута","Yo‘nalish xaritasi")}"><defs><filter id="mtsh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5a0008" flood-opacity=".45"/></filter></defs><path d="${UZ_PATH}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${CITIES.map(dot).join("")}</svg><span class="tag3"><small>${tr("С 18 по 30 декабря","18–30-dekabr")}</small><b>${tr("Ищите Караван<br>в своём городе","Karvonni o‘z<br>shahringizda izlang")}</b></span></div>`;
 }
 function activeCities(){ return ORDER.map(c=>({c,s:cityState(c)})).filter(o=>["live","today","here"].includes(o.s.k)); }
 function nextStop(){ const n=ORDER.map(c=>({c,s:cityState(c)})).filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0])[0]; return n?`Дальше: ${n.c.ru}, ${fmtD(n.s.slot[0])}`:""; }
@@ -1147,25 +1222,23 @@ function trackInfo(){ const a=activeCities(); if(a.length) return `Сейчас:
   return n?`Сейчас: в пути между городами`:"Маршрут завершён"; }
 const TIME={reg:"19:00",tash:"19:00"}; // final: caravan at every venue at 19:00
 function trackScreen(){
+  const n=now();
   const all=ORDER.map(c=>({c,s:cityState(c)}));
-  const a=activeCities();
-  const up=all.filter(o=>o.s.k==="soon").sort((x,y)=>x.s.slot[0]-y.s.slot[0]);
-  const tm=c=>c.days?TIME.tash:TIME.reg;
-  const card=o=>{ const k=o.s.k, p=o.s.slot[2].p;
-    const when=k==="live"?`едет к «${p}»`:k==="here"?`уже в «${p}»`:`${p} · ${tm(o.c)}`;
-    return `<button class="trk-c" data-city="${o.c.id}"><span class="nm"><b>${o.c.ru}</b><small>${when}</small></span><span class="chip ${k==="live"?"live":"today"}">${k==="live"?"в пути":k==="here"?"уже здесь":"сегодня"}</span>${cvIc}</button>`; };
-  const row=o=>{ const k=o.s.k, t=o.c.days;
-    const sub=t?`25–30 дек · 6 площадок · ${TIME.tash}`:`${o.c.d} дек · ${o.c.p} · ${TIME.reg}`;
-    const ch=k==="done"?'<span class="chip done">уже был</span>':k==="soon"?"<span></span>":'<span class="chip today">сегодня</span>';
-    return `<button class="trk-c${k==="done"?" past":""}" data-city="${o.c.id}"><span class="nm"><b>${o.c.ru}</b><small>${sub}</small></span>${ch}${cvIc}</button>`; };
-  const list=st.routeAll?all.slice().sort((x,y)=>slots(x.c)[0][0]-slots(y.c)[0][0]):up.slice(0,3);
-  return `<div class="scr"><button class="back" data-go="home">‹ Назад</button><h2 class="h1">Где Караван сейчас</h2>
+  const grp=o=>["live","today","here"].includes(o.s.k)?0:o.s.k==="soon"?1:2;
+  const start=o=>o.s.slot[0];
+  const up=all.filter(o=>grp(o)===1).sort((x,y)=>start(x)-start(y));
+  const firstUp=up.length?start(up[0]):0;
+  const isSoon=o=>grp(o)===1&&(start(o)-n<3*864e5||start(o)===firstUp);
+  const list=all.slice().sort((x,y)=>grp(x)-grp(y)||start(x)-start(y));
+  const row=o=>{ const k=o.s.k, t=o.c.days, g=grp(o), v=vn(o.s.slot[2]);
+    const sub=g===0?(k==="live"?tr(`едет к «${v}»`,`«${v}» tomon yo‘lda`):k==="here"?tr(`уже в «${v}»`,`«${v}»da`):tr(`сегодня · ${v} · 19:00`,`bugun · ${v} · 19:00`))
+      :t?tr(`25–30 декабря · 6 площадок · ${TIME.tash}`,`25–30-dekabr · 6 ta maydon · ${TIME.tash}`):`${dm(o.c.d)} · ${vn(o.c)} · ${TIME.reg}`;
+    const ch=g===0?chip(k):isSoon(o)?chip("soon"):"<span></span>";
+    return `<button class="trk-c${g===2?" past":""}${g===0?" now":""}" data-city="${o.c.id}"><span class="nm"><b>${cn(o.c)}</b><small>${sub}</small></span>${ch}${cvIc}</button>`; };
+  return `<div class="scr"><button class="back" data-go="home">‹ ${tr("Назад","Orqaga")}</button><h2 class="h1">${tr("Где Караван сейчас","Karvon hozir qayerda")}</h2>
     ${uzMap()}
-    <div class="secth"><h3>Сейчас</h3></div>
-    ${a.length?`<div class="trk-l">${a.map(card).join("")}</div>`:`<div class="card"><span class="cap">Караван едет в следующий город</span></div>`}
-    <div class="secth"><h3>${st.routeAll?"Весь маршрут":"Скоро приедет"}</h3>${st.routeAll?"<span>12 городов</span>":""}</div>
+    <div class="secth"><h3>${tr("График прибытия Каравана","Karvonning kelish jadvali")}</h3></div>
     <div class="trk-l" id="allroute">${list.map(row).join("")}</div>
-    <button class="btn w" data-allroute style="border:1px solid var(--g2)">${st.routeAll?"Свернуть":"Весь маршрут"}</button>
   </div>`;
 }
 function routeScreen(){ return trackScreen(); }
@@ -1178,14 +1251,14 @@ function routeMap(c,slot,k){
   const d="M"+p.map(q=>q[0]+" "+q[1]).join(" L"); const s0=p[0], e0=p[p.length-1];
   const lbl=(x,y,t,anc)=>{ const tw=t.length*fs*.64+fs*1.1; const lx=Math.min(w-tw-6,Math.max(6,anc==="c"?x-tw/2:x+fs*.7)); const ly=Math.max(fs*1.5,y-fs*1.6);
     return `<g><rect x="${lx}" y="${ly-fs*1.15}" width="${tw}" height="${fs*1.6}" rx="${fs*.8}" fill="#fff" stroke="#e41e2b" stroke-width="${fs*.09}"/><text x="${lx+tw/2}" y="${ly}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#e41e2b" font-family="TCCC Unity,system-ui">${t}</text></g>`; };
-  const venue=slot[2].p, tw=Math.min(w*.24,h*.32), th=tw*86/316;
+  const venue=vn(slot[2]), tw=Math.min(w*.24,h*.32), th=tw*86/316;
   const svg=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-label="Карта: маршрут каравана до площадки «${venue}»"><image href="img/route/${key}.webp" width="${w}" height="${h}"/>
     <path id="rDone" d="${d}" fill="none" stroke="#e41e2b" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity=".9" style="stroke-dasharray:0 1e5"/>
     <g transform="translate(${s0[0]} ${s0[1]})"><circle r="${fs*.55}" fill="#fff" stroke="#e41e2b" stroke-width="${fs*.22}"/></g>
     <g transform="translate(${e0[0]} ${e0[1]})"><path d="M0 0C0 0-${fs} -${fs*1.1}-${fs} -${fs*1.8}a${fs} ${fs} 0 0 1 ${fs*2} 0C${fs} -${fs*1.1} 0 0 0 0Z" fill="#e41e2b" stroke="#fff" stroke-width="${fs*.12}"/><circle cy="-${fs*1.8}" r="${fs*.38}" fill="#fff"/></g>
-    ${lbl(s0[0],s0[1],"Старт","r")}${lbl(e0[0],e0[1]-fs*1.6,venue,"c")}
+    ${lbl(s0[0],s0[1],tr("Старт","Start"),"r")}${lbl(e0[0],e0[1]-fs*1.6,venue,"c")}
     <g class="truckMk"><g class="tf"><image href="img/truck-mini.webp" x="${-tw/2}" y="${-th*.92}" width="${tw}" height="${th}"/></g></g></svg>`;
-  return {svg,pts:p,slot,k,stops:["Старт",venue],key};
+  return {svg,pts:p,slot,k,stops:[tr("Старт","Start"),venue],key};
 }
 let raf=null;
 function animateTruck(m){
@@ -1202,20 +1275,21 @@ function animateTruck(m){
   const step=()=>{ if(!document.body.contains(done)) return;
     const p=Math.min(1,p0+((performance.now()-s0)/1000)*.012); place(p);
     const el=$("#nowTxt");
-    if(el){ el.innerHTML=p>=1?`Караван уже здесь`:`Караван в пути`; $("#nextTxt").textContent=m.stops[1];
-      const mins=p>=1?0:Math.max(1,Math.round((1-p)*(m.slot[1]-m.slot[0])/6e4)); $("#etaTxt").textContent=p>=1?"":`через ${mins} мин`; }
+    if(el){ el.innerHTML=p>=1?tr("Караван уже здесь","Karvon yetib keldi"):tr("Караван в пути","Karvon yo‘lda");
+      const mins=p>=1?0:Math.max(1,Math.round((1-p)*(m.slot[1]-m.slot[0])/6e4)); const et=$("#etaTxt"); if(et) et.textContent=p>=1?"":tr(`через ${mins} мин`,`${mins} daqiqadan so‘ng`); }
     if(p<1) raf=requestAnimationFrame(step); };
   step();
 }
 
 function city(){
   const c=byId(st.city); if(st.tday==null&&c.days){ const s=cityState(c); st.tday=c.days.indexOf(s.slot[2]); }
+  const d=c.days?(c.days[st.tday]||{}):null;
   return `<div class="scr">
-    <button class="back" data-go="${st._cityFrom==="track"||st._cityFrom==="route"?st._cityFrom:"home"}">‹ Назад</button>
-    <div class="cityban"><img src="img/truck-hero.webp" alt=""><div class="ov"><b>${c.ru}</b><small>${c.days?`25–30 декабря · ${TIME.tash}`:`${c.d} декабря · ${c.p}`}</small></div></div>
-    <button class="aimini" data-go="ai"><img src="img/pc-f05.webp" alt="" style="object-position:50% 0"><span><b>Сделайте открытку<br>с&nbsp;собой</b><small>${c.days?"И найдите её на экранах Каравана":"Выберите, как встретите Новый год"}</small></span>${chev}</button>
-    <div class="card">${c.days?tashPanel(c):regionPanel(c,true)}</div>${c.days?(()=>{ const d=c.days[st.tday]||{}; return progHTML(d.draw?[["18:00",d.draw===1?"Розыгрыш автомобиля":`Розыгрыш ${d.draw} автомобилей`]].concat(PROG_T):PROG_T); })():cityState(c).k!=="done"?progHTML():""}
-    ${c.days?`<button class="sw" role="switch" aria-checked="${!!st.remind["t"+st.tday]}" data-remind="t${st.tday}">Напомнить за час до приезда<span class="t"></span></button>`:cityState(c).k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">Напомнить за день до приезда<span class="t"></span></button>`:""}
+    <button class="back" data-go="${st._cityFrom==="track"||st._cityFrom==="route"?st._cityFrom:"home"}">‹ ${tr("Назад","Orqaga")}</button>
+    <div class="cityban"><img src="img/truck-hero.webp" alt=""><div class="ov"><b>${cn(c)}</b><small>${c.days?tr(`25–30 декабря · ${TIME.tash}`,`25–30-dekabr · ${TIME.tash}`):`${dm(c.d)} · ${vn(c)}`}</small></div></div>
+    ${c.days?`<button class="aimini" data-go="ai"><img src="${PCI("f05")}" alt="" style="object-position:50% 0"><span><b>${tr("Сделайте открытку<br>с&nbsp;собой","O‘zingiz bilan<br>otkritka yarating")}</b><small>${tr("И найдите её на экранах Каравана","Va uni Karvon ekranlarida toping")}</small></span>${chev}</button>`:""}
+    <div class="card">${c.days?tashPanel(c):regionPanel(c,true)}</div>${c.days?progHTML(PROG_T,d.draw):cityState(c).k!=="done"?progHTML(PROG):""}
+    ${c.days?`<button class="sw" role="switch" aria-checked="${!!st.remind["t"+st.tday]}" data-remind="t${st.tday}">${tr("Напомнить за час до приезда","Kelishidan bir soat oldin eslatish")}<span class="t"></span></button>`:cityState(c).k==="soon"?`<button class="sw" role="switch" aria-checked="${!!st.remind[c.id]}" data-remind="${c.id}">${tr("Напомнить за день до приезда","Kelishidan bir kun oldin eslatish")}<span class="t"></span></button>`:""}
   </div>`;
 }
 
@@ -1316,10 +1390,10 @@ function finishGen(){
   if(!st.ex){ st.promo="KRV-"+Math.random().toString(36).slice(2,6).toUpperCase(); const [sq]=resOf();
     const item={id:1300+st.mine.length+1,src:`img/${sq}.webp`,scene:SCENES[st.scene].n,status:"q"}; st.mine.push(item);
     setTimeout(()=>{ item.status="y"; syncMine(); },5000);
-    setTimeout(()=>{ item.status="air"; syncMine(); toast("Ваша открытка сейчас на экране каравана"); hapt("success"); },11000); }
+    setTimeout(()=>{ item.status="air"; syncMine(); toast(tr("Ваша открытка сейчас на экране Каравана","Otkritkangiz hozir Karvon ekranida")); hapt("success"); },11000); }
   render();
 }
-const stLabel=m=>!m?"на модерации":m.status==="q"?"на модерации":m.status==="y"?"одобрена, ждёт эфира":m.status==="air"?"сейчас на экране каравана":m.status==="shown"?"уже была на экране каравана":"не прошла модерацию";
+const stLabel=m=>!m||m.status==="q"?tr("на модерации","moderatsiyada"):m.status==="y"?tr("одобрена, ждёт эфира","tasdiqlandi, efirni kutmoqda"):m.status==="air"?tr("сейчас на экране Каравана","hozir Karvon ekranida"):m.status==="shown"?tr("уже была на экране Каравана","Karvon ekranida ko‘rsatildi"):tr("не прошла модерацию","moderatsiyadan o‘tmadi");
 
 /* ---------- render ---------- */
 const VIEWS={consent,home:()=>st.concept==="tiles"?tiles():landing(),route:routeScreen,track:trackScreen,city,partybus,vote,ai};
@@ -1352,7 +1426,7 @@ function openTile(b){
     else if(t==="route"){ st.open=null; st.routeAll=true; go("route"); }
     else if(t==="tashkent"){ st.city="tashkent"; st.tday=null; go("city"); }
     else if(t==="track"){ st.routeAll=false; go("track"); }
-    else if(t==="bayram") toast("Откроется Bayram Promo: сезон праздников");
+    else if(t==="bayram") toast(tr("Откроется Bayram Promo: сезон праздников","Bayram Promo ochiladi"));
     else go(t);
   },430);
 }
@@ -1372,7 +1446,7 @@ mini.addEventListener("click",e=>{
   if(b.dataset.toast){ toast(b.dataset.toast); return; }
   if(b.dataset.igstory){ igStory(b.dataset.igstory); return; }
   if(b.dataset.tday!=null){ st.tday=+b.dataset.tday; render(false); return; }
-  if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?"Напомним в боте":"Напоминание выключено"); return; }
+  if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?tr("Напомним в боте","Botda eslatamiz"):tr("Напоминание выключено","Eslatma o‘chirildi")); return; }
   if(b.dataset.pbday!=null){ st.pbDay=+b.dataset.pbday; st.pbSlot=-1; render(false); return; }
   if(b.dataset.pbslot!=null){ st.pbSlot=+b.dataset.pbslot; render(false); return; }
   if(b.hasAttribute("data-buy")){ const d=byId("tashkent").days[st.pbDay].d, t=["18:00","19:00","20:00"][st.pbSlot];
@@ -1384,7 +1458,7 @@ mini.addEventListener("click",e=>{
   if(b.dataset.dn){ st.dn=+b.dataset.dn; st.sel=[]; render(false); return; }
   if(b.dataset.rv){ st.view=b.dataset.rv; render(false); return; }
   if(b.hasAttribute("data-example")){ st.ex=true; st.sel=SCENES[st.scene].ex.slice(0,SCENES[st.scene].need()).map(SELF); if(SCENES[st.scene].id==="disco"){ st.sel=[2,3,5,4].map(SELF); st.dn=4; } openConsent2(); return; }
-  if(b.dataset.aistep){ const s=b.dataset.aistep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>Не хватает танга</h4><p class="sub" style="text-align:center">Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.</p><button class="btn r" data-sclose>Понятно</button>`); return; } st.ex=false; st.sel=[]; } st.ai=s; render(); return; }
+  if(b.dataset.aistep){ const s=b.dataset.aistep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>${tr("Не хватает танга","Tanga yetarli emas")}</h4><p class="sub" style="text-align:center">${tr(`Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.`,`Otkritka 20 tanga turadi, balansingizda ${st.bal}. Tangani Bayram Promo’da olishingiz mumkin.`)}</p><button class="btn r" data-sclose>${tr("Понятно","Tushunarli")}</button>`); return; } st.ex=false; st.sel=[]; } st.ai=s; render(); return; }
   if(b.dataset.gal!=null){ const i=+b.dataset.gal, need=SCENES[st.scene].need(); const k=st.sel.indexOf(i);
     if(k>-1) st.sel.splice(k,1); else { if(GALLERY[i].nf){ toast("На этом фото не видно лица. Выберите селфи"); return; } if(st.sel.length>=need){ if(need===1) st.sel=[i]; else { toast(`Можно выбрать ${need} фото`); return; } } else st.sel.push(i); }
     render(false); return; }
@@ -1402,34 +1476,37 @@ $("#sheet").addEventListener("click",e=>{
 
 /* ---------- AI postcards (GForce Caravan Postcard 2027) ---------- */
 const PS=[
-  {id:"disco",n:"На танцполе!",img:"inst-disco",cards:[
+  {id:"disco",n:["На танцполе!","Raqs maydonida!"],img:"inst-disco",cards:[
     {k:"f01",h:["Пусть 2027 год звучит в вашем ритме!","2027-yil sizning ritmingizda yangrasin!"],n:2,ex:[0,1]},
     {k:"f02",h:["Зажигайте на танцполе весь 2027 год!","2027-yil davomida raqs maydonida porlang!"],n:1,ex:[0]},
     {k:"f03",h:["Пусть весь 2027 год пройдёт в блеске диско!","2027-yilingiz disko jilosi ostida o‘tsin!"],n:1,ex:[0]}]},
-  {id:"dast",n:"В кругу семьи!",img:"inst-dast",cards:[
+  {id:"dast",n:["В кругу семьи!","Oila davrasida!"],img:"inst-dast",cards:[
     {k:"f04",h:["Зажгите огонёк счастья в 2027 году!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
     {k:"f05",h:["Весёлых застолий в 2027 году!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
     {k:"f09",h:["Пусть самые счастливые моменты объединяют вас!","Eng baxtli lahzalar sizni birlashtirsin!"],n:4,ex:[0,1,2,3]}]},
-  {id:"bath",n:"С белым мишкой!",img:"inst-bath",cards:[
+  {id:"bath",n:["С белым мишкой!","Oq ayiq bilan!"],img:"inst-bath",cards:[
     {k:"f06",h:["Купайтесь в счастье весь 2027 год!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
     {k:"f07",h:["Пусть 2027 год будет до краёв наполнен счастьем!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:1,ex:[0]},
     {k:"f08",h:["Ныряйте в 2027 год навстречу приключениям!","2027-yilda orzularingiz ikki karra amalga oshsin!"],n:2,ex:[0,1]}]},
 ];
-st.lang="ru";
 const LI=()=>st.lang==="uz"?1:0;
 const PCI=k=>`img/pc-${k}${st.lang==="uz"?"-uz":""}.webp`;
-const langSw=()=>`<span class="lang" role="group" aria-label="Язык открытки"><button data-lang="ru" aria-pressed="${st.lang==="ru"}">RU</button><button data-lang="uz" aria-pressed="${st.lang==="uz"}">UZ</button></span>`;
+const PSN=x=>x.n[LI()];
+const langSw=()=>`<span class="lang" role="group" aria-label="Язык / Til"><button data-lang="ru" aria-pressed="${st.lang==="ru"}">RU</button><button data-lang="uz" aria-pressed="${st.lang==="uz"}">UZ</button></span>`;
 const PGAL=[{f:"model0"},{f:"model1"},{f:"model2"},{f:"selfie3"},{f:"truck-hero",nf:1},{f:"selfie0"},{f:"selfie1"},{f:"bus-ext",nf:1},{f:"selfie2"},{f:"selfie5"},{f:"selfie4"},{f:"selfie6"}];
 st.ps=0; st.pv=0; st.animated=false;
 const curCard=()=>PS[st.ps].cards[st.pv];
-const ppl=n=>n===1?"1 фото":n+" фото";
+const ppl=n=>tr(n===1?"1 фото":n+" фото",n===1?"1 ta surat":n+" ta surat");
+const pickLbl=n=>tr("Выбрать ","")+ppl(n)+tr(""," tanlash");
+const needTxt=n=>n===1?tr("Нужно одно селфи, где хорошо видно лицо","Yuzingiz aniq ko‘ringan bitta selfi kerak"):tr(`Нужно ${n} разных фото: по одному на каждого человека`,`${n} ta turli surat kerak: har bir kishiga bittadan`);
 /* postcard carousel: own swipe handling, independent of nested native scroll (iOS Telegram) */
 const c3pos=i=>`translateX(calc(13% - ${i} * (74% + 12px)))`;
 function setPv(i,anim=true){
   const S=PS[st.ps]; i=Math.max(0,Math.min(S.cards.length-1,i)); const ch=i!==st.pv; st.pv=i; if(ch) st.sel=[];
   const t=$("#c3t"); if(t){ t.classList.toggle("drag",!anim); t.style.transform=c3pos(i); }
   $$("#cards3 [data-pcv], #c3dots [data-pcv]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pcv===i));
-  const pb=$("#pickBtn"); if(pb) pb.textContent="Выбрать "+ppl(curCard().n);
+  const pb=$("#pickBtn"); if(pb) pb.textContent=pickLbl(curCard().n);
+  const ph=$("#pickHint"); if(ph) ph.textContent=needTxt(curCard().n);
   if(ch) try{ tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged(); }catch(_){}
 }
 (()=>{ let g=null;
@@ -1450,46 +1527,47 @@ function setPv(i,anim=true){
 function ai(){
   const S=PS[st.ps], C=curCard();
   if(st.ai==="card") return `<div class="scr">
-    <div class="toprow"><button class="back" data-pstep="scene">‹ Сцены</button>${balHTML()}</div>
-    <h2 class="h1">${S.n}</h2><p class="sub">Выберите открытку, добавьте фото и скачайте</p>
-    <div class="cards3" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}"><img src="${PCI(c.k)}" alt="" draggable="false"><span><b>${c.h[LI()]}</b><small>${c.n===1?"Нужно одно селфи":`Нужно ${c.n} фото: по одному на человека`}</small></span></button>`).join("")}</div></div>
-    <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="Открытка ${i+1}"></button>`).join("")}</div>
-    <button class="btn r" data-pstep="pick" id="pickBtn">Выбрать ${ppl(C.n)}</button>
-    <button class="linkb" data-pex>Попробовать на примере</button>
+    <div class="toprow"><button class="back" data-pstep="scene">‹ ${tr("Назад","Orqaga")}</button>${balHTML()}</div>
+    <h2 class="h1">${PSN(S)}</h2><p class="sub">${tr("Выберите открытку, добавьте фото и скачайте","Otkritkani tanlang, surat qo‘shing va yuklab oling")}</p>
+    <div class="cards3 nocap" id="cards3"><div class="c3t" id="c3t" style="transform:${c3pos(st.pv)}">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="${c.h[LI()]}"><img src="${PCI(c.k)}" alt="" draggable="false"></button>`).join("")}</div></div>
+    <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="${i+1}"></button>`).join("")}</div>
+    <button class="btn r" data-pstep="pick" id="pickBtn">${pickLbl(C.n)}</button>
+    <p class="pickhint" id="pickHint">${needTxt(C.n)}</p>
+    <button class="linkb" data-pex>${tr("Попробовать на примере","Namunada sinab ko‘rish")}</button>
   </div>`;
   if(st.ai==="pick"){ const need=C.n;
-    return `<div class="gall"><div class="gh"><button data-pstep="card">Отмена</button><b>Выберите ${ppl(need)}</b><span></span></div>
-      <div class="tabs"><span>Недавние</span><span>Избранное</span><span>Селфи</span></div>
+    return `<div class="gall"><div class="gh"><button data-pstep="card">${tr("Отмена","Bekor qilish")}</button><b>${tr("Выберите "+ppl(need),ppl(need)+" tanlang")}</b><span></span></div>
+      <div class="tabs"><span>${tr("Недавние","So‘nggi")}</span><span>${tr("Избранное","Saralangan")}</span><span>${tr("Селфи","Selfi")}</span></div>
       <div class="ggrid">${PGAL.map((g,i)=>{const k=st.sel.indexOf(i); return `<button data-pg="${i}" aria-pressed="${k>-1}"><img src="img/${g.f}.webp" alt=""><span class="n">${k>-1?k+1:""}</span></button>`}).join("")}</div>
-      <div class="gf"><span>${need===1?"Одно фото, где хорошо видно лицо":`Одно лицо на каждом фото · ${st.sel.length} из ${need}`}</span>
-        <button class="chk dk" role="checkbox" aria-checked="${st.c2}" data-pc2><span class="b"></span><span>Даю согласие на показ моего фото на экранах Каравана.</span></button>
-        <button class="btn r" data-pgo ${st.sel.length===need&&st.c2?"":"disabled"}>Создать · 20 ${coin}</button></div></div>`;
+      <div class="gf"><span>${need===1?tr("Одно фото, где хорошо видно лицо","Yuz aniq ko‘ringan bitta surat"):tr(`Разные люди, одно лицо на каждом фото · ${st.sel.length} из ${need}`,`Har xil odamlar, har suratda bitta yuz · ${need} tadan ${st.sel.length}`)}</span>
+        <button class="chk dk" role="checkbox" aria-checked="${st.c2}" data-pc2><span class="b"></span><span>${CONS_TXT()}</span></button>
+        <button class="btn r" data-pgo ${st.sel.length===need&&st.c2?"":"disabled"}>${tr("Создать","Yaratish")} · 20 ${coin}</button></div></div>`;
   }
   if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
       <div class="pcard"><img src="${PCI(C.k)}" alt=""><span class="win blur"></span></div>
       <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
-      <div class="gst" id="gst">${["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"].map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
+      <div class="gst" id="gst">${(st.lang==="uz"?["Yuzni topyapmiz","Sizni otkritkaga qo‘shyapmiz","Bayramona jilo qo‘shyapmiz"]:["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"]).map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
     </div></div>`;
   }
   if(st.ai==="done"){ const m=st.mine[st.mine.length-1];
     return `<div class="scr">
-      <div class="toprow"><button class="back" data-pstep="scene">‹ Новая открытка</button>${balHTML()}</div>
-      <h2 class="h1" style="text-align:center">Ваша открытка готова!</h2>
-            <div class="pcard"><img src="${PCI(C.k)}" alt="Готовая открытка">${st.ex?`<span class="play" style="top:8px;bottom:auto">пример</span>`:""}</div>
-      <div class="row3"><button class="btn s" data-toast="Открытка сохранена в галерею">Сохранить</button><button class="btn r" data-igstory="${PCI(C.k)}">Поделиться в Stories</button></div>
-      ${st.ex?`<div class="card"><span class="sub">Это пример на демо-фото. Создайте открытку со своими фото.</span><button class="btn r" data-pstep="pick">Создать свою</button></div>`:
+      <div class="toprow"><button class="back" data-pstep="scene">‹ ${tr("Новая открытка","Yangi otkritka")}</button>${balHTML()}</div>
+      <h2 class="h1" style="text-align:center">${tr("Ваша открытка готова!","Otkritkangiz tayyor!")}</h2>
+            <div class="pcard"><img src="${PCI(C.k)}" alt="">${st.ex?`<span class="play" style="top:8px;bottom:auto">${tr("пример","namuna")}</span>`:""}</div>
+      <div class="row3"><button class="btn s" data-toast="${tr("Открытка сохранена в галерею","Otkritka galereyaga saqlandi")}">${tr("Сохранить","Saqlash")}</button><button class="btn r" data-igstory="${PCI(C.k)}">${tr("Поделиться в Stories","Stories’da ulashish")}</button></div>
+      ${st.ex?`<div class="card"><span class="sub">${tr("Это пример на демо-фото. Создайте открытку со своими фото.","Bu demo-suratdagi namuna. O‘z suratlaringiz bilan otkritka yarating.")}</span><button class="btn r" data-pstep="pick">${tr("Создать свою","O‘zingiznikini yaratish")}</button></div>`:
       `<div class="card">
-        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>Открытка может появиться на экранах каравана<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
+        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>${tr("Открытка может появиться на экранах Каравана","Otkritkangiz Karvon ekranlarida paydo bo‘lishi mumkin")}<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
       </div>`}
       <img class="strip" src="img/strip.webp" alt="">
     </div>`;
   }
   return `<div class="scr">
-    <div class="toprow"><button class="back" data-go="home">‹ Назад</button>${balHTML()}</div>
-    <h2 class="h1">Моя открытка</h2><p class="sub">Как встретите Новый год?<br>Выберите вариант</p>
-    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="img/pc-${x.cards[j].k}.webp" alt="">`).join("")}</span><span><b>${x.n}</b><small>${x.cards.length} ${x.cards.length<5?"открытки":"открыток"}<br>${x.cards.map(c=>c.n).filter((v,j,a)=>a.indexOf(v)===j).sort().join(" или ")} чел.</small></span>${chev}</button>`).join("")}</div>
+    <div class="toprow"><button class="back" data-go="home">‹ ${tr("Назад","Orqaga")}</button>${balHTML()}</div>
+    <h2 class="h1">${tr("Моя открытка","Mening otkritkam")}</h2><p class="sub">${tr("Как встретите Новый год?<br>Выберите вариант","Yangi yilni qanday kutib olasiz?<br>Variantni tanlang")}</p>
+    <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="${PCI(x.cards[j].k)}" alt="">`).join("")}</span><span class="pn"><b>${PSN(x)}</b></span>${chev}</button>`).join("")}</div>
     <img class="strip" src="img/strip.webp" alt="">
   </div>`;
 }
@@ -1497,7 +1575,7 @@ function openConsent2(){
   const C=curCard(), ex=st.ex;
   openSheet(`<h4>${ex?"Пример открытки":"Создать открытку"}</h4>
     <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
-    <div class="kvr"><span>Открытка</span><b>${PS[st.ps].n}</b></div><div class="kvr"><span>Надпись</span><b style="text-align:right;max-width:62%">${C.h[LI()]}</b></div>
+    <div class="kvr"><span>Открытка</span><b>${PSN(PS[st.ps])}</b></div><div class="kvr"><span>Надпись</span><b style="text-align:right;max-width:62%">${C.h[LI()]}</b></div>
     <div class="kvr"><span>Стоимость</span><b>${ex?"бесплатно":`20 ${coin}`}</b></div>
     ${ex?"":`<div class="kvr"><span>Баланс</span><b>${st.bal} → ${st.bal-20} ${coin}</b></div>`}
     ${ex?"":`<button class="chk" role="checkbox" aria-checked="${st.c2}" data-c2><span class="b"></span><span>Даю согласие на использование этих фото для создания открытки и показа на экранах каравана.</span></button>`}
@@ -1508,7 +1586,7 @@ async function igStory(src){
   hapt("light");
   try{ const blob=await (await fetch(src)).blob(); const f=new File([blob],"coca-cola-caravan.png",{type:blob.type||"image/webp"});
     if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
-  toast("Открываем Instagram Stories");
+  toast(tr("Открываем Instagram Stories","Instagram Stories ochilmoqda"));
   const url="https://www.instagram.com/create/story/";
   setTimeout(()=>{ if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink) Telegram.WebApp.openLink(url); else window.open(url,"_blank"); },400);
 }
@@ -1524,7 +1602,7 @@ function finishGen(){
     const item={id:1300+st.mine.length+1,status:"q",k:curCard().k}; st.mine.push(item);
     if(EMBED){ try{ parent.postMessage({type:"postcard",id:item.id,k:item.k,lang:st.lang,scene:PS[st.ps].n},"*"); }catch(e){} }
     else { setTimeout(()=>{ item.status="y"; syncMine(); },5000);
-      setTimeout(()=>{ item.status="air"; syncMine(); toast("Ваша открытка сейчас на экране каравана"); hapt("success"); },11000); } }
+      setTimeout(()=>{ item.status="air"; syncMine(); toast(tr("Ваша открытка сейчас на экране Каравана","Otkritkangiz hozir Karvon ekranida")); hapt("success"); },11000); } }
   render();
 }
 mini.addEventListener("click",e=>{
@@ -1532,15 +1610,15 @@ mini.addEventListener("click",e=>{
   const d=b.dataset; let hit=true;
   if(d.ps!=null){ st.ps=+d.ps; st.pv=0; st.sel=[]; st.ai="card"; st.screen="ai"; go("ai"); }
   else if(d.pcv!=null){ const t=$("#c3t"); if(t&&t._swiped&&Date.now()-t._swiped<350) return; setPv(+d.pcv); }
-  else if(d.pstep){ const s=d.pstep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>Не хватает танга</h4><p class="sub" style="text-align:center">Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.</p><button class="btn r" data-sclose>Понятно</button>`); e.stopImmediatePropagation(); return; } st.ex=false; st.sel=[]; st.c2=false; } if(s==="scene") st.animated=false; st.ai=s; render(); }
+  else if(d.pstep){ const s=d.pstep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>${tr("Не хватает танга","Tanga yetarli emas")}</h4><p class="sub" style="text-align:center">${tr(`Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.`,`Otkritka 20 tanga turadi, balansingizda ${st.bal}. Tangani Bayram Promo’da olishingiz mumkin.`)}</p><button class="btn r" data-sclose>${tr("Понятно","Tushunarli")}</button>`); e.stopImmediatePropagation(); return; } st.ex=false; st.sel=[]; st.c2=false; } if(s==="scene") st.animated=false; st.ai=s; render(); }
   else if(d.pg!=null){ const i=+d.pg, need=curCard().n, k=st.sel.indexOf(i);
-    if(k>-1) st.sel.splice(k,1); else if(PGAL[i].nf){ toast("На этом фото не видно лица. Выберите фото с человеком"); }
-    else if(st.sel.length>=need){ if(need===1) st.sel=[i]; else toast(`Нужно ${ppl(need)}`); } else st.sel.push(i);
+    if(k>-1) st.sel.splice(k,1); else if(PGAL[i].nf){ toast(tr("На этом фото не видно лица. Выберите фото с человеком","Bu suratda yuz ko‘rinmayapti. Odam tushgan suratni tanlang")); }
+    else if(st.sel.length>=need){ if(need===1) st.sel=[i]; else toast(tr(`Нужно ${ppl(need)}`,`${ppl(need)} kerak`)); } else st.sel.push(i);
     render(false); }
   else if(d.pc2!=null){ st.c2=!st.c2; render(false); }
   else if(d.pgo!=null){ if(st.sel.length!==curCard().n||!st.c2) return; st.ex=false; st.bal-=20; runGen(); }
   else if(d.pex!=null){ st.ex=true; st.sel=curCard().ex.slice(); runGen(); }
-  else if(d.lang){ st.lang=d.lang; render(false); }
+  else if(d.lang){ st.lang=d.lang; try{ localStorage.setItem("cv_lang",st.lang); }catch(_){} document.documentElement.lang=st.lang; render(false); }
   else hit=false;
   if(hit) e.stopImmediatePropagation();
 },true);
@@ -1562,7 +1640,7 @@ function choose(){
 }
 VIEWS.choose=choose;
 const _render=render;
-render=function(top=true){ _render(top); if(EMBED){ try{ parent.postMessage({type:"screen",screen:st.screen},"*"); }catch(e){} } if(st.screen==="choose") scrollEl.classList.add("redbg"); syncBack(); syncMine(); };
+render=function(top=true){ _render(top); ledStart(); if(EMBED){ try{ parent.postMessage({type:"screen",screen:st.screen},"*"); }catch(e){} } if(st.screen==="choose") scrollEl.classList.add("redbg"); syncBack(); syncMine(); };
 function go(screen){ if(screen!=="consent"&&screen!=="choose"){ st.accepted=true; if(!st.welcomed){ st.welcomed=true; st.bal=Math.max(st.bal,40); } } st.screen=screen; render(); }
 function startConcept(c){
   st.concept=c; st.ai="scene"; st.open="tashkent"; st.tday=null;
@@ -1599,7 +1677,7 @@ startConcept("tiles"); /* only concept 1 (tiles) is live; the chooser is retired
 
 if(EMBED){
   window.addEventListener("message",e=>{ const m=e.data||{};
-    if(m.type==="status"){ const it=st.mine.find(x=>x.id===m.id); if(it){ it.status=m.status; syncMine(); if(m.status==="air") toast("Ваша открытка сейчас на экране каравана"); } }
+    if(m.type==="status"){ const it=st.mine.find(x=>x.id===m.id); if(it){ it.status=m.status; syncMine(); if(m.status==="air") toast(tr("Ваша открытка сейчас на экране Каравана","Otkritkangiz hozir Karvon ekranida")); } }
     if(m.type==="now"){ st.nowK=m.k; t0=Date.now(); st.tday=null; if(!["intro","choose"].includes(st.screen)) render(false); }
     if(m.type==="go"){ closeSheet(); $("#wel").classList.remove("on"); const f=m.screen;
       if(f==="intro") return startConcept(st.concept);
