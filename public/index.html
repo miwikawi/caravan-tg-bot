@@ -953,6 +953,8 @@ button:disabled{cursor:not-allowed}
 .t-where .tl{display:grid;grid-template-columns:1fr auto;align-items:start;gap:4px 8px}
 .t-where .tl b{grid-column:1;grid-row:1}
 .t-where .tl small{grid-column:1;grid-row:2;max-width:42%}
+.t-where .tl b br{display:inline}
+.t-ai .tl b.uzt{font-size:23px!important}
 .t-where .wgo{grid-column:2;grid-row:1}
 .uzmap .tag3{position:absolute;left:12px;top:10px;display:grid;gap:2px;color:#fff;z-index:2}
 .uzmap .tag3 small{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
@@ -1066,7 +1068,7 @@ function cityState(c){
   const next=s.find(x=>n<x[0]); if(next) return {k:"soon",slot:next};
   return {k:"done",slot:s[s.length-1]};
 }
-const chip=k=>k==="live"?`<span class="chip live">${tr("в пути","yo‘lda")}</span>`:k==="today"?`<span class="chip today">${tr("сегодня","bugun")}</span>`:k==="here"?`<span class="chip today">${tr("уже здесь","shu yerda")}</span>`:k==="soon"?`<span class="chip gr">${tr("скоро","tez orada")}</span>`:`<span class="chip done">${tr("уже был","bo‘lib o‘tdi")}</span>`;
+const chip=k=>k==="live"?`<span class="chip live">${tr("в пути","yo‘lda")}</span>`:k==="today"?`<span class="chip today">${tr("сегодня","bugun")}</span>`:k==="here"?`<span class="chip today">${tr("уже здесь","shu yerda")}</span>`:k==="soon"?`<span class="chip gr">${tr("скоро","tez orada")}</span>`:`<span class="chip done">${tr("уехал","jo‘nab ketdi")}</span>`;
 function cdHTML(target){ return `<div class="cnt" data-cd="${target}">${(st.lang==="uz"?["kun","soat","daqiqa","soniya"]:["дней","часов","минут","секунд"]).map(l=>`<div><span>00</span><small>${l}</small></div>`).join("")}</div>`; }
 function tickCD(){ $$("[data-cd]").forEach(el=>{ let ms=Math.max(0,+el.dataset.cd-now()); const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60]; el.querySelectorAll("span").forEach((s,i)=>s.textContent=String(v[i]).padStart(2,"0")); }); }
 setInterval(tickCD,1000);
@@ -1149,8 +1151,8 @@ function tiles(){
     ${ledHero()}
     <div class="metro">
       <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="${PCI("f06")}" alt=""><img src="${PCI("f09")}" alt=""><img src="${PCI("f02")}" alt=""></span>
-        <span class="tl"><span style="display:grid;gap:6px"><b>${tr("Создайте<br>открытку","Otkritka<br>yarating")}</b></span><span class="go">${tr("Начать","Boshlash")} · 20 ${coin}</span></span></button>
-      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>${tr("Найдите Караван","Karvonni toping")}</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
+        <span class="tl"><span style="display:grid;gap:6px"><b class="${tr("","uzt")}">${tr("Создайте свою<br>открытку","O‘z<br>otkritkangizni<br>yarating")}</b></span><span class="go">${tr("Начать","Boshlash")} · 20 ${coin}</span></span></button>
+      <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>${tr("Найдите Караван<br>в своём городе","Karvonni o‘z<br>shahringizda toping")}</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
       <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span></span></button>
     </div>
     <p class="more"><b>${tr("Станьте частью праздника!","Bayramning bir qismiga aylaning!")}</b></p>
@@ -1249,7 +1251,7 @@ function trackScreen(){
   const row=o=>{ const k=o.s.k, t=o.c.days, g=grp(o), v=vn(o.s.slot[2]);
     const sub=g===0?(k==="live"?tr(`едет к «${v}»`,`«${v}» tomon yo‘lda`):k==="here"?tr(`уже в «${v}»`,`«${v}»da`):tr(`сегодня · ${v} · 19:00`,`bugun · ${v} · 19:00`))
       :t?tr(`25–30 декабря · 6 площадок · ${TIME.tash}`,`25–30-dekabr · 6 ta maydon · ${TIME.tash}`):`${dm(o.c.d)} · ${vn(o.c)} · ${TIME.reg}`;
-    const ch=g===0?chip(k):isSoon(o)?chip("soon"):"<span></span>";
+    const ch=g===0?chip(k):g===2?chip("done"):isSoon(o)?chip("soon"):"<span></span>";
     return `<button class="trk-c${g===2?" past":""}${g===0?" now":""}" data-city="${o.c.id}"><span class="nm"><b>${cn(o.c)}</b><small>${sub}</small></span>${ch}${cvIc}</button>`; };
   return `<div class="scr"><button class="back" data-go="home">‹ ${tr("Назад","Orqaga")}</button><h2 class="h1">${tr("Где Караван сейчас","Karvon hozir qayerda")}</h2>
     ${uzMap()}
@@ -1514,7 +1516,7 @@ st.ps=0; st.pv=0; st.animated=false;
 const curCard=()=>PS[st.ps].cards[st.pv];
 const ppl=n=>tr(n===1?"1 фото":n+" фото",n===1?"1 ta surat":n+" ta surat");
 const pickLbl=n=>tr("Выбрать ","")+ppl(n)+tr(""," tanlash");
-const needTxt=n=>n===1?tr("Нужно одно селфи, где хорошо видно лицо","Yuzingiz aniq ko‘ringan bitta selfi kerak"):tr(`Нужно ${n} разных фото: по одному на каждого человека`,`${n} ta turli surat kerak: har bir kishiga bittadan`);
+const needTxt=n=>n===1?tr("Нужно одно селфи, где хорошо видно лицо","Yuzingiz aniq ko‘ringan bitta selfi kerak"):tr(`Нужно ${n} отдельных фото: по одному на каждого человека`,`${n} ta alohida surat kerak: har bir kishiga bittadan`);
 /* postcard carousel: own swipe handling, independent of nested native scroll (iOS Telegram) */
 const c3pos=i=>`translateX(calc(13% - ${i} * (74% + 12px)))`;
 function setPv(i,anim=true){
@@ -1582,7 +1584,7 @@ function ai(){
   }
   return `<div class="scr">
     <div class="toprow"><button class="back" data-go="home">‹ ${tr("Назад","Orqaga")}</button>${balHTML()}</div>
-    <h2 class="h1">${tr("Моя открытка","Mening otkritkam")}</h2><p class="sub">${tr("Как встретите Новый год?<br>Выберите вариант","Yangi yilni qanday kutib olasiz?<br>Variantni tanlang")}</p>
+    <h2 class="h1">${tr("Создайте свою открытку","O‘z otkritkangizni yarating")}</h2><p class="sub">${tr("Как встретите Новый год?<br>Выберите вариант","Yangi yilni qanday kutib olasiz?<br>Variantni tanlang")}</p>
     <div class="pscn">${PS.map((x,i)=>`<button data-ps="${i}"><span class="pfan">${[1,2,0].map(j=>`<img src="${PCI(x.cards[j].k)}" alt="">`).join("")}</span><span class="pn"><b>${PSN(x)}</b></span>${chev}</button>`).join("")}</div>
     <img class="strip" src="img/strip.webp" alt="">
   </div>`;
