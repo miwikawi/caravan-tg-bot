@@ -924,23 +924,30 @@ button:disabled{cursor:not-allowed}
 .tilescr .toprow{margin-bottom:2px}
 .tilescr .lang{box-shadow:0 2px 0 rgba(150,10,20,.35)}
 .cons .hero .lsw{position:absolute;top:12px;right:12px;z-index:3}
-.ledhero{position:relative;display:grid;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#24345f 0%,#121c38 55%,#0b1226 100%);box-shadow:0 6px 0 rgba(150,10,20,.35),0 14px 28px rgba(60,0,8,.35);padding:26px 0 18px;margin-bottom:4px}
+.ledhero{position:relative;display:grid;border-radius:20px;overflow:hidden;background:radial-gradient(90% 70% at 50% 38%,#fff 0%,#fff6f6 55%,#fde3e5 100%);box-shadow:0 6px 0 rgba(150,10,20,.35),0 14px 28px rgba(60,0,8,.3);padding:40px 0 18px;margin-bottom:4px}
+.ledhero .lh-gar{position:absolute;left:-6px;right:-6px;top:0;height:34px;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+.ledhero .lh-gar::before{content:"";position:absolute;left:0;right:0;top:-26px;height:46px;border-bottom:2px solid #1d6b3a;border-radius:0 0 50% 50%/0 0 100% 100%}
+.ledhero .lh-gar i{position:relative;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#e41e2b;box-shadow:0 0 8px 2px rgba(228,30,43,.55);animation:lhtw 1.4s ease-in-out var(--d) infinite;top:calc(4px + var(--y,0px))}
+.ledhero .lh-gar i:nth-child(3n+2){background:#ffc23a;box-shadow:0 0 8px 2px rgba(255,194,58,.7)}
+.ledhero .lh-gar i:nth-child(3n){background:#fff;box-shadow:0 0 8px 2px rgba(255,210,120,.8);outline:1px solid #f1c9cc}
+.ledhero .lh-gar i:nth-child(1),.ledhero .lh-gar i:nth-child(13){--y:-4px}.ledhero .lh-gar i:nth-child(2),.ledhero .lh-gar i:nth-child(12){--y:4px}.ledhero .lh-gar i:nth-child(3),.ledhero .lh-gar i:nth-child(11){--y:10px}.ledhero .lh-gar i:nth-child(4),.ledhero .lh-gar i:nth-child(10){--y:14px}.ledhero .lh-gar i:nth-child(5),.ledhero .lh-gar i:nth-child(9){--y:17px}.ledhero .lh-gar i:nth-child(n+6):nth-child(-n+8){--y:19px}
+@keyframes lhtw{50%{opacity:.45;filter:brightness(.8)}}
 .ledhero .lh-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ledhero .lh-snow i{position:absolute;top:-12px;color:#fff;opacity:.75;font-style:normal;animation:lhsnow linear infinite}
+.ledhero .lh-snow i{position:absolute;top:-12px;color:#f0b9bd;font-style:normal;animation:lhsnow linear infinite}
 @keyframes lhsnow{to{transform:translate(14px,330px)}}
-.ledhero .lh-glow{position:absolute;left:8%;right:20%;top:20px;height:110px;background:radial-gradient(closest-side,rgba(255,214,120,.38),transparent);filter:blur(6px);animation:lhglow 3.2s ease-in-out infinite}
-@keyframes lhglow{50%{opacity:.55}}
-.ledhero .lh-truck{position:relative;display:block;width:calc(100% - 12px);margin:0 6px;animation:lhin 1.4s cubic-bezier(.2,.8,.2,1) both,lhbob 2.6s ease-in-out 1.4s infinite}
+.ledhero .lh-glow{position:absolute;left:6%;right:6%;top:46px;height:120px;background:radial-gradient(closest-side,rgba(255,200,120,.35),transparent);filter:blur(8px);animation:lhglow 3.2s ease-in-out infinite}
+@keyframes lhglow{50%{opacity:.5}}
+.ledhero .lh-truck{position:relative;z-index:2;display:block;width:calc(100% - 12px);margin:0 6px;animation:lhin 1.4s cubic-bezier(.2,.8,.2,1) both,lhbob 2.6s ease-in-out 1.4s infinite}
 @keyframes lhin{from{transform:translateX(60%)}to{transform:none}}
 @keyframes lhbob{50%{transform:translateY(-1.5px)}}
-.ledhero .lh-truck>img{width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
-.ledhero .lw{position:absolute;overflow:hidden;background:#000;box-shadow:0 0 10px rgba(255,255,255,.55),0 0 22px rgba(255,220,160,.35)}
+.ledhero .lh-truck>img{width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(90,0,10,.25))}
+.ledhero .lw{position:absolute;overflow:hidden;background:#000;box-shadow:0 0 8px rgba(255,220,160,.75)}
 .ledhero .lw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
 .ledhero .lw img+img{opacity:0}
 .ledhero .lw.b img+img{opacity:1}
-.ledhero .lw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);pointer-events:none}
-.ledhero .lh-road{display:block;height:3px;margin:-2px 14px 0;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
-.ledhero .lh-tx{position:relative;margin:14px 16px 0;text-align:center;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.04;color:#fff;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ledhero .lw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);pointer-events:none}
+.ledhero .lh-drift{position:relative;z-index:1;display:block;height:26px;margin:-14px -10px 0;background:radial-gradient(60% 100% at 25% 100%,#fff 60%,transparent 61%),radial-gradient(55% 100% at 75% 100%,#fff 60%,transparent 61%),linear-gradient(#0000 55%,#fff 55%);filter:drop-shadow(0 -2px 2px rgba(200,120,130,.25))}
+.ledhero .lh-tx{position:relative;z-index:2;margin:8px 16px 0;text-align:center;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.04;color:var(--red);text-wrap:balance}
 .t-ai .tl small{font-size:13px;line-height:1.3;color:var(--ink);opacity:.85}
 .t-where .tl small{font-size:13px;line-height:1.3;color:var(--ink);opacity:.8;margin-top:2px}
 .t-where .tl{display:grid;grid-template-columns:1fr auto;align-items:start;gap:4px 8px}
@@ -957,7 +964,7 @@ button:disabled{cursor:not-allowed}
 .trk-c.past .nm b,.trk-c.past .nm small{color:#9a9a9a}
 .trk-c.past .cv{color:#b9b9b9}
 .trk-c.now{box-shadow:0 0 0 2px var(--red),var(--sh-card)}
-.pscn .pn{display:grid;place-items:center;text-align:center;padding:0 4px}
+.pscn .pn{display:grid;align-items:center;justify-items:start;text-align:left;padding:0 4px;align-self:stretch}
 .pscn .pn b{font-size:26px}
 .cards3.nocap button{gap:0}
 .pickhint{margin:-2px 8px 0;text-align:center;font-size:13px;line-height:1.35;color:var(--muted)}
@@ -1122,9 +1129,9 @@ function ledStart(){ clearInterval(ledT); const ws=$$(".ledhero .lw"); if(!ws.le
     im[nx].src="img/"+LEDPOOL[k%LEDPOOL.length]+".webp"; k++; w.classList.toggle("b"); n++; },1100); }
 function ledHero(){
   const flakes=[...Array(16)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${5+(i%5)}s;animation-delay:${-(i*0.7)%6}s;font-size:${6+(i%4)*2}px">❄</i>`).join("");
-  return `<div class="ledhero"><span class="lh-snow">${flakes}</span><span class="lh-glow"></span>
+  return `<div class="ledhero"><span class="lh-gar">${[...Array(13)].map((_,i)=>`<i style="--d:${(i%4)*.35}s"></i>`).join("")}</span><span class="lh-snow">${flakes}</span><span class="lh-glow"></span>
     <span class="lh-truck"><img src="img/truck-led-side.webp" alt="${tr("Новогодний Караван Coca-Cola","Coca-Cola Yangi yil Karvoni")}">${LEDWIN.map(([l,t,w,h],i)=>`<span class="lw" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><img src="img/${LEDPOOL[i]}.webp" alt=""><img src="img/${LEDPOOL[i]}.webp" alt=""></span>`).join("")}</span>
-    <span class="lh-road"></span>
+    <span class="lh-drift"></span>
     <p class="lh-tx">${tr("Создайте свою открытку<br>и найдите себя на экранах Каравана!","Otkritkangizni yarating<br>va o‘zingizni Karvon ekranlarida toping!")}</p></div>`;
 }
 function tiles(){
