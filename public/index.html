@@ -1506,20 +1506,20 @@ $("#sheet").addEventListener("click",e=>{
 /* ---------- AI postcards (GForce Caravan Postcard 2027) ---------- */
 const PS=[
   {id:"disco",n:["На танцполе!","Raqs maydonida!"],img:"inst-disco",cards:[
-    {k:"f01",h:["Пусть 2027 год звучит в вашем ритме!","2027-yil sizning ritmingizda yangrasin!"],n:2,ex:[0,1]},
-    {k:"f02",h:["Зажигайте на танцполе весь 2027 год!","2027-yil davomida raqs maydonida porlang!"],n:1,ex:[0]},
-    {k:"f03",h:["Пусть весь 2027 год пройдёт в блеске диско!","2027-yilingiz disko jilosi ostida o‘tsin!"],n:1,ex:[0]}]},
+    {k:"f01",h:["Пусть 2027 год проходит в вашем ритме!","2027-yil sizning ritmingizda o‘tsin!"],n:2,ex:[0,1]},
+    {k:"f02",h:["Танцуйте и зажигайте весь 2027 год!","2027-yilda raqsga tushing va yayrang!"],n:1,ex:[0]},
+    {k:"f03",h:["Будьте самой яркой звездой в 2027 году!","2027-yilda eng yorqin yulduz bo‘ling!"],n:1,ex:[0]}]},
   {id:"dast",n:["В кругу семьи!","Oila davrasida!"],img:"inst-dast",cards:[
-    {k:"f04",h:["Зажгите огонёк счастья в 2027 году!","2027-yil mazali lahzalarga to‘la bo‘lsin!"],n:1,ex:[0]},
-    {k:"f05",h:["Весёлых застолий в 2027 году!","2027-yilni yaxshi davrada boshlang va davom ettiring!"],n:2,ex:[0,1]},
-    {k:"f09",h:["Пусть самые счастливые моменты объединяют вас!","Eng baxtli lahzalar sizni birlashtirsin!"],n:4,ex:[0,1,2,3]}]},
+    {k:"f04",h:["Семейного счастья в 2027 году!","2027-yilda oilaviy baxt tilaymiz!"],n:1,ex:[0]},
+    {k:"f05",h:["Пусть близкие будут рядом весь 2027 год!","Yaqinlaringiz doim yoningizda bo‘lsin!"],n:2,ex:[0,1]},
+    {k:"f09",h:["Тёплых семейных вечеров в 2027 году!","2027-yilda iliq oilaviy oqshomlar!"],n:4,ex:[0,1,2,3]}]},
   {id:"bath",n:["С белым мишкой!","Oq ayiq bilan!"],img:"inst-bath",cards:[
     {k:"f06",h:["Купайтесь в счастье весь 2027 год!","2027-yilingiz xotirjamlik va huzur-halovatda o‘tsin!"],n:1,ex:[0]},
-    {k:"f07",h:["Пусть 2027 год будет до краёв наполнен счастьем!","2027-yilda rohatlaning va baxt ummonida suzing!"],n:1,ex:[0]},
-    {k:"f08",h:["Ныряйте в 2027 год навстречу приключениям!","2027-yilda orzularingiz ikki karra amalga oshsin!"],n:2,ex:[0,1]}]},
+    {k:"f07",h:["Пусть 2027 год приятно удивляет вас!","2027-yil sizni yoqimli hayratlantirsin!"],n:1,ex:[0]},
+    {k:"f08",h:["Ныряйте в 2027 год за приключениями!","2027-yilga sarguzashtlar sari sho‘ng‘ing!"],n:2,ex:[0,1]}]},
 ];
 const LI=()=>st.lang==="uz"?1:0;
-const PCI=k=>`img/pc-${k}${st.lang==="uz"?"-uz":""}.webp`;
+const PCI=k=>`img/pc-${k}${st.lang==="uz"?"-uz":""}.webp?v=1412b`;
 const PSN=x=>x.n[LI()];
 const langSw=()=>`<span class="lang" role="group" aria-label="Язык / Til"><button data-lang="ru" aria-pressed="${st.lang==="ru"}">RU</button><button data-lang="uz" aria-pressed="${st.lang==="uz"}">UZ</button></span>`;
 /* Photos come from the user's OWN gallery/camera (native picker of the phone via <input type=file>).
