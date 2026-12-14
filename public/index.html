@@ -1050,10 +1050,11 @@ const NOWS=[
   {k:"tash",l:"28 дек · Ташкент, караван в пути",t:T(28,18,42)},
   {k:"fin",l:"30 дек · финальный день",t:T(30,17,20)},
 ];
-const st={concept:"tiles",open:"tashkent",screen:"bot",consent:[false,false],accepted:false,welcomed:false,nowK:"tash",city:"tashkent",tday:null,bal:0,lang:LANG0,
+const st={concept:"tiles",open:"tashkent",screen:"bot",consent:[false,false],accepted:false,welcomed:false,nowK:null,city:"tashkent",tday:null,bal:0,lang:LANG0,
   scene:0,dn:4,sel:[],ex:false,ai:"scene",c2:false,view:"story",pbDay:3,pbSlot:-1,ticket:null,vote:null,remind:{},mine:[],promo:null};
 let t0=Date.now();
-const now=()=>NOWS.find(n=>n.k===st.nowK).t+(Date.now()-t0);
+/* REAL time in production. Demo/QA only: ?demo_now=pre|nam|tash|fin (or st.nowK in console) */
+const now=()=>{ const d=st.nowK&&NOWS.find(n=>n.k===st.nowK); return d?d.t+(Date.now()-t0):Date.now(); };
 
 /* ---------- helpers ---------- */
 const coin='<img class="coin" src="img/el-tanga.webp" alt="танга">';
@@ -1157,7 +1158,7 @@ function tiles(){
       <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="${PCI("f06")}" alt=""><img src="${PCI("f09")}" alt=""><img src="${PCI("f02")}" alt=""></span>
         <span class="tl"><span style="display:grid;gap:6px"><b class="${tr("","uzt")}">${tr("Создайте свою<br>открытку","O‘z<br>tabriknomangizni<br>yarating")}</b></span><span class="go">${tr("Начать","Boshlash")} · 20 ${coin}</span></span></button>
       <button class="tile t-where" data-tile="track">${miniRoute()}<span class="tl"><b>${tr("Найдите Караван<br>в своём городе","Karvonni o‘z<br>shahringizda toping")}</b><span class="wgo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span><img class="tcut" src="img/truck-bayram-side.webp" alt=""></button>
-      <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="img/lockup-ru.webp" alt="Сезон праздников с Coca-Cola"></span></span></button>
+      <button class="tile t-bay" data-tile="bayram"><img class="kvb" src="img/kv-scene.webp" alt=""><span class="bts"><img src="img/bt-fanta.webp" alt=""><img src="img/bt-coke.webp" alt=""><img src="img/bt-sprite.webp" alt=""></span><span class="tl"><span style="display:grid;gap:8px"><img src="${tr("img/lockup-ru.webp","img/lockup-uz.webp")}" alt="${tr("Сезон праздников с Coca-Cola","Coca-Cola bilan bayram mavsumi")}"></span></span></button>
     </div>
     <p class="more"><b>${tr("Станьте частью праздника!","Bayramning bir qismiga aylaning!")}</b></p>
   </div>`;
@@ -1293,6 +1294,8 @@ function animateTruck(m){
   const place=p=>{ const q=at(L*p), a=at(L*p-L*.03), b=at(L*p+L*.03); const dx=b[0]-a[0]; if(Math.abs(dx)>L*.004) face=dx>0?1:-1;
     mk.setAttribute("transform",`translate(${q[0]} ${q[1]})`); tf.setAttribute("transform",`scale(${-face} 1)`); done.style.strokeDasharray=`${L*p} 1e5`; };
   if(m.k!=="live"){ place(m.k==="soon"?0:1); if(m.k==="soon") done.style.strokeDasharray="0 1e5"; return; }
+  /* DEMO ONLY: below, the truck position is simulated from the clock. PRODUCTION: position comes ONLY from the real GPS
+     trackers (ClickMe). The live tracking view is a real map (fullscreen) with the GPS marker; this route picture shows the planned path. */
   const p0=Math.min(.9,Math.max(.04,(now()-m.slot[0])/(m.slot[1]-m.slot[0]))); const s0=performance.now();
   const step=()=>{ if(!document.body.contains(done)) return;
     const p=Math.min(1,p0+((performance.now()-s0)/1000)*.012); place(p);
@@ -1519,7 +1522,21 @@ const LI=()=>st.lang==="uz"?1:0;
 const PCI=k=>`img/pc-${k}${st.lang==="uz"?"-uz":""}.webp`;
 const PSN=x=>x.n[LI()];
 const langSw=()=>`<span class="lang" role="group" aria-label="Язык / Til"><button data-lang="ru" aria-pressed="${st.lang==="ru"}">RU</button><button data-lang="uz" aria-pressed="${st.lang==="uz"}">UZ</button></span>`;
-const PGAL=[{f:"model0"},{f:"model1"},{f:"model2"},{f:"selfie3"},{f:"truck-hero",nf:1},{f:"selfie0"},{f:"selfie1"},{f:"bus-ext",nf:1},{f:"selfie2"},{f:"selfie5"},{f:"selfie4"},{f:"selfie6"}];
+/* Photos come from the user's OWN gallery/camera (native picker of the phone via <input type=file>).
+   1 photo for 1-person postcards, N separate photos (one face each) for N-person postcards.
+   No built-in gallery and no stock photos in production. */
+const PGAL=[];
+let _pick=null;
+function openPicker(){
+  const need=curCard().n;
+  if(!_pick){ _pick=document.createElement("input"); _pick.type="file"; _pick.accept="image/*"; _pick.style.display="none"; document.body.appendChild(_pick);
+    _pick.addEventListener("change",()=>{ const need=curCard().n; const fs=[..._pick.files].filter(f=>/^image\//.test(f.type)); _pick.value="";
+      if(!fs.length) return;
+      if(fs.length<need){ toast(tr(`Нужно ${pplS(need)}: по одному на каждого человека`,`${pplS(need)} kerak: har bir kishiga bittadan`)); return; }
+      st.photos=fs.slice(0,need).map(f=>URL.createObjectURL(f)); st.sel=st.photos.map((_,i)=>i);
+      st.ex=false; st.bal-=20; runGen(); }); }
+  _pick.multiple=need>1; _pick.click();
+}
 st.ps=0; st.pv=0; st.animated=false;
 const curCard=()=>PS[st.ps].cards[st.pv];
 const ppl=n=>tr(n===1?"1 фото":n+" фото",n===1?"1 ta surat":n+" ta surat");
@@ -1560,7 +1577,6 @@ function ai(){
     <div class="dots" id="c3dots">${S.cards.map((c,i)=>`<button data-pcv="${i}" aria-pressed="${i===st.pv}" aria-label="${i+1}"></button>`).join("")}</div>
     <button class="btn r" data-pstep="pick" id="pickBtn">${pickLbl(C.n)}</button>
     <p class="pickhint" id="pickHint">${needTxt(C.n)}</p>
-    <button class="linkb" data-pex>${tr("Попробовать на примере","Namunada sinab ko‘rish")}</button>
   </div>`;
   if(st.ai==="pick"){ const need=C.n;
     return `<div class="gall"><div class="gh"><button data-pstep="card">${tr("Отмена","Bekor qilish")}</button><b>${tr("Выберите "+pplS(need),pplS(need)+" tanlang")}</b><span></span></div>
@@ -1573,7 +1589,7 @@ function ai(){
   if(st.ai==="gen"){
     return `<div class="scr"><div class="gen">
       <div class="pcard"><img src="${PCI(C.k)}" alt=""><span class="win blur"></span></div>
-      <div class="faces">${st.sel.map(i=>`<img src="img/${PGAL[i].f}.webp" alt="">`).join("")}</div>
+      <div class="faces">${(st.photos||[]).map(u=>`<img src="${u}" alt="">`).join("")}</div>
       <div class="gst" id="gst">${(st.lang==="uz"?["Yuzni topyapmiz","Sizni tabriknomaga qo‘shyapmiz","Bayramona jilo qo‘shyapmiz"]:["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"]).map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
     </div></div>`;
@@ -1637,7 +1653,7 @@ mini.addEventListener("click",e=>{
   const d=b.dataset; let hit=true;
   if(d.ps!=null){ st.ps=+d.ps; st.pv=0; st.sel=[]; st.ai="card"; st.screen="ai"; go("ai"); }
   else if(d.pcv!=null){ const t=$("#c3t"); if(t&&t._swiped&&Date.now()-t._swiped<350) return; setPv(+d.pcv); }
-  else if(d.pstep){ const s=d.pstep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>${tr("Не хватает танга","Tanga yetarli emas")}</h4><p class="sub" style="text-align:center">${tr(`Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.`,`Tabriknoma 20 tanga turadi, balansingizda ${st.bal}. Tangani Bayram Promo’da olishingiz mumkin.`)}</p><button class="btn r" data-sclose>${tr("Понятно","Tushunarli")}</button>`); e.stopImmediatePropagation(); return; } st.ex=false; st.sel=[]; st.c2=false; } if(s==="scene") st.animated=false; st.ai=s; render(); }
+  else if(d.pstep){ const s=d.pstep; if(s==="pick"){ if(st.bal<20){ openSheet(`<h4>${tr("Не хватает танга","Tanga yetarli emas")}</h4><p class="sub" style="text-align:center">${tr(`Открытка стоит 20 танга, на балансе ${st.bal}. Танга можно получить в Bayram Promo.`,`Tabriknoma 20 tanga turadi, balansingizda ${st.bal}. Tangani Bayram Promo’da olishingiz mumkin.`)}</p><button class="btn r" data-sclose>${tr("Понятно","Tushunarli")}</button>`); e.stopImmediatePropagation(); return; } st.ex=false; openPicker(); e.stopImmediatePropagation(); return; } if(s==="scene") st.animated=false; st.ai=s; render(); }
   else if(d.pg!=null){ const i=+d.pg, need=curCard().n, k=st.sel.indexOf(i);
     if(k>-1) st.sel.splice(k,1); else if(PGAL[i].nf){ toast(tr("На этом фото не видно лица. Выберите фото с человеком","Bu suratda yuz ko‘rinmayapti. Odam tushgan suratni tanlang")); }
     else if(st.sel.length>=need){ if(need===1) st.sel=[i]; else toast(tr(`Нужно ${pplS(need)}`,`${pplS(need)} kerak`)); } else st.sel.push(i);
@@ -1701,7 +1717,7 @@ if(tg){
   tg.BackButton&&tg.BackButton.onClick(goBack);
 }
 const qc=new URLSearchParams(location.search).get("c");
-st.nowK="tash";
+st.nowK=(()=>{ const q=new URLSearchParams(location.search).get("demo_now"); return NOWS.some(n=>n.k===q)?q:null; })();
 startConcept("tiles"); /* only concept 1 (tiles) is live; the chooser is retired */
 
 if(EMBED){
