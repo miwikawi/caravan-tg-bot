@@ -473,6 +473,7 @@ body{background:#a61019;overscroll-behavior:none}
 .gen .gst div{font-size:14px;line-height:1.2;white-space:normal}
 .gen .gst div i{width:20px;height:20px}
 .gen .road{margin-top:14px}
+.gen .genwait{margin:14px 24px 0;max-width:280px;font-size:13.5px;line-height:1.4;color:var(--muted);text-align:center}
 @media (max-width:380px){.gen .gst{padding:36px 16px 16px}.gen .gst div{font-size:13px;white-space:nowrap}.gen .gst div i{width:18px;height:18px}}
 /* --- 10.12 tracking UI polish --- */
 
@@ -772,7 +773,7 @@ function regionPanel(c,full){
   if(s.k==="live") trk=full?MH+liveBlock(c,sl,"live"):`<span class="chip live" style="justify-self:start">${tr("в пути","yo‘lda")}</span>`;
   else if(s.k==="here") trk=`<span class="cap">${tr("Караван уже здесь. Ждём вас!","Karvon shu yerda. Sizni kutamiz!")}</span>`+(full?liveBlock(c,sl,"here"):"");
   else if(s.k==="done") trk=`<span class="cap">${tr("Караван уже был здесь. Спасибо, что пришли!","Karvon bu yerda bo‘lib o‘tdi. Kelganingiz uchun rahmat!")}</span>`+(full?liveBlock(c,sl,"done"):"");
-  else if(full) trk=MH+liveBlock(c,sl,"soon");
+  else if(full) trk=`<span class="cap">${tr("До приезда Каравана","Karvon kelishiga qoldi")}</span>${cdHTML(sl[1])}`+MH+liveBlock(c,sl,"soon");
   return `<div class="vhead"><div class="pl">${pinIc}<span>${vn(c)}</span></div><span class="when">${dm(c.d)} · ${TIME.reg}</span></div>${trk}`;
 }
 function tashPanel(c){
@@ -781,7 +782,7 @@ function tashPanel(c){
   let trk="";
   const MH=`<span class="mhd">${tr("Маршрут Каравана","Karvon yo‘nalishi")}</span>`;
   if(k==="live"){ trk=MH+liveBlock(c,sl,"live"); }
-  else if(k==="soon"){ trk=`<span class="cap">${tr("До приезда Каравана","Karvon kelishiga qoldi")}</span>${cdHTML(sl[0])}`+(st.screen==="city"?MH+liveBlock(c,sl,"soon"):""); }
+  else if(k==="soon"){ trk=`<span class="cap">${tr("До приезда Каравана","Karvon kelishiga qoldi")}</span>${cdHTML(sl[1])}`+(st.screen==="city"?MH+liveBlock(c,sl,"soon"):""); }
   else if(k==="here") trk=`<span class="cap">${tr("Караван уже здесь. Ждём вас!","Karvon shu yerda. Sizni kutamiz!")}</span>`+(st.screen==="city"?liveBlock(c,sl,"here"):"");
   else trk=`<span class="cap">${tr("Этот день прошёл. Выберите другой.","Bu kun o‘tdi. Boshqa kunni tanlang.")}</span>`;
   return `<div class="days" role="group" aria-label="${tr("День","Kun")}">${c.days.map((x,i)=>{const q=slots(c)[i]; const lv=n>=q[0]&&n<q[1]; return `<button data-tday="${i}" aria-pressed="${i===st.tday}">${x.d}<small>${MON()}</small>${lv?'<span class="ld"></span>':""}</button>`}).join("")}</div>
@@ -998,6 +999,7 @@ function ai(){
       <div class="faces">${(st.photos||[]).map(u=>`<img src="${u}" alt="">`).join("")}</div>
       <div class="gst" id="gst">${(st.lang==="uz"?["Yuzni topyapmiz","Sizni tabriknomaga qo‘shyapmiz","Bayramona jilo qo‘shyapmiz"]:["Находим лицо","Добавляем вас в открытку","Добавляем праздничного блеска"]).map((t,i)=>`<div class="${i?"":"on"}"><i></i>${t}</div>`).join("")}</div>
       <div class="road"><img src="img/truck-bayram-side.webp" alt=""></div>
+      <p class="genwait">${tr("Это займёт до минуты. Не закрывайте приложение.","Bu bir daqiqagacha davom etadi. Ilovani yopmang.")}</p>
     </div></div>`;
   }
   if(st.ai==="done"){ const m=st.mine[st.mine.length-1];
