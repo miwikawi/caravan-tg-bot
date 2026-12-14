@@ -923,7 +923,7 @@ button:disabled{cursor:not-allowed}
 /* 14.12 client edits: LED-truck hero, CTA lines, arrival schedule, evening teaser, RU/UZ */
 .tilescr .toprow{margin-bottom:2px}
 .tilescr .lang{box-shadow:0 2px 0 rgba(150,10,20,.35)}
-.cons .hero .lsw{position:absolute;top:12px;right:12px;z-index:3}
+.tlink{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .ledhero{position:relative;display:grid;border-radius:20px;overflow:hidden;background:radial-gradient(90% 70% at 50% 38%,#fff 0%,#fff6f6 55%,#fde3e5 100%);box-shadow:0 6px 0 rgba(150,10,20,.35),0 14px 28px rgba(60,0,8,.3);padding:26px 0 18px;margin-bottom:4px}
 .ledhero .lh-gar{position:absolute;left:-6px;right:-6px;top:0;height:34px;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
 .ledhero .lh-gar::before{content:"";position:absolute;left:0;right:0;top:-26px;height:46px;border-bottom:2px solid #1d6b3a;border-radius:0 0 50% 50%/0 0 100% 100%}
@@ -998,10 +998,14 @@ const view=$("#view"), scrollEl=$("#scroll"), mini=$("#mini");
 const MONTH=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 const T=(d,h,m=0)=>new Date(2026,11,d,h,m).getTime();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-/* RU/UZ: language from ?lang=, then saved choice, default RU */
+/* RU/UZ: NO switch in the UI. Language = the user's language in the Coca-Cola Dunyosi bot.
+   Production: the bot opens the mini-app with ?lang=ru|uz (from its saved user setting).
+   Fallback: Telegram language_code ("uz" -> UZ), else RU. */
 const _lq=new URLSearchParams(location.search).get("lang");
-let _ls=null; try{ _ls=localStorage.getItem("cv_lang"); }catch(e){}
-const LANG0=(_lq==="uz"||_lq==="ru")?_lq:(_ls==="uz"?"uz":"ru");
+let _tl=""; try{ _tl=(window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code||"").toLowerCase(); }catch(e){}
+const LANG0=(_lq==="uz"||_lq==="ru")?_lq:(_tl.startsWith("uz")?"uz":"ru");
+/* Participation terms (PDF), by language */
+const TERMS_URL={ru:"https://pdf.grom-app.com/caravan2026",uz:"https://pdf.grom-app.com/caravanuz2026"};
 const tr=(ru,uz)=>st.lang==="uz"?uz:ru;
 const cn=c=>tr(c.ru,c.uz);
 const vn=x=>tr(x.p,x.pu||x.p);
@@ -1104,13 +1108,13 @@ function countUp(to){ const from=st.bal; st.bal=to+from; const t1=performance.no
 const balHTML=()=>`<span class="bal">${coin}<span>${st.bal}</span></span>`;
 
 /* ---------- screens ---------- */
-const CONS_TXT=()=>tr("Даю согласие на показ моего фото на экранах Каравана.","Suratimni Karvon ekranlarida ko‘rsatishga roziman.");
+const CONS_TXT=()=>tr("Разрешаю использовать мои фото в открытках и на экранах Каравана","Suratlarimdan tabriknomalarda va Karvon ekranlarida foydalanishga ruxsat beraman");
 function consent(){
   const [a,b]=st.consent;
   return `<div class="cons">
-    <div class="hero"><img src="img/truck-hero.webp" alt=""><span class="lsw">${langSw()}</span><div>${tr('<b>Станьте звездой<br>праздника с</b><img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola">','<img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><b>bilan bayram<br>yulduzi bo‘ling</b>')}<span class="hs">${tr("Создайте свою новогоднюю открытку и найдите её на экранах Каравана!","Yangi yil tabriknomangizni yarating va uni Karvon ekranlarida toping!")}</span></div></div>
+    <div class="hero"><img src="img/truck-hero.webp" alt=""><div>${tr('<b>Станьте звездой<br>праздника с</b><img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola">','<img class="hlogo" src="img/cc-logo-white.webp" alt="Coca-Cola"><b>bilan bayram<br>yulduzi bo‘ling</b>')}<span class="hs">${tr("Создайте свою новогоднюю открытку и найдите её на экранах Каравана!","Yangi yil tabriknomangizni yarating va uni Karvon ekranlarida toping!")}</span></div></div>
     <div class="body">
-      <button class="chk" role="checkbox" aria-checked="${a}" data-chk="0"><span class="b"></span><span>${tr("Принимаю <u>условия участия</u>","<u>Ishtirok shartlari</u>ni qabul qilaman")}</span></button>
+      <button class="chk" role="checkbox" aria-checked="${a}" data-chk="0"><span class="b"></span><span>${tr('Принимаю <a class="tlink" data-terms href="'+TERMS_URL.ru+'">условия участия</a>','<a class="tlink" data-terms href="'+TERMS_URL.uz+'">Ishtirok shartlari</a>ni qabul qilaman')}</span></button>
       <button class="chk" role="checkbox" aria-checked="${b}" data-chk="1"><span class="b"></span><span>${CONS_TXT()}</span></button>
       <button class="btn w" id="accept" ${a&&b?"":"disabled"}>${tr("Поехали","Boshladik")}</button>
     </div></div>`;
@@ -1147,7 +1151,7 @@ function ledHero(){
 }
 function tiles(){
   return `<div class="scr tilescr">
-    <div class="toprow">${langSw()}${balHTML()}</div>
+    <div class="toprow"><span class="ctruck" aria-hidden="true"><span class="ct"><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span><span class="cg"><span class="tk"><img src="img/truck-region-r.webp" alt=""></span><span class="tk"><img src="img/truck-led-side.webp" alt=""><i style="left:7.69%;top:25.21%;width:7.35%;height:31.16%;background-image:url(img/win-f01.webp)"></i><i style="left:22.60%;top:31.44%;width:7.35%;height:31.16%;background-image:url(img/win-f05.webp)"></i><i style="left:37.58%;top:25.21%;width:7.49%;height:31.16%;background-image:url(img/win-f07.webp)"></i><i style="left:52.56%;top:31.73%;width:7.42%;height:30.88%;background-image:url(img/win-f08.webp)"></i></span><span class="tk"><img src="img/truck-region-r.webp" alt=""></span></span></span></span>${balHTML()}</div>
     ${ledHero()}
     <div class="metro">
       <button class="tile t-ai" data-tile="ai"><span class="fan"><img src="${PCI("f06")}" alt=""><img src="${PCI("f09")}" alt=""><img src="${PCI("f02")}" alt=""></span>
@@ -1424,6 +1428,10 @@ function render(top=true){
 function openSheet(html){ $("#sheetIn").innerHTML='<span class="grab"></span>'+html; $("#sheet").classList.add("on"); }
 function closeSheet(){ $("#sheet").classList.remove("on"); }
 $("#sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") closeSheet(); });
+/* «условия участия» link: opens the terms PDF in the user's language (does not toggle the checkbox) */
+document.addEventListener("click",e=>{ const tl=e.target.closest&&e.target.closest("[data-terms]"); if(!tl) return;
+  e.preventDefault(); e.stopPropagation(); const u=TERMS_URL[st.lang]||TERMS_URL.ru;
+  try{ if(window.Telegram?.WebApp?.openLink) Telegram.WebApp.openLink(u); else window.open(u,"_blank"); }catch(_){ window.open(u,"_blank"); } },true);
 
 function openMini(skipIntro){
   mini.classList.add("on"); mini.setAttribute("aria-hidden","false");
