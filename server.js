@@ -89,6 +89,8 @@ const DEMOS_SECRET = "ccd-demos-7f3a91c2";
 const DEMOS_TEXT = "Coca-Cola Demos\n\nДемо мини-приложений для клиента. Нажмите на кнопку, чтобы открыть.";
 const DEMOS_KB = () => ({ inline_keyboard: [
   [{ text: "Караван · концепт", web_app: { url: BASE + "/?c=tiles" } }],
+  [{ text: "Увидеть себя в Караване", web_app: { url: BASE + "/?seeme=truck&seeme_city=namangan" } }],
+  [{ text: "Экраны Каравана онлайн", web_app: { url: BASE + "/?seeme=wall" } }],
   [{ text: "Мини-игра · концепт", web_app: { url: BASE + "/game/?demo=1" } }],
 ] });
 function demosHook(req, res) {

@@ -599,6 +599,119 @@ html.tgdoc .snowfx{position:fixed}
 @keyframes sfall{to{top:calc(100% + 24px);transform:rotate(200deg)}}
 @keyframes ssway{from{margin-left:-14px}to{margin-left:14px}}
 .mini:has(.intro:not(.out)) .snowfx{display:none}
+
+/* ===== «Увидеть себя в Караване» (16.12): 1) «Ваш трак» 9:16 ролик  2) «Экраны Каравана онлайн» ===== */
+.seeme{position:absolute;inset:0;z-index:40;display:none;background:#07060c;color:#fff;overflow:hidden;font-family:var(--ui)}
+html.tgdoc .seeme{position:fixed}
+.seeme.on{display:block;animation:smfade .35s ease both}
+@keyframes smfade{from{opacity:0}}
+.sm-x{position:absolute;top:12px;right:12px;z-index:20;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center}
+/* stage */
+.smt{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#060a1c 0%,#0c1636 38%,#2a0d1c 66%,#120609 100%)}
+.smt .bk{position:absolute;border-radius:50%;filter:blur(6px);opacity:.0;animation:bkin 1.6s ease .2s forwards,bktw 3.4s ease-in-out infinite alternate}
+@keyframes bkin{to{opacity:var(--o,.5)}}
+@keyframes bktw{to{transform:scale(1.25)}}
+.smt .gl{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffd58a;box-shadow:0 0 8px 2px rgba(255,190,90,.8);animation:gltw 1.6s ease-in-out infinite alternate}
+.smt .gl.r{background:#ff4b55;box-shadow:0 0 8px 2px rgba(255,40,60,.75)}
+@keyframes gltw{from{opacity:.35}to{opacity:1}}
+.smt .wire{position:absolute;left:-5%;width:110%;height:60px;border-bottom:1.2px solid rgba(255,255,255,.18);border-radius:0 0 50% 50%/0 0 100% 100%}
+.smt .sk{position:absolute;bottom:34%;left:0;right:0;height:22%;opacity:.0;animation:bkin 1.4s ease .1s forwards;--o:1}
+.smt .sk i{position:absolute;bottom:0;background:linear-gradient(#141a33,#0d1024);border-radius:2px 2px 0 0}
+.smt .sk i::after{content:"";position:absolute;inset:8px 5px 6px;background:radial-gradient(circle,rgba(255,214,140,.75) 0 1.2px,transparent 1.6px) 0 0/8px 9px;opacity:.55}
+.smt .road{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#1a0e15 0%,#0b0709 100%)}
+.smt .road::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);opacity:.5}
+.smt .road::after{content:"";position:absolute;left:-10%;right:-10%;top:44%;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 26px,transparent 26px 56px);animation:lane .5s linear infinite;animation-iteration-count:5}
+@keyframes lane{to{transform:translateX(-56px)}}
+.smt .sn{position:absolute;top:-10px;color:#fff;opacity:.85;animation:smfall linear infinite;z-index:6;pointer-events:none}
+@keyframes smfall{to{transform:translate(var(--dx,10px),110vh) rotate(180deg)}}
+.smt .head{position:absolute;left:0;right:0;top:48px;z-index:5;text-align:center;opacity:0;transform:translateY(-8px);animation:hin .8s var(--ease) .25s forwards}
+@keyframes hin{to{opacity:1;transform:none}}
+.smt .head img{width:120px;margin:0 auto 10px}
+.smt .head .c{font-family:var(--display);font-size:42px;line-height:1;letter-spacing:.2px}
+.smt .head .d{margin-top:6px;font-size:14px;color:#ffd7a0;letter-spacing:.3px}
+.smt .head{transition:opacity .5s ease}
+.smt.z .head{opacity:0!important}
+.smt .cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.5s cubic-bezier(.65,0,.25,1);z-index:3}
+.smt .trk{position:absolute;left:3%;width:94%;bottom:calc(34% - 3px);transform:translate(-125%,0);animation:smdrive 2.3s cubic-bezier(.12,.75,.25,1) .45s forwards}
+@keyframes smdrive{0%{transform:translate(-125%,0)}82%{transform:translate(2%,0)}100%{transform:translate(0,0)}}
+.smt .trk .bob{position:relative;animation:smbob .5s ease-in-out infinite alternate}
+@keyframes smbob{to{transform:translateY(-1px)}}
+.smt .trk .bob>img{width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.smt .trk .bob>img.refl{position:absolute;z-index:0;left:0;width:100%;top:100%;transform:scaleY(-1);opacity:.22;filter:blur(2px);-webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%)}
+.smt .beam{position:absolute;right:-46%;top:58%;width:52%;height:46%;background:radial-gradient(ellipse at 0 50%,rgba(255,236,190,.55),transparent 70%);filter:blur(3px);z-index:0}
+.smt .lw{position:absolute;overflow:hidden;background:#000;z-index:2;box-shadow:0 0 6px rgba(255,220,160,.8)}
+.smt .lw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.smt .lw img.me{inset:auto;width:132.27%;height:auto;left:-16.1%;top:-29.65%;max-width:none;opacity:0;transition:none}
+.smt .lw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 .4px,transparent .4px 1.2px);pointer-events:none;z-index:3}
+.smt .lw.hit{box-shadow:0 0 2px #fff,0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(228,30,43,.6);animation:hitpulse 1.4s ease-in-out .2s infinite alternate}
+@keyframes hitpulse{to{box-shadow:0 0 2px #fff,0 0 10px 3px rgba(255,224,160,1),0 0 26px 9px rgba(228,30,43,.75)}}
+.smt .lw.hit img.me{opacity:1}
+.smt .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+.smt .flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+.smt .tag{position:absolute;z-index:8;left:50%;transform:translate(-50%,8px) scale(.6);opacity:0;background:#fff;color:var(--red);font:500 15px var(--ui);padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.smt .tag::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.smt .tag.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.smt .cf{position:absolute;z-index:8;width:7px;height:12px;top:0;left:50%;opacity:0;pointer-events:none}
+.smt .cf.go{animation:conf 1.8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+/* end panel (shared) */
+.sm-end{position:absolute;left:0;right:0;bottom:0;z-index:12;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .7s var(--sheet);display:grid;gap:12px;box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.sm-end.on{transform:none}
+.sm-end h3{margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:31px;line-height:1;color:var(--red);text-wrap:balance}
+.sm-inv{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;background:linear-gradient(135deg,#fff1f2,#fff);border:1.5px solid #f6c9cc;border-radius:16px;padding:12px 12px 12px 10px}
+.sm-inv .ic{width:42px;height:42px;border-radius:12px;background:var(--red);display:grid;place-items:center}
+.sm-inv .ic svg{width:24px;height:24px;color:#fff}
+.sm-inv b{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.sm-inv p{margin:3px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.sm-inv .lnk{margin-top:6px;border:0;background:none;padding:0;color:var(--red);font:500 13.5px var(--ui);text-decoration:underline;text-underline-offset:3px}
+.sm-end .row3 .btn{font-size:15px}
+.sm-end .again{border:0;background:none;color:var(--muted);font:400 14px var(--ui);padding:2px;justify-self:center}
+/* result screen entry */
+.seebtn{position:relative;overflow:hidden;background:linear-gradient(100deg,#a61019,#e41e2b 45%,#ff4b55 55%,#e41e2b 65%,#a61019);background-size:260% 100%;color:#fff;animation:seesh 3.2s ease-in-out infinite;box-shadow:0 6px 18px rgba(228,30,43,.35)}
+@keyframes seesh{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.seebtn svg{width:30px;height:18px;flex:none}
+.seebtn+.btn{margin-top:-2px}
+.livedot{width:8px;height:8px;border-radius:50%;background:#ff2d3a;flex:none;animation:live 1.4s infinite}
+/* ===== 2) wall ===== */
+.smw{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#3a0a12 0%,#12060a 55%,#07060c 100%);display:flex;flex-direction:column;align-items:center;padding:52px 14px 0}
+.smw .top{display:flex;align-items:center;gap:8px;font:500 13px var(--ui);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px 6px 10px}
+.smw .top .dot{width:9px;height:9px;border-radius:50%;background:#ff2d3a;box-shadow:0 0 0 0 rgba(255,45,58,.7);animation:live 1.4s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(255,45,58,0)}100%{box-shadow:0 0 0 0 rgba(255,45,58,0)}}
+.smw h4{margin:10px 0 2px;font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
+.smw .sub{margin:0 0 12px;font-size:13px;color:#d9b9bc;text-align:center}
+.smw .wall{transition:transform .7s var(--sheet);transform-origin:50% 0;position:relative;width:min(100%,340px);aspect-ratio:3/4;padding:9px;border-radius:6px;
+  background:
+   repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.95) 22px 25px,transparent 25px 29px,rgba(255,255,255,.95) 29px 32px,transparent 32px 70px),
+   linear-gradient(var(--red),var(--red));
+  box-shadow:0 0 0 2px #ffd58a,0 0 0 3px rgba(0,0,0,.4),0 0 30px rgba(255,190,90,.35),0 20px 40px rgba(0,0,0,.5)}
+.smw .bulbs{position:absolute;inset:-7px;pointer-events:none}
+.smw .bulbs i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffe2a6;box-shadow:0 0 6px 2px rgba(255,200,110,.85);animation:gltw 1.2s ease-in-out infinite alternate}
+.smw .grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:6px;height:100%}
+.smw .t{position:relative;overflow:hidden;background:#000;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 8px rgba(255,220,160,.35)}
+.smw .t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.smw .t>img.in{animation:wipe .38s steps(8) both}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.smw .t .cty{position:absolute;left:4px;bottom:4px;z-index:2;font:500 9.5px var(--ui);background:rgba(0,0,0,.55);padding:2px 6px;border-radius:999px;letter-spacing:.2px}
+.smw .t::after{content:"";position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.smw .t .meb{position:absolute;inset:0;z-index:1;background-repeat:no-repeat;opacity:0}
+.smw.boom .t .meb{opacity:1}
+.smw.boom .t>img,.smw.boom .t .cty{opacity:0}
+.smw.black .t>img,.smw.black .t .cty{opacity:0}
+.smw .t.mine{box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(255,214,140,.9)}
+.smw .t.mine .youb{position:absolute;right:4px;top:4px;z-index:4;background:#fff;color:var(--red);font:500 10px var(--ui);padding:2px 7px;border-radius:999px}
+.smw .boomtx{position:relative;margin-top:18px;z-index:5;text-align:center;font-family:var(--display);font-size:36px;line-height:1;color:#fff;text-shadow:0 2px 0 var(--red8),0 0 20px rgba(228,30,43,.9),0 4px 18px rgba(0,0,0,.6);opacity:0;transform:scale(.6)}
+.smw.boom .boomtx{animation:pop .6s cubic-bezier(.3,1.6,.5,1) .25s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.smw.fin .wall{transform:scale(.64)}
+.smw.fin .boomtx{opacity:0!important;animation:none}
+.smw .sub{transition:opacity .4s}.smw.fin .sub{opacity:0}
+.smw .shake{animation:smshake .45s ease}
+@keyframes smshake{20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,0)}}
+.smw .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+.smw .flash.go{animation:flash .7s ease-out}
+.smw .cf{position:absolute;z-index:8;width:7px;height:12px;top:40%;left:50%;opacity:0;pointer-events:none}
+.smw .cf.go{animation:conf 1.8s cubic-bezier(.2,.7,.4,1) forwards}
 </style></head><body>
 <div class="app mini on" id="mini">
   <div class="scroll" id="scroll"><div id="view"></div></div>
@@ -606,6 +719,7 @@ html.tgdoc .snowfx{position:fixed}
   <div class="wel" id="wel"></div>
   <div class="intro out" id="intro" aria-label="Заставка"></div>
   <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+  <div class="seeme" id="seeme" aria-live="polite"></div>
   <div class="toast" id="toast"></div>
 </div>
 <script>
@@ -632,7 +746,7 @@ const CITIES=[
   {id:"namangan",ru:"Наманган",uz:"Namangan",lon:71.67,lat:41.00,d:18,p:"Афсоналар Водийси",pu:"Afsonalar vodiysi"},
   {id:"andijan",ru:"Андижан",uz:"Andijon",lon:72.34,lat:40.78,d:19,p:"Навруз Молл",pu:"Navro‘z Mall"},
   {id:"fergana",ru:"Фергана",uz:"Farg‘ona",lon:71.78,lat:40.38,d:20,p:"Парк Аль-Фергани",pu:"Al-Farg‘oniy bog‘i"},
-  {id:"termez",ru:"Термез",uz:"Termiz",lon:67.28,lat:37.30,d:22,p:"Новогодняя ёлка",pu:"Yangi yil archasi"},
+  {id:"termez",ru:"Термез",uz:"Termiz",lon:67.28,lat:37.30,d:22,p:"Хокимиятская ёлка",pu:"Hokimiyat archasi"},
   {id:"karshi",ru:"Карши",uz:"Qarshi",lon:65.79,lat:38.86,d:23,p:"Супермаркет Марка",pu:"Marka supermarketi"},
   {id:"samarkand",ru:"Самарканд",uz:"Samarqand",lon:66.96,lat:39.65,d:24,p:"Хокимиятская ёлка",pu:"Hokimiyat archasi"},
   {id:"navoi",ru:"Навои",uz:"Navoiy",lon:65.38,lat:40.10,d:25,p:"Городская площадь (Хокимиятская ёлка)",pu:"Shahar maydoni (Hokimiyat archasi)"},
@@ -910,6 +1024,7 @@ mini.addEventListener("click",e=>{
   if(b.dataset.go){ const g=b.dataset.go; if(g==="ai") st.ai="scene"; go(g); return; }
   if(b.dataset.toast){ toast(b.dataset.toast); return; }
   if(b.dataset.igstory){ igStory(b.dataset.igstory); return; }
+  if(b.dataset.seeme){ openSeeMe(b.dataset.seeme); return; }
   if(b.dataset.tday!=null){ st.tday=+b.dataset.tday; render(false); return; }
   if(b.dataset.remind){ const k=b.dataset.remind; st.remind[k]=!st.remind[k]; render(false); toast(st.remind[k]?tr("Напомним в боте","Botda eslatamiz"):tr("Напоминание выключено","Eslatma o‘chirildi")); return; }
 });
@@ -1008,6 +1123,8 @@ function ai(){
       <h2 class="h1" style="text-align:center">${tr("Ваша открытка готова!","Tabriknomangiz tayyor!")}</h2>
             <div class="pcard"><img src="${PCI(C.k)}" alt=""></div>
       <div class="row3"><button class="btn s" data-toast="${tr("Открытка отправлена вам в чат с ботом","Tabriknoma bot chatiga yuborildi")}">${tr("Сохранить","Saqlash")}</button><button class="btn r" data-igstory="${PCI(C.k)}">${tr("Поделиться в Stories","Stories’da ulashish")}</button></div>
+      <button class="btn seebtn" data-seeme="truck">${truckSvg}${tr("Увидеть себя в Караване","O‘zingizni Karvonda ko‘ring")}</button>
+      <button class="btn s" data-seeme="wall"><span class="livedot"></span>${tr("Экраны Каравана онлайн","Karvon ekranlari onlayn")}</button>
       <div class="card">
         <div class="perk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span>${tr("Открытка может появиться на экранах Каравана","Tabriknomangiz Karvon ekranlarida paydo bo‘lishi mumkin")}<br><span class="mst ${m?m.status:"q"}" id="mineSt"><i></i>${stLabel(m)}</span></span></div>
       </div>
@@ -1090,7 +1207,123 @@ if(tg){
   tg.BackButton&&tg.BackButton.onClick(goBack);
 }
 st.nowK=(()=>{ const q=new URLSearchParams(location.search).get("demo_now"); return NOWS.some(n=>n.k===q)?q:null; })();
-startMini();
+/* ===== «Увидеть себя в Караване» (16.12, sandbox only) =====
+   1) «Ваш трак»: шаблонный 9:16 ролик. Фон и анимация одни для всех, подставляется только открытка человека
+      (официальный PNG трака img/truck-led-side.webp, без ИИ). В проде ClickMe рендерит то же самое в MP4 для «Сохранить видео».
+   2) «Экраны Каравана онлайн»: вертикальная стена из LED-плиток, в которых идёт очередь открыток для экранов в Ташкенте.
+      В проде «это вы» срабатывает, только когда открытка человека реально вышла в эфир (status "air"). Демо: ?seeme=truck|wall[&seeme_city=samarkand] */
+const SM_POOL=["win-f01","win-f05","win-f07","win-f09","win-f02","win-f04","win-f06","win-f08","win-f03"];
+let smTimers=[];
+const smT=(f,ms)=>{ const h=setTimeout(f,ms); smTimers.push(h); return h; };
+const smI=(f,ms)=>{ const h=setInterval(f,ms); smTimers.push(h); return h; };
+function smClear(){ smTimers.forEach(h=>{clearTimeout(h);clearInterval(h);}); smTimers=[]; }
+/* where the person is: city where the Caravan is today, else the last one it visited (before 18.12: first city) */
+function seeCity(){
+  const q=new URLSearchParams(location.search).get("seeme_city"); if(q&&byId(q)) { const c=byId(q); return {c,d:c.days?c.days[0]:{d:c.d,p:c.p,pu:c.pu}}; }
+  const n=new Date(now()), day=n.getMonth()===11?n.getDate():(n.getMonth()===0?99:0);
+  const t=byId("tashkent"), td=t.days.find(x=>x.d===day);
+  const r=REGS.find(c=>c.d===day); if(r) return {c:r,d:{d:r.d,p:r.p,pu:r.pu}};
+  if(td) return {c:t,d:td};
+  const past=REGS.filter(c=>c.d<day).pop(); const c=past||REGS[0]; return {c,d:{d:c.d,p:c.p,pu:c.pu}};
+}
+const smMine=()=>{ const m=st.mine[st.mine.length-1]; return m?m.k:curCard().k; };
+const pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const truckSvg='<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2" y="4" width="23" height="13" rx="1.5"/><path d="M25 8h7l5 5v4H25z"/><circle cx="9" cy="19" r="2.6" fill="#e41e2b"/><circle cx="31" cy="19" r="2.6" fill="#e41e2b"/></svg>';
+function smEnd(){
+  const {c}=seeCity(), tash=c.id==="tashkent";
+  return `<div class="sm-end" id="smEnd">
+    <h3>${tr("Вы в Караване Coca-Cola!","Siz Coca-Cola Karvonidasiz!")}</h3>
+    <div class="sm-inv"><span class="ic">${pinSvg}</span><div>
+      <b>${tash?tr("Ищите себя на экранах Каравана","O‘zingizni Karvon ekranlarida qidiring"):tr("Хотите увидеть себя на настоящих экранах Каравана?","O‘zingizni Karvonning haqiqiy ekranlarida ko‘rishni xohlaysizmi?")}</b>
+      <p>${tash?tr("После модерации ваша открытка может появиться на экранах Каравана в Ташкенте 25–30 декабря, каждый вечер с 19:00.","Moderatsiyadan so‘ng tabriknomangiz 25–30-dekabr kunlari Toshkentdagi Karvon ekranlarida paydo bo‘lishi mumkin, har kuni kechqurun 19:00 dan."):tr("Приходите на Караван в Ташкенте 25–30 декабря, каждый вечер с 19:00. Там открытки показывают на LED-экранах трака.","25–30-dekabr kunlari Toshkentdagi Karvonga keling, har kuni kechqurun 19:00 dan. U yerda tabriknomalar trakning LED-ekranlarida ko‘rsatiladi.")}</p>
+      <button class="lnk" data-smgo="tashkent">${tr("Где будет Караван в Ташкенте","Karvon Toshkentda qayerda bo‘ladi")}</button>
+    </div></div>
+    <div class="row3"><button class="btn s" data-smtoast="1">${tr("Сохранить","Saqlash")}</button><button class="btn r" data-smstory="1">${tr("Поделиться в Stories","Stories’da ulashish")}</button></div>
+    <button class="again" data-smagain="1">↻ ${tr("Посмотреть ещё раз","Yana bir bor ko‘rish")}</button>
+  </div>`;
+}
+function openSeeMe(kind){
+  const el=$("#seeme"); smClear(); el.dataset.kind=kind; el.classList.add("on");
+  try{ tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("medium"); }catch(e){}
+  if(kind==="wall") smWall(el); else smTruck(el);
+}
+function closeSeeMe(){ smClear(); const el=$("#seeme"); el.classList.remove("on"); el.innerHTML=""; }
+function smConf(host,n,cls){ const C=["#e41e2b","#fff","#ffd58a","#e41e2b"]; let h="";
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, r=90+Math.random()*170; h+=`<i class="${cls}" style="background:${C[i%4]};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+120).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg"></i>`; }
+  host.insertAdjacentHTML("beforeend",h); requestAnimationFrame(()=>host.querySelectorAll("."+cls.split(" ")[0]).forEach(c=>c.classList.add("go"))); }
+
+/* ---------- 1) «Ваш трак» ---------- */
+function smTruck(el){
+  const {c,d}=seeCity(), k=smMine(), R=mulberry(11);
+  const bk=[...Array(16)].map(()=>{ const s=14+R()*46; return `<i class="bk" style="left:${(R()*100).toFixed(1)}%;top:${(18+R()*36).toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;background:${R()<.6?"rgba(255,196,110,.55)":"rgba(228,30,43,.5)"};--o:${(.25+R()*.5).toFixed(2)};animation-delay:${(R()*.8).toFixed(2)}s,${(-R()*3).toFixed(2)}s"></i>`; }).join("");
+  const gl=[0,1].map(row=>[...Array(15)].map((_,i)=>{ const x=i/14; const y=(row?27:15)+Math.sin(x*Math.PI)*5; return `<i class="gl${(i+row)%3===0?" r":""}" style="left:${(x*104-2).toFixed(1)}%;top:${y.toFixed(1)}%;animation-delay:${(-R()*1.6).toFixed(2)}s"></i>`; }).join("")).join("");
+  const sk=[[0,12,46],[10,9,70],[17,14,38],[29,8,56],[36,13,84],[48,10,48],[57,15,66],[71,9,40],[79,13,74],[91,11,52]].map(([l,w,h])=>`<i style="left:${l}%;width:${w}%;height:${h}%"></i>`).join("");
+  const sn=[...Array(30)].map(()=>`<i class="sn" style="left:${(R()*100).toFixed(1)}%;font-size:${(7+R()*9).toFixed(0)}px;animation-duration:${(5+R()*6).toFixed(1)}s;animation-delay:${(-R()*8).toFixed(1)}s;--dx:${(R()*40-20).toFixed(0)}px">❄</i>`).join("");
+  const wins=LEDWIN.map(([l,t,w,h],i)=>`<span class="lw" data-w="${i}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><img src="img/${SM_POOL[i]}.webp" alt=""><img src="img/${SM_POOL[i]}.webp" alt="" style="opacity:0">${i===2?`<img class="me" src="${PCI(k)}" alt="">`:""}</span>`).join("");
+  el.innerHTML=`<div class="smt" id="smt">
+    ${bk}<div class="sk">${sk}</div><div class="wire" style="top:8%"></div><div class="wire" style="top:20%"></div>${gl}
+    <div class="road"></div>
+    <div class="head"><img src="img/cc-logo-white.webp" alt="Coca-Cola"><div class="c">${cn(c)}</div><div class="d">${dm(d.d)} · ${vn(d)}</div></div>
+    <div class="cam" id="smCam"><div class="trk" id="smTrk"><div class="bob"><span class="beam"></span><img src="img/truck-led-side.webp" alt="${tr("Караван Coca-Cola","Coca-Cola Karvoni")}">${wins}<img class="refl" src="img/truck-led-side.webp" alt=""></div></div></div>
+    ${sn}<div class="tag" id="smTag">${tr("Это вы!","Bu siz!")}</div><div class="flash" id="smFlash"></div>
+  </div><button class="sm-x" data-smclose aria-label="${tr("Закрыть","Yopish")}">×</button>${smEnd()}`;
+  /* other postcards keep changing in the windows */
+  let n=4; smI(()=>{ const ws=[...el.querySelectorAll(".lw")].filter(w=>!w.classList.contains("hit")); const w=ws[Math.floor(Math.random()*ws.length)]; if(!w) return;
+    const [a,b]=w.querySelectorAll("img"); const show=a.style.opacity==="0"?a:b, hide=show===a?b:a; show.src=`img/${SM_POOL[n++%SM_POOL.length]}.webp`; show.style.opacity="1"; hide.style.opacity="0"; },650);
+  /* camera: zoom into window 3 */
+  smT(()=>{ const stg=$("#smt"), cam=$("#smCam"), w=el.querySelector('.lw[data-w="2"]'); if(!stg||!w) return;
+    const S=stg.getBoundingClientRect(), r=w.getBoundingClientRect(); const cx=r.left-S.left+r.width/2, cy=r.top-S.top+r.height/2;
+    const s=Math.min(6.5,(S.width*.5)/r.width), tx=S.width/2-s*cx, ty=S.height*.33-s*cy;
+    stg.classList.add("z"); cam.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+    smT(()=>{ w.classList.add("hit"); $("#smFlash").classList.add("go"); hapt("success");
+      const tag=$("#smTag"); tag.style.top=(S.height*.33-s*r.height/2-46)+"px"; tag.classList.add("on");
+      smConf(stg,26,"cf"); const cfs=stg.querySelectorAll(".cf"); cfs.forEach(c=>c.style.top=(S.height*.33)+"px");
+    },1650);
+    smT(()=>$("#smEnd").classList.add("on"),3300);
+  },3000);
+}
+
+/* ---------- 2) «Экраны Каравана онлайн» ---------- */
+function smWall(el){
+  const k=smMine(), N=12, R=mulberry(5);
+  const cities=[byId("tashkent"),...REGS];
+  const bulbs=[]; for(let i=0;i<=10;i++){ bulbs.push([i*10,0],[i*10,100]); } for(let i=1;i<10;i++){ bulbs.push([0,i*10],[100,i*10]); }
+  el.innerHTML=`<div class="smw" id="smw">
+    <div class="top"><span class="dot"></span>${tr("Сейчас на экранах · Ташкент","Hozir ekranlarda · Toshkent")}</div>
+    <h4>${tr("Экраны Каравана онлайн","Karvon ekranlari onlayn")}</h4>
+    <p class="sub">${tr("Открытки со всего Узбекистана, которые сейчас идут на Караване","Butun O‘zbekistondan hozir Karvonda ko‘rsatilayotgan tabriknomalar")}</p>
+    <div class="wall" id="smWall"><div class="bulbs">${bulbs.map(([x,y])=>`<i style="left:${x}%;top:${y}%;animation-delay:${(-R()*1.2).toFixed(2)}s"></i>`).join("")}</div>
+      <div class="grid">${[...Array(N)].map((_,i)=>`<div class="t" data-t="${i}"><span class="meb"></span><img src="img/${SM_POOL[i%9]}.webp" alt=""><span class="cty">${cn(cities[i%cities.length])}</span></div>`).join("")}</div>
+    </div>
+    <div class="boomtx">${tr("Вы в Караване<br>Coca-Cola!","Siz Coca-Cola<br>Karvonidasiz!")}</div>
+    <div class="flash" id="smwFlash"></div>
+  </div><button class="sm-x" data-smclose aria-label="${tr("Закрыть","Yopish")}">×</button>${smEnd()}`;
+  const wall=$("#smWall"), tiles=[...el.querySelectorAll(".t")];
+  /* user's postcard spread across the whole LED wall (each tile shows its piece) */
+  requestAnimationFrame(()=>{ const G=el.querySelector(".grid").getBoundingClientRect();
+    tiles.forEach(t=>{ const r=t.getBoundingClientRect(); const m=t.querySelector(".meb"); m.style.backgroundImage=`url(${PCI(k)})`; m.style.backgroundSize=`${G.width}px ${G.height}px`; m.style.backgroundPosition=`${G.left-r.left}px ${G.top-r.top}px`; }); });
+  let n=N, step=0; const swap=()=>{ const t=tiles[Math.floor(Math.random()*N)]; if(t.classList.contains("mine")) return;
+    const img=t.querySelector("img"); const ni=img.cloneNode(); ni.src=`img/${SM_POOL[(n++)%9]}.webp`; ni.className="in"; img.replaceWith(ni);
+    t.querySelector(".cty").textContent=cn(cities[Math.floor(Math.random()*cities.length)]); };
+  /* tempo grows: slow → fast → blackout → the user, big */
+  const tick=()=>{ if(!$("#smw")) return; swap(); step++; if(step<24) smT(tick,step<6?480:step<14?230:100); else blackout(); };
+  smT(tick,700);
+  function blackout(){ const w=$("#smw"); w.classList.add("black"); smT(()=>{ w.classList.remove("black"); w.classList.add("boom"); wall.classList.add("shake"); $("#smwFlash").classList.add("go"); hapt("success"); smConf(w,30,"cf"); },380);
+    smT(()=>{ $("#smw").classList.add("fin"); $("#smEnd").classList.add("on"); },2600); }
+}
+$("#seeme").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.hasAttribute("data-smclose")) return closeSeeMe();
+  if(b.dataset.smagain) return openSeeMe($("#seeme").dataset.kind);
+  if(b.dataset.smtoast) return toast($("#seeme").dataset.kind==="wall"?tr("Открытка отправлена вам в чат с ботом","Tabriknoma bot chatiga yuborildi"):tr("Видео отправлено вам в чат с ботом","Video bot chatiga yuborildi"));
+  if(b.dataset.smstory) return igStory(PCI(smMine()));
+  if(b.dataset.smgo){ closeSeeMe(); st._cityFrom=st.screen; st.city="tashkent"; st.tday=null; go("city"); }
+});
+
+/* demo deep link: ?seeme=truck|wall opens the result screen with f01 and plays the screen */
+const _smq=new URLSearchParams(location.search).get("seeme");
+if(_smq==="truck"||_smq==="wall"){ st.accepted=true; st.welcomed=true; st.bal=20; st.ps=0; st.pv=0; st.screen="ai"; st.ai="done"; st.mine.push({id:1301,status:"y",k:"f01"}); $("#intro").classList.add("out"); render(); setTimeout(()=>openSeeMe(_smq),300); }
+else startMini();
 
 if(EMBED){
   window.addEventListener("message",e=>{ const m=e.data||{};
